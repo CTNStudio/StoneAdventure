@@ -2,7 +2,7 @@
 // scripts/items/my_tool.js
 /*
 若要写自己的组件：
-import { StoneToolRegistry } from "../lib/stoneapi/index.js";
+import { StoneToolRegistry } from "../lib/StoneAPI/index.js";
 
 const anyName = new StoneToolRegistry();
 anyName.addComponent("namespace:example");   // ← 名字在这里定义

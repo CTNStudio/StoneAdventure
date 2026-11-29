@@ -8,7 +8,7 @@
 只提供"注册表 + 类"一种写法，组件名由调用方传入，可分散在多个脚本里各自注册：
 
 ```js
-import { StoneToolRegistry } from "../lib/stoneapi/index.js";
+import { StoneToolRegistry } from "../lib/StoneAPI/index.js";
 
 const tools = new StoneToolRegistry();
 tools.addComponent("stonecraft:custom_tool");   // ← 组件名在这里定义
