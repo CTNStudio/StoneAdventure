@@ -70,7 +70,7 @@ export const weekly_pool = [
         title: { translate: "sc.weekly.use_stonickers.title" },
         description: { translate: "sc.weekly.use_stonickers.body" },
         condition: { useItem: { itemId: "stonecraft:stonickers", amount: 4, name: { translate: "stonecraft.item.stonickers" } } },
-        award: { stonePoint: 5, exp: 50, items: [ { itemId: "stonecraft:stone_bread", amount: 16, name: { translate: "stonecraft.item.stonickers" } } ] },
+        award: { stonePoint: 5, exp: 50, items: [ { itemId: "stonecraft:stone_bread", amount: 16, name: { translate: "stonecraft.item.stone_bread" } } ] },
         iconPath: "textures/items/foods/stonickers/stonickers",
         autoComplete: true,
         manualReward: true
