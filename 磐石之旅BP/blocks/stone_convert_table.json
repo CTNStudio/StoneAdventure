@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.50",
+  "format_version": "1.26.30",
   "minecraft:block": {
     "description": {
       "identifier": "stonecraft:stone_convert_table",
@@ -8,6 +8,9 @@
       }
     },
     "components": {
+       "minecraft:sound": {
+        "sound": "stone"
+      },
       "minecraft:loot": "loot_tables/blocks/stone_convert_table.json",
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 16.65,
@@ -51,9 +54,11 @@
         "crafting_tags": ["stone_convert_table"],
         "table_name": "tile.stonecraft:stone_convert_table.name"
       },
-      "tag:stone": {},
-      "tag:minecraft:iron_tier_destructible": {},
-      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:tags": [
+        "stone",
+        "minecraft:iron_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible"
+      ],
       "minecraft:flammable": false,
       "minecraft:map_color": "#636060"
     }

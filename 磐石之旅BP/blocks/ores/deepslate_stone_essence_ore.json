@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.90",
+  "format_version": "1.26.30",
   "minecraft:block": {  
     "description": {
       "identifier": "stonecraft:deepslate_stone_essence_ore",
@@ -9,6 +9,9 @@
       }
     },
     "components": {
+      "minecraft:sound": {
+        "sound": "deepslate"
+      },
       "minecraft:loot": "loot_tables/blocks/deepslate_stone_essence_ore.json",
       "stonecraft:custom_ore": {
         "tier": "diamond",
@@ -42,12 +45,14 @@
           "render_method": "opaque"
         }
       },
-      "tag:stone": {},
-      "tag:iron_pick_diggable": {},
-      "tag:diamond_pick_diggable": {},
-      "tag:stonecraft:ores": {},
-      "tag:minecraft:diamond_tier_destructible": {},
-      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "minecraft:tags": [
+        "stone",
+        "iron_pick_diggable",
+        "diamond_pick_diggable",
+        "stonecraft:ores",
+        "minecraft:diamond_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible"
+      ],
       "minecraft:flammable": false,
       "minecraft:map_color": "#636060"
     }

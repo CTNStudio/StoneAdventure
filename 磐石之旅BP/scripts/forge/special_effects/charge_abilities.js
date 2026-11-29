@@ -8,6 +8,7 @@ import {
 
 import { displayMessage } from "../../messageManager.js";
 import { getOrZero } from "../forge_utils.js";
+import { getLethalCredit } from "../damage_credit.js";
 import { fireSonicBoom } from "./sonic_boom.js";
 
 //等级 1/2/3 的蓄能阈值
@@ -20,7 +21,6 @@ const xpBaseline = new Map();
 const sneakSince = new Map();
 const lastUse = new Map();
 const lastPrompt = new Map();
-const pendingShots = new Map();
 const autoChargeAt = new Map();
 
 function equippableOf(player) {
@@ -60,11 +60,22 @@ function addCharge(player, target, attr, level, delta) {
   return true;
 }
 
-function tickCharges(player, now) {
+function chargeEquipped(player, amount) {
+  if (amount <= 0) return;
+
   const equippable = equippableOf(player);
   const sword = equippable.getEquipment(EquipmentSlot.Mainhand);
-  const chest = equippable.getEquipment(EquipmentSlot.Chest);
+  const swordLevel = levelOf(sword, "sonic");
+  if (swordLevel > 0 && addCharge(player, sword, "sonic", swordLevel, amount)) {
+    equippable.setEquipment(EquipmentSlot.Mainhand, sword);
+  }
 
+  const chest = equippable.getEquipment(EquipmentSlot.Chest);
+  const veilLevel = levelOf(chest, "veil");
+  if (veilLevel > 0) addCharge(player, player, "veil", veilLevel, amount); //蓄能记在玩家身上，不写护甲槽
+}
+
+function tickCharges(player, now) {
   let amount = 0;
 
   const total = player.getTotalXp();
@@ -81,18 +92,11 @@ function tickCharges(player, now) {
     autoChargeAt.set(player.id, now);
   } else if (now - last >= 20) {
     const seconds = Math.floor((now - last) / 20);
-    autoChargeAt.set(player.id, last + seconds * 20); //每秒自动 +1
-    amount += seconds;
+    autoChargeAt.set(player.id, last + seconds * 20);
+    amount += seconds * 0.5; //每秒自动 +0.5
   }
 
-  if (amount <= 0) return;
-
-  const swordLevel = levelOf(sword, "sonic");
-  if (swordLevel > 0 && addCharge(player, sword, "sonic", swordLevel, amount)) {
-    equippable.setEquipment(EquipmentSlot.Mainhand, sword);
-  }
-  const veilLevel = levelOf(chest, "veil");
-  if (veilLevel > 0) addCharge(player, player, "veil", veilLevel, amount); //蓄能记在玩家身上，不写护甲槽
+  chargeEquipped(player, amount);
 }
 
 function tickVeil(player, now) {
@@ -170,25 +174,6 @@ function onItemUse(event) {
 
   const key = `${player.id}:sonic`;
   if (now - (lastUse.get(key) ?? -100) < 20) return; //技能 1 秒冷却
-  if (pendingShots.has(player.id)) return; //蓄力中
-
-  pendingShots.set(player.id, now + 30); //右键 1.5 秒后发射
-}
-
-function tickSonicShots(player, now) {
-  const due = pendingShots.get(player.id);
-  if (due === undefined || now < due) return;
-
-  pendingShots.delete(player.id);
-
-  const equippable = equippableOf(player);
-  const item = equippable.getEquipment(EquipmentSlot.Mainhand);
-  const level = levelOf(item, "sonic");
-  if (level <= 0) return;
-  if (chargeOf(item, "sonic", level) < thresholdOf("sonic", level)) return;
-
-  const key = `${player.id}:sonic`;
-  if (now - (lastUse.get(key) ?? -100) < 20) return;
   lastUse.set(key, now);
 
   item.setDynamicProperty("stonecraft:xp_sonic", 0);
@@ -205,10 +190,23 @@ export function initChargeAbilities() {
 
   world.afterEvents.itemUse.subscribe(onItemUse);
 
+  world.afterEvents.entityHitEntity.subscribe((event) => {
+    if (event.damagingEntity?.typeId !== "minecraft:player") return;
+    if (!event.hitEntity?.getComponent("minecraft:health")) return;
+    chargeEquipped(event.damagingEntity, 1); //命中 +1
+  });
+
+  world.afterEvents.entityDie.subscribe((event) => {
+    const killer = event.damageSource.damagingEntity?.typeId === "minecraft:player"
+      ? event.damageSource.damagingEntity
+      : getLethalCredit(event.deadEntity);
+    if (killer?.typeId !== "minecraft:player") return;
+    chargeEquipped(killer, 5); //击杀 +5
+  });
+
   world.afterEvents.playerLeave.subscribe(({ playerId }) => {
     xpBaseline.delete(playerId);
     sneakSince.delete(playerId);
-    pendingShots.delete(playerId);
     autoChargeAt.delete(playerId);
     for (const key of [...lastUse.keys()]) {
       if (key.startsWith(`${playerId}:`)) lastUse.delete(key);
@@ -223,7 +221,6 @@ export function initChargeAbilities() {
     for (const player of world.getAllPlayers()) {
       tickCharges(player, now);
       tickVeil(player, now);
-      tickSonicShots(player, now);
     }
   }, 4);
 }

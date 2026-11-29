@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.30",
+    "format_version": "1.26.30",
     "minecraft:item": {
         "description": {
          "identifier": "stonecraft:stone_bow",
@@ -11,7 +11,6 @@
 
        "minecraft:rarity": "common",
        "minecraft:icon": "stonecraft.stone_bow",
-       "minecraft:frame_count": 3,
        "minecraft:use_animation": "bow",
        "minecraft:max_stack_size": 1,
        "minecraft:hand_equipped": true,

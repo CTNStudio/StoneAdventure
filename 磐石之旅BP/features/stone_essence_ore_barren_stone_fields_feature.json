@@ -12,7 +12,12 @@
         "may_replace": [
           {
             "name": "minecraft:stone"
-          },
+          }
+        ]
+      },
+      {
+        "places_block": "stonecraft:cobblestone_essence_ore",
+        "may_replace": [
           {
             "name": "minecraft:cobblestone"
           }

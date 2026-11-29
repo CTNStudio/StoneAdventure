@@ -1,5 +1,5 @@
 {
-    "format_version": "1.26.0",
+    "format_version": "1.26.30",
     "minecraft:block": {
         "description": {
             "identifier": "stonecraft:petrified_husk",
@@ -49,6 +49,9 @@
             }
         ],
         "components": {
+            "minecraft:sound": {
+                "sound": "stone"
+            },
             "minecraft:destructible_by_mining": {
                 "seconds_to_destroy": 9.99,
                 "item_specific_speeds": [

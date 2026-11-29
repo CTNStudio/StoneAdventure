@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.50",
+  "format_version": "1.26.30",
   "minecraft:block": {
     "description": {
       "identifier": "stonecraft:stone_smithing_table",
@@ -43,6 +43,9 @@
       }
     ],
     "components": {
+      "minecraft:sound": {
+        "sound": "stone"
+      },
       "minecraft:loot": "loot_tables/blocks/stone_smithing_table.json",
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 16.65,
@@ -67,10 +70,12 @@
       "minecraft:geometry": {
         "identifier": "geometry.stone_smithing_table"
       },
-       "minecraft:custom_components": [ "stonecraft:stone_smithing_table" ],
-      "tag:stone": {},
-      "tag:minecraft:iron_tier_destructible": {},
-      "tag:minecraft:is_pickaxe_item_destructible": {},
+       "stonecraft:stone_smithing_table": {},
+      "minecraft:tags": [
+        "stone",
+        "minecraft:iron_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible"
+      ],
       "minecraft:flammable": false,
       "minecraft:map_color": "#636060"
     }
