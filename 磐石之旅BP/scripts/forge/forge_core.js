@@ -472,12 +472,20 @@ function rebuildLore(item) {
   for (const def of ATTRIBUTE_DEFS) {
     const level = getOrZero(item, def.key, 0);
     if (level > 0) {
-      lore.push(`${def.loreText} §7Lv.${level}`);
+      lore.push({
+        rawtext: [
+          { translate: def.loreKey },
+          { text: ` §7Lv.${level}` }
+        ]
+      });
     }
   }
   const used = countUsedSlots(item);
   const max = getMaxSlots(item);
-  lore.push(`§6槽位: §7${used}/${max}`);
+  lore.push({
+    translate: "stonecraft.forge.slots",
+    with: { rawtext: [{ text: `${used}/${max}` }] }
+  });
 
   try {
     item.setLore(lore);

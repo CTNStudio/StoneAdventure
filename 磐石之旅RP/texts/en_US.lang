@@ -71,6 +71,7 @@ tile.stonecraft:stone_convert_table.name=Stone Convert Table
 tile.stonecraft:stone_smithing_table.name=Stone Smithing Table
 tile.stonecraft:stone_crafting_table.name=Stone Crafting Table
 tile.stonecraft:stone_essence_ore.name=Stone Essence Ore
+tile.stonecraft:cobblestone_essence_ore.name=Cobblestone Essence Ore
 tile.stonecraft:deepslate_stone_essence_ore.name=Deepslate Stone Essence Ore
 tile.stonecraft:stone_summoner.name=Blood Sacrifice Pillar
 tile.stonecraft:stone_summoner_activated.name=Activated Blood Sacrifice Pillar
@@ -262,7 +263,7 @@ entity.stonecraft:molten_stone_fissuring_husk.name=Molten Stone Fissuring Husk
 entity.stonecraft:ancient_stone_totem.name=Stone Totem
 entity.stonecraft:spire_remnant.name=Spire Remnant
 entity.stonecraft:pale_martyr.name=White-Robed Martyr
-entity.stonecraft:pale_martyr_shard.name=§k白衣§r的殉道者
+entity.stonecraft:pale_martyr_shard.name=§kWhite-Robed§r Martyr
 entity.stonecraft:pale_martyr_shade.name=Pale Martyr Shade
 entity.stonecraft:rock_lion.name=Stone Lion
 entity.stonecraft:abyss_eye.name=Abyss Watcher
@@ -301,6 +302,8 @@ stonecraft.forge.take_out=Item removed
 stonecraft.forge.weapon_stored=Weapon placed in forge
 stonecraft.forge.completed_expansion=Expansion successful
 stonecraft.forge.completed_socket=Socketing successful
+stonecraft.achievement.default_subtitle=§7Achievement unlocked
+stonecraft.forge.slots=§6Slots: §7%1
 
 api.unexpected_error.quest=Quest system encountered an unknown error
 stonecraft.welcome.message=Welcome to Stone Craft,
@@ -316,6 +319,7 @@ quest.not_enough.entity=You need to kill %1 to complete this quest
 quest.condition=§eCompletion Condition§r:
 quest.award=§eCompletion Reward§r:
 quest.item=%1 %2;
+quest.item_count= ×%1
 quest.xp=%1 experience points;
 quest.level=%1 levels;
 quest.stone_point=%1 Stone Source
@@ -335,6 +339,8 @@ quest.condition.any_item=§6Any one of:§r
 quest.award.header=§eCompletion Rewards§r:
 quest.award.none=No reward
 quest.or=§eor§r
+sc.text.quote_open=“
+sc.text.quote_close=”
 quest.condition.any_tag_item=§6Any one of:§r
 quest.not_enough.any_tag_item=Missing any item of this type: %s
 quest.item_with_tag=An item of type §e%s§r
@@ -382,12 +388,15 @@ quest.completed=(§6Completed§r)
 quest.not_completed=(Not Completed)
 quest.not_completed_yet=§7Not yet completed§r
 quest.already_completed=§6Completed§r
+quest.ui.completed=Completed
 quest.reward_claimed_success=§6Please claim your reward§r
 quest.reward_already_claimed=§6Reward already claimed§r
 quest.reset=§6Weekly reset!§r
 sc.weekly.bonus_claimed=§6§lAll weekly quests complete! Bonus reward granted!
 quest.hit=Hit a creature with %s %s
 quest.not_enough.hit=Still need to hit a creature with %2$s %1$s times %3$s
+quest.break_block=Mine %1 %2
+quest.not_enough.break_block=Still need to mine %1 %2
 
 sc.weekly.use_bread.title=Eat Stone Bread
 sc.weekly.use_bread.body=Eat 16 Stone Bread
@@ -407,6 +416,12 @@ sc.weekly.hit_with_arrow.title=Archer
 sc.weekly.hit_with_arrow.body=Hit any creature 32 times with Stone Arrows
 sc.weekly.use_stonickers.title=Satisfy Hunger
 sc.weekly.use_stonickers.body=Eat Stonickers 4 times
+sc.weekly.craft_lv1stone.title=Obtain Level 1 Compressed Stone
+sc.weekly.craft_lv1stone.body=Obtain 32 Level 1 Compressed Stones
+sc.weekly.craft_lv2stone.title=Obtain Level 2 Compressed Stone
+sc.weekly.craft_lv2stone.body=Obtain 16 Level 2 Compressed Stones
+sc.weekly.craft_lv3stone.title=Obtain Level 3 Compressed Stone
+sc.weekly.craft_lv3stone.body=Obtain 4 Level 3 Compressed Stones
 
 sc.tide.sleep_blocked=§cYou feel restless and cannot sleep§r
 sc.tide.tide_begins=§c§lStone Tide erupts! A horde of stone creatures is surging in!§r
@@ -425,6 +440,10 @@ stonecraft.settings.display_mode=Stone Heart Display Mode
 stonecraft.settings.mode.chat=Chat Mode
 stonecraft.settings.mode.ui=UI Mode
 stonecraft.settings.changed=Mode Switched
+stonecraft.command.clear_stone_heart=§aAll players' stone heart data has been cleared.
+stonecraft.command.show_stone_heart=§aAll players' stone hearts (current/max) have been shown.
+stonecraft.command.add_stone_point=§aAdded %1 Stone Source
+stonecraft.command.refresh_weekly=§aWeekly quests refreshed
 
 stonecraft.stone_heart.status=：%1/%2
 stonecraft.attribute.resistance=§7Resistance§r
@@ -435,6 +454,22 @@ stonecraft.attribute.bulwark=§8Bulwark§r
 stonecraft.attribute.speed=§bSpeed§r
 stonecraft.attribute.coagulate_armor=§7Coagulated Armor§r
 stonecraft.attribute.veil=§5Veil§r
+stonecraft.attribute.wither=§0Wither§r
+stonecraft.attribute.blindness=§5Blindness§r
+stonecraft.attribute.regeneration=§aRegeneration§r
+stonecraft.attribute.cleansing=§bCleansing§r
+stonecraft.attribute.stun=§8Stun§r
+stonecraft.attribute.battle_fury=§cBattle Fury§r
+stonecraft.attribute.concuss=§8Concuss§r
+stonecraft.attribute.bleeding=§cBleeding§r
+stonecraft.attribute.dash=§bDash§r
+stonecraft.attribute.accumulate=§dAccumulate§r
+stonecraft.attribute.combo=§6Combo§r
+stonecraft.attribute.return_blade=§bReturn Blade§r
+stonecraft.attribute.keen=§dKeen§r
+stonecraft.attribute.execute=§4Execute§r
+stonecraft.attribute.sunder=§4Sunder§r
+stonecraft.attribute.sonic=§3Sonic§r
 
 stonecraft.attributes.none=No Armor Attributes
 stonecraft.stone_heart.info=: %s/%s
@@ -576,6 +611,30 @@ sc.quest.stone_summoner_activated.title=Activated Blood Sacrifice Pillar
 sc.quest.stone_summoner_activated.body=Pour the Blood Offering Vial into the Blood Sacrifice Pillar at the center of the Ancient Stone Altar, then mine it.
 sc.quest.stone_summoner_activated.body1=§o"Falsus Magus has deceived us! This is no herald of salvation — it is the prologue of calamity!"§r
 
+sc.chapter_6.title=Chapter 4 · The Chapter of Sculk Martyrdom
+sc.chapter_6.description=Restless souls buried in the Sculk dark now speak of a thousand years of pain.
+
+sc.quest.trail_compass.title=Trail Compass
+sc.quest.trail_compass.body=Craft the Trail Compass at a crafting table and seek out the unknown far away.
+sc.quest.trail_compass.body1=§oThey say the adventurers of old always carried this compass on their travels.§r
+sc.quest.ominous_bottle.title=Ominous Bottle
+sc.quest.ominous_bottle.body=Obtain an Ominous Bottle.
+sc.quest.ominous_bottle.body1=§o"You who were dead in the sins of the past, the Lord has raised you. In those days you walked in the ways of this age, following the ruler of the power of the air, the spirit now at work in the children of disobedience."§r
+sc.quest.septem_seal_stone.title=Sevenfold Seal Stone
+sc.quest.septem_seal_stone.body=Defeat the White-Robed Martyr to obtain the Sevenfold Seal Stone.
+sc.quest.septem_seal_stone.body1=§o"We too once lived among them, indulging the desires of the flesh, following the flesh and the thoughts of the heart, and were by nature children of wrath, like the rest."§r
+sc.quest.seven_curses_seal.title=Sevenfold Seal
+sc.quest.seven_curses_seal.body=Use the Sevenfold Seal Stone and bear the curse of the old civilization.
+sc.quest.seven_curses_seal.body1=§o§5You have obtained it. Touch it, and you will learn more of the truth.§r
+sc.quest.seven_curses_seal.condition=Touch the Sevenfold Seal
+sc.quest.kill_warden.title=Warden
+sc.quest.kill_warden.body=Bearing the seven curses, defeat the Warden to lift one of them.
+sc.quest.kill_warden.body1=§o§5Child who bears the curse, child who longs for light — go and take the eye of the beast of sin.§r
+sc.quest.seven_curses_unc_5.title=Low-Light Blindness
+sc.quest.seven_curses_unc_5.body=You have lifted the curse: Low-Light Blindness.
+sc.quest.seven_curses_unc_5.body1=§o§5You did well. Very well.§r
+sc.quest.seven_curses_unc_5.condition=Lift Low-Light Blindness
+
 ## 生物志
 
 sc.biogeography.title=Bestiary
@@ -650,12 +709,15 @@ sc.quest.spire_remnant.title=§o§l§p[boss]§rSpire Remnant
 sc.quest.spire_remnant.body=§oThe Lament of a Fallen Civilization§r
 sc.quest.spire_remnant.body1=A mini-boss that spawns at spires. Defeat it to obtain a Stone Heart.
 sc.quest.spire_remnant.body2=It has two phases. When its health drops below a certain threshold, it becomes enraged and gains increased movement speed.
+sc.quest.pale_martyr.title=§o§l§p[boss]§rWhite-Robed Martyr§r
+sc.quest.pale_martyr.body=§oA wronged soul yearning for redemption§r
+sc.quest.pale_martyr.body1=A terrifying boss, summoned by interacting with the Petrified Husk while carrying Bad Omen and at level 55.
+sc.quest.pale_martyr.body2=Two phases: phase one is seven §kWhite-Robed§r Martyrs; defeating them brings out the White-Robed Martyr.
 
 ## 成就
 
 sc.achievements.title=Achievements
 sc.achievements.description=Go forth, pursue the doubts in your heart, and uncover the unknown truth.
-achievements.chapter_not_found=§cAchievement chapter not found§r
 sc.ach.cobblestone.title=Stone Craft & Stone Adventure
 sc.ach.cobblestone.body=Welcome to Stone Adventure!
 sc.ach.andesite.title=Obtain Andesite
@@ -676,8 +738,15 @@ sc.ach.stone_food_collector.title=Stoned Feaster
 sc.ach.stone_food_collector.body=Eat every type of Stone Food.
 sc.ach.stone_totem.title=Four Omens Undone
 sc.ach.stone_totem.body=Defeat the Stone Totem once
+sc.ach.pale_martyr.title=Five Omens Undone
+sc.ach.pale_martyr.body=Defeat the White-Robed Martyr once
+sc.ach.seven_curses_seal.title=Shadow of the Sevenfold Seal
+sc.ach.seven_curses_seal.body=Use the Sevenfold Seal Stone
+sc.ach.seven_curses_seal.condition=Touch the Sevenfold Seal
 sc.ach.lv5stone_armors.title=Level 5 Compressed Stone Armor Set
 sc.ach.lv5stone_armors.body=Collect the full Level 5 Compressed Stone Armor set
+
+achievements.chapter_not_found=§cAchievement chapter not found§r
 
 stonecraft.expansion_slab=§r§l§9Universal§r
 stonecraft.weapon_only=§r§l§9Weapon Only§r
@@ -721,6 +790,7 @@ stonecraft.execute_lore=§r§fDamage is §4doubled§r§f when the target is at l
 stonecraft.sunder_lore=§r§fOn hit, deals extra §4true damage§r§f that ignores armor§r
 stonecraft.sonic_lore=§r§fRight-click to fire a Warden sonic boom when charged§r
 stonecraft.veil_lore=§r§fSneak for 3 seconds when charged to blind and slow nearby mobs§r
+
 stonecraft.sonic.ready=Sonic charge ready
 stonecraft.sonic.not_ready=Sonic charge insufficient
 stonecraft.veil.ready=Veil charge ready
@@ -745,51 +815,53 @@ stonecraft.stone_heart_broken=Stone Heart breaks
 stonecraft.stone_heart_hurt=Stone Heart damaged
 
 ## 白衣的殉道者
+stonecraft.summon_boss.level_too_low=§cYour spirit is too pure to be heard§r
 stonecraft.pale_martyr.phase2_line=Our number is complete — why does the Lord still withhold judgment!
+stonecraft.spire_remnant.enrage=§5The Spire Remnant has become enraged
 
 ## 七兆印石 lore
 stonecraft.septem_seal_line_1=§8Unseals the Sevenfold Seal when used
-stonecraft.septem_seal_line_2=§cSeven Curses
-stonecraft.septem_seal_line_3=§7· Can never sleep
+stonecraft.septem_seal_line_2=§c Seven Curses
+stonecraft.septem_seal_line_3=§7· Cannot sleep
 stonecraft.septem_seal_line_4=§7· Cannot trade with villagers or wandering traders
 stonecraft.septem_seal_line_5=§7· Tools and armor wear twice as fast
 stonecraft.septem_seal_line_6=§7· Take more damage; stone heart heals at half rate
 stonecraft.septem_seal_line_7=§7· Blinded in the dark
 stonecraft.septem_seal_line_8=§7· Neutral creatures are no longer friendly
-stonecraft.septem_seal_line_9=§7· Petrified: slowed, always hungry, mining fatigue, weakened strikes
-stonecraft.septem_seal_line_10=§aSeven Blessings
-stonecraft.septem_seal_line_11=§7· Slaying stone-born creatures yields stone essence
+stonecraft.septem_seal_line_9=§7· Turned to stone
+stonecraft.septem_seal_line_10=§a In addition,
+stonecraft.septem_seal_line_11=§7· Slaying stone creatures yields Stone Source
 stonecraft.septem_seal_line_12=§7· Slaying creatures grants extra experience
 stonecraft.septem_seal_line_13=§7· Weekly completion rewards are doubled
 stonecraft.septem_seal_line_14=§7· Keep more experience on death
-stonecraft.septem_seal_line_15=§7· Doll effects are doubled
+stonecraft.septem_seal_line_15=§7· Boss loot abilities are doubled
 stonecraft.septem_seal_line_16=§7· Immune to the Warden's sonic boom
-stonecraft.septem_seal_line_17=§7· Unleash the true power of some weapons
+stonecraft.septem_seal_line_17=§7· Unleash the true power of certain items
 
 ## 七兆印石界面与提示
 stonecraft.septem.title=§5Sevenfold Seal
 stonecraft.septem.line1=You will bear seven curses.
 stonecraft.septem.line2=Seven blessings take effect too.
-stonecraft.septem.line3=Curses can be lifted one by one, at a cost.
+stonecraft.septem.line3=Curses can be lifted one by one.
 stonecraft.septem.ask=Unseal it now?
 stonecraft.septem.ok=Confirm
 stonecraft.septem.already=§7You already bear the Sevenfold Seal.
 stonecraft.septem.no_item=§cThe seal stone is not in your hand.
 stonecraft.septem.failed=§cThe seal failed.
 stonecraft.septem.done_title=§5§lThe Sevenfold Seal is broken
-stonecraft.septem.done_body=§7Seven curses and seven blessings are now active. See the Stone Encyclopedia for details.
+stonecraft.septem.done_body=§7Seven curses and seven blessings are now active.
 stonecraft.septem.cmd.no_seal=§7You do not bear the Seven Curses.
 stonecraft.septem.cmd.curse_done=§aCurse lifted: 
 stonecraft.septem.cmd.bless_done=§aBlessing lifted: 
 stonecraft.septem.cmd.bad_index=§cThe index must be 1-7.
 stonecraft.septem.cancel=Back
-stonecraft.septem.body=You will bear seven curses.\n\nSeven blessings take effect too.\n\nCurses can be lifted one by one, at a cost.\n\nUnseal it now?
+stonecraft.septem.body=You will bear seven curses.\n\nSeven blessings take effect too.\n\nCurses can be lifted one by one.\n\nUnseal it now?
 
 ## 七咒界面
 stonecraft.septem.curse2_blocked=§cThe Seven Curses bar you from trading.
 stonecraft.septem.curse1_blocked=§cThe Seven Curses keep you from sleeping.
 
-## Lifting the Seven Curses
+## 七兆解咒
 stonecraft.septem.unc_5_title=§5§lA curse has been lifted
 stonecraft.septem.unc_5_body=§7The blindness of dim light has left you.
 stonecraft.septem.unc_5_done=§8That curse is long gone from you.
@@ -826,3 +898,5 @@ stonecraft.locator.status_ready=Ready
 stonecraft.locator.distance=, 
 stonecraft.locator.blocks= blocks away
 stonecraft.locator.cost=%s stone essence
+
+quest.not_enough.player_tag=You still need to meet this requirement: %1

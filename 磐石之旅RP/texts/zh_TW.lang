@@ -59,6 +59,8 @@ stonecraft.item.stone_essence_crystal.coagulate_armor=鑲髓石珠·§7凝甲§r
 stonecraft.item.stone_essence_crystal.keen=鑲髓石珠·§d銳利§r
 stonecraft.item.stone_essence_crystal.execute=鑲髓石珠·§4處決§r
 stonecraft.item.stone_essence_crystal.sunder=鑲髓石珠·§4破甲§r
+stonecraft.item.stone_essence_crystal.sonic=鑲髓石珠·§3尖嘯§r
+stonecraft.item.stone_essence_crystal.veil=鑲髓石珠·§3幽暗§r
 
 tile.stonecraft:lv1stone.name=一級壓縮圓石
 tile.stonecraft:lv2stone.name=二級壓縮圓石
@@ -69,6 +71,7 @@ tile.stonecraft:stone_convert_table.name=石頭轉換臺
 tile.stonecraft:stone_smithing_table.name=石頭鍛造臺
 tile.stonecraft:stone_crafting_table.name=石頭工作臺
 tile.stonecraft:stone_essence_ore.name=石髓礦石
+tile.stonecraft:cobblestone_essence_ore.name=圓石石髓礦石
 tile.stonecraft:deepslate_stone_essence_ore.name=深層石髓礦石
 tile.stonecraft:stone_summoner.name=血祭石柱
 tile.stonecraft:stone_summoner_activated.name=激活的血祭石柱
@@ -299,6 +302,8 @@ stonecraft.forge.take_out=已取出物品
 stonecraft.forge.weapon_stored=武器已放入鍛造台
 stonecraft.forge.completed_expansion=擴容成功
 stonecraft.forge.completed_socket=鑲嵌成功
+stonecraft.achievement.default_subtitle=§7成就達成
+stonecraft.forge.slots=§6槽位: §7%1
 
 api.unexpected_error.quest=任務系統出現未知錯誤
 stonecraft.welcome.message=歡迎來到石頭工藝，
@@ -314,6 +319,7 @@ quest.not_enough.entity=你需要殺死 %1 才能完成這個任務
 quest.condition=§e完成條件§r：
 quest.award=§e完成獎勵§r：
 quest.item=%1 個 %2;
+quest.item_count= %1個
 quest.xp=%1 點經驗;
 quest.level=%1 級經驗;
 quest.stone_point=%1 點石源
@@ -333,6 +339,8 @@ quest.condition.any_item=§6任意之一：§r
 quest.award.header=§e完成獎勵§r：
 quest.award.none=無獎勵
 quest.or=§e或§r
+sc.text.quote_open=「
+sc.text.quote_close=」
 quest.condition.any_tag_item=§6任意之一：§r
 quest.not_enough.any_tag_item=缺少任意一個該類型的物品：%s
 quest.item_with_tag=屬於 §e%s§r 類型的物品
@@ -380,12 +388,15 @@ quest.completed=(§6已完成§r)
 quest.not_completed=(未完成)
 quest.not_completed_yet=§7暫未完成§r
 quest.already_completed=§6已完成§r
+quest.ui.completed=已完成
 quest.reward_claimed_success=§6請領取獎勵§r
 quest.reward_already_claimed=§6獎勵已領取§r
 quest.reset=§6週常已刷新！§r
 sc.weekly.bonus_claimed=§6§l本週週常全部完成！額外獎勵已發放！
 quest.hit=用 %s 射中生物 %s 次
 quest.not_enough.hit=還需要用 %2$s 射中生物 %1$s 次 %3$s
+quest.break_block=挖掘 %1 個 %2
+quest.not_enough.break_block=還需要挖掘 %1 個 %2
 
 sc.weekly.use_bread.title=食用石頭麵包
 sc.weekly.use_bread.body=食用16個石頭麵包
@@ -405,6 +416,12 @@ sc.weekly.hit_with_arrow.title=射手
 sc.weekly.hit_with_arrow.body=使用石箭射中任意生物32次
 sc.weekly.use_stonickers.title=橫掃飢餓
 sc.weekly.use_stonickers.body=食用4次石力架
+sc.weekly.craft_lv1stone.title=獲得一級壓縮石頭
+sc.weekly.craft_lv1stone.body=獲得32個一級壓縮石頭
+sc.weekly.craft_lv2stone.title=獲得二級壓縮石頭
+sc.weekly.craft_lv2stone.body=獲得16個二級壓縮石頭
+sc.weekly.craft_lv3stone.title=獲得三級壓縮石頭
+sc.weekly.craft_lv3stone.body=獲得4個三級壓縮石頭
 
 sc.tide.sleep_blocked=§c你感到煩躁，無法入睡§r
 sc.tide.tide_begins=§c§l石潮爆發！大量石頭生物正在湧來！§r
@@ -423,25 +440,36 @@ stonecraft.settings.display_mode=石心顯示設定
 stonecraft.settings.mode.chat=聊天欄模式
 stonecraft.settings.mode.ui=UI模式
 stonecraft.settings.changed=切換模式
+stonecraft.command.clear_stone_heart=§a已清除所有玩家的石心資料。
+stonecraft.command.show_stone_heart=§a已顯示所有玩家的石心（持有／上限）。
+stonecraft.command.add_stone_point=§a已增加 %1 點石源
+stonecraft.command.refresh_weekly=§a週常任務已更新
 
 stonecraft.stone_heart.status=：%1/%2
+stonecraft.attribute.resistance=§7抗性§r
+stonecraft.attribute.health_boost=§a生機§r
+stonecraft.attribute.night_vision=§9夜視§r
+stonecraft.attribute.fire_resistance=抗火
+stonecraft.attribute.bulwark=§8堅壁§r
+stonecraft.attribute.speed=§b迅捷§r
+stonecraft.attribute.coagulate_armor=§7凝甲§r
+stonecraft.attribute.veil=§3幽暗§r
 stonecraft.attribute.wither=§0凋零§r
-stonecraft.attribute.blindness=失明
-stonecraft.attribute.regeneration=§a再生§r
+stonecraft.attribute.blindness=§5失明§r
+stonecraft.attribute.regeneration=§a生命恢復§r
 stonecraft.attribute.cleansing=§b淨化§r
 stonecraft.attribute.stun=§8震擊§r
 stonecraft.attribute.battle_fury=§c戰意§r
 stonecraft.attribute.concuss=§8昏眩§r
-stonecraft.attribute.resistance=§7抗性§r
-stonecraft.attribute.health_boost=§a生機§r
-stonecraft.attribute.night_vision=§9夜視§r
 stonecraft.attribute.bleeding=§c失血§r
-stonecraft.attribute.fire_resistance=抗火
 stonecraft.attribute.dash=§b迅突§r
-stonecraft.attribute.bulwark=§8堅壁§r
 stonecraft.attribute.accumulate=§d積爆§r
-stonecraft.attribute.speed=§b迅捷§r
-stonecraft.attribute.coagulate_armor=§7凝甲§r
+stonecraft.attribute.combo=§6連鋒§r
+stonecraft.attribute.return_blade=§b回鋒§r
+stonecraft.attribute.keen=§d銳利§r
+stonecraft.attribute.execute=§4處決§r
+stonecraft.attribute.sunder=§4破甲§r
+stonecraft.attribute.sonic=§3尖嘯§r
 
 stonecraft.attributes.none=無護甲屬性
 stonecraft.stone_heart.info=: %s/%s
@@ -583,6 +611,30 @@ sc.quest.stone_summoner_activated.title=激活的血祭石柱
 sc.quest.stone_summoner_activated.body=將血祭之瓶灌入古石祭壇中心的血祭石柱中，並挖掘下來。
 sc.quest.stone_summoner_activated.body1=§o「法爾蘇斯·馬古斯蒙騙了我們！這絕非救世的先兆，而是災厄的序章！」§r
 
+sc.chapter_6.title=第四章·幽匿殉道之章
+sc.chapter_6.description=埋葬於幽匿之地的遊魂，正訴說著千年的痛苦
+
+sc.quest.trail_compass.title=尋跡羅盤
+sc.quest.trail_compass.body=在工作台合成尋跡羅盤，探尋遠方的未知。
+sc.quest.trail_compass.body1=§o傳聞，曾經的冒險家都習慣帶上這件羅盤，遊歷四方。§r
+sc.quest.ominous_bottle.title=不祥之瓶
+sc.quest.ominous_bottle.body=獲得不祥之瓶。
+sc.quest.ominous_bottle.body1=§o「你們死在過往的罪惡之中，主叫你們復活。那時，你們在其中行事為人，隨從今世的風俗，順服風中掌權者的首領，就是現今在悖逆之子心中運行的邪靈。」§r
+sc.quest.septem_seal_stone.title=七兆印石
+sc.quest.septem_seal_stone.body=擊敗白衣的殉道者，獲得七兆印石。
+sc.quest.septem_seal_stone.body1=§o「我們從前也都在他們中間，放縱肉體的私慾，隨著肉體和心中所喜好的去行，本為可怒之子，和別人一樣。」§r
+sc.quest.seven_curses_seal.title=七兆
+sc.quest.seven_curses_seal.body=使用七兆印石，背負舊文明的詛咒。
+sc.quest.seven_curses_seal.body1=§o§5你拿到了它。接觸它吧，你將得知更多的真相。§r
+sc.quest.seven_curses_seal.condition=接觸七兆
+sc.quest.kill_warden.title=監守者
+sc.quest.kill_warden.body=身負七兆詛咒，擊敗監守者，解除一項詛咒。
+sc.quest.kill_warden.body1=§o§5背負詛咒的孩子，渴望光明的孩子，去摘下罪惡之獸的眼睛吧。§r
+sc.quest.seven_curses_unc_5.title=低光失明
+sc.quest.seven_curses_unc_5.body=你解除了詛咒：低光失明。
+sc.quest.seven_curses_unc_5.body1=§o§5你做的很好，很好。§r
+sc.quest.seven_curses_unc_5.condition=解除低光失明
+
 ## 生物志
 
 sc.biogeography.title=生物誌
@@ -657,12 +709,15 @@ sc.quest.spire_remnant.title=§o§l§p[boss]§r高塔餘裔
 sc.quest.spire_remnant.body=§o舊文明的餘泣§r
 sc.quest.spire_remnant.body1=生成於高塔的小Boss，擊敗後獲得石心
 sc.quest.spire_remnant.body2=分兩個階段，當血量低於一定比例後，將變得憤怒，並提高移速
+sc.quest.pale_martyr.title=§o§l§p[boss]§r白衣的殉道者§r
+sc.quest.pale_martyr.body=§o渴望救贖的冤魂§r
+sc.quest.pale_martyr.body1=令人恐懼的boss，在獲得不祥之兆同時等級達到55級的情況下與石化遺骸互動召喚。
+sc.quest.pale_martyr.body2=分兩個階段，一階段為7個§k白衣§r的殉道者，擊敗後會出現白衣的殉道者。
 
 ## 成就
 
 sc.achievements.title=成就
 sc.achievements.description=去吧，去追尋你心中的疑惑，去獲取未知的真相。
-achievements.chapter_not_found=§c找不到成就章節§r
 sc.ach.cobblestone.title=石頭工藝&磐石之旅
 sc.ach.cobblestone.body=歡迎來到磐石之旅！
 sc.ach.andesite.title=獲得安山岩
@@ -683,8 +738,15 @@ sc.ach.stone_food_collector.title=史詩食世石
 sc.ach.stone_food_collector.body=吃掉所有種類的石頭食物
 sc.ach.stone_totem.title=揭卻四兆
 sc.ach.stone_totem.body=擊敗一次石之圖騰
+sc.ach.pale_martyr.title=揭卻五兆
+sc.ach.pale_martyr.body=擊敗一次白衣的殉道者
+sc.ach.seven_curses_seal.title=七兆之影
+sc.ach.seven_curses_seal.body=使用七兆印石
+sc.ach.seven_curses_seal.condition=接觸七兆
 sc.ach.lv5stone_armors.title=五級壓縮石套
 sc.ach.lv5stone_armors.body=湊齊五級壓縮石套
+
+achievements.chapter_not_found=§c找不到成就章節§r
 
 stonecraft.expansion_slab=§r§l§9通用§r
 stonecraft.weapon_only=§r§l§9僅武器§r
@@ -726,6 +788,13 @@ stonecraft.coagulate_armor_lore=§r§f裝備後回復自身§b耐久§r
 stonecraft.keen_lore=§r§f攻擊有機率造成§d暴擊§f§r
 stonecraft.execute_lore=§r§f目標低血量時傷害§4翻倍§r
 stonecraft.sunder_lore=§r§f命中時無視護甲造成額外的§4真實傷害§r
+stonecraft.sonic_lore=§r§f蓄能滿後右鍵發射監守者尖嘯§r
+stonecraft.veil_lore=§r§f蓄能滿後潛行三秒使周圍生物陷入黑暗與遲緩§r
+
+stonecraft.sonic.ready=尖嘯已蓄能
+stonecraft.sonic.not_ready=尖嘯蓄能不足
+stonecraft.veil.ready=幽暗已蓄能
+stonecraft.veil.not_ready=幽暗蓄能不足
 
 stonecraft.stone.step=石頭生物低吟
 stonecraft.stone.hurt=石頭生物受傷
@@ -746,45 +815,47 @@ stonecraft.stone_heart_broken=石心破碎
 stonecraft.stone_heart_hurt=石心損壞
 
 ## 白衣的殉道者
+stonecraft.summon_boss.level_too_low=§c爾靈澄淨，未蒙垂聽§r
 stonecraft.pale_martyr.phase2_line=吾等數目既已滿足，主為何仍不審判！
+stonecraft.spire_remnant.enrage=§5高塔餘裔進入狂暴階段
 
 ## 七兆印石 lore
 stonecraft.septem_seal_line_1=§8使用後解開七兆封印
-stonecraft.septem_seal_line_2=§c七咒
-stonecraft.septem_seal_line_3=§7· 再也無法入睡
+stonecraft.septem_seal_line_2=§c 七咒
+stonecraft.septem_seal_line_3=§7· 無法入睡
 stonecraft.septem_seal_line_4=§7· 無法與村民和行商交易
 stonecraft.septem_seal_line_5=§7· 工具與裝備磨損加倍
 stonecraft.septem_seal_line_6=§7· 受傷更重，石心癒合減半
 stonecraft.septem_seal_line_7=§7· 幽暗之處陷入失明
 stonecraft.septem_seal_line_8=§7· 中立生靈不再對你友善
-stonecraft.septem_seal_line_9=§7· 石化：行動遲緩、永遠饑餓、挖掘疲憊、出手無力
-stonecraft.septem_seal_line_10=§a七祝福
-stonecraft.septem_seal_line_11=§7· 擊敗石造生靈可得石源
+stonecraft.septem_seal_line_9=§7· 陷入石化
+stonecraft.septem_seal_line_10=§a 此外，
+stonecraft.septem_seal_line_11=§7· 擊敗石頭生物可得石源
 stonecraft.septem_seal_line_12=§7· 擊殺生靈額外獲得經驗
 stonecraft.septem_seal_line_13=§7· 週常全清獎勵翻倍
 stonecraft.septem_seal_line_14=§7· 死亡時保留更多經驗
-stonecraft.septem_seal_line_15=§7· 玩偶之力翻倍
-stonecraft.septem_seal_line_16=§7· 免疫監守者的聲波
-stonecraft.septem_seal_line_17=§7· 武器的真正力量得以釋放
+stonecraft.septem_seal_line_15=§7· BOSS戰利品能力翻倍
+stonecraft.septem_seal_line_16=§7· 免疫監守者聲波
+stonecraft.septem_seal_line_17=§7· 部分物品的真正力量得以釋放
 
 ## 七兆印石界面与提示
 stonecraft.septem.title=§5七兆封印
 stonecraft.septem.line1=解開後將背負七道詛咒。
 stonecraft.septem.line2=七道祝福同時生效。
-stonecraft.septem.line3=詛咒可逐條解除，但需代價。
+stonecraft.septem.line3=詛咒可逐條解除。
 stonecraft.septem.ask=確定要解開封印嗎？
 stonecraft.septem.ok=確定
 stonecraft.septem.already=§7你身上已經有七兆封印了。
 stonecraft.septem.no_item=§c封印石不在手上。
 stonecraft.septem.failed=§c封印失敗了。
 stonecraft.septem.done_title=§5§l七兆封印已解
-stonecraft.septem.done_body=§7七道詛咒與七重祝福同時生效，可在磐石大典主頁查看詳情。
+stonecraft.septem.done_body=§7七道詛咒與七重祝福同時生效。
 stonecraft.septem.cmd.no_seal=§7你沒有背負七咒。
 stonecraft.septem.cmd.curse_done=§a已解除詛咒 
 stonecraft.septem.cmd.bless_done=§a已解除祝福 
 stonecraft.septem.cmd.bad_index=§c編號必須是 1~7。
 stonecraft.septem.cancel=再想想
-stonecraft.septem.body=解開後將背負七道詛咒。\n\n七道祝福同時生效。\n\n詛咒可逐條解除，但需代價。\n\n確定要解開封印嗎？
+stonecraft.septem.body=解開後將背負七道詛咒。\n\n七道祝福同時生效。\n\n詛咒可逐條解除。\n\n確定要解開封印嗎？
 
 ## 七咒界面
 stonecraft.septem.curse2_blocked=§c七咒纏身，無法與村民交易。
@@ -827,3 +898,5 @@ stonecraft.locator.status_ready=已就緒
 stonecraft.locator.distance=，距離 
 stonecraft.locator.blocks= 格
 stonecraft.locator.cost=消耗 %s 石源
+
+quest.not_enough.player_tag=你還需要滿足條件：%1

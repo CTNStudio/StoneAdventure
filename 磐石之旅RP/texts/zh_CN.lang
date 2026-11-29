@@ -302,6 +302,8 @@ stonecraft.forge.take_out=已取出物品
 stonecraft.forge.weapon_stored=武器已放入锻造台
 stonecraft.forge.completed_expansion=扩容成功
 stonecraft.forge.completed_socket=镶嵌成功
+stonecraft.achievement.default_subtitle=§7成就达成
+stonecraft.forge.slots=§6槽位: §7%1
 
 api.unexpected_error.quest=任务系统出现未知错误
 stonecraft.welcome.message=欢迎来到磐石之旅，
@@ -317,6 +319,7 @@ quest.not_enough.entity=你还需要 %1 个生物才能完成这个任务
 quest.condition=§e完成条件§r：
 quest.award=§e完成奖励§r：
 quest.item=%1 个 %2;
+quest.item_count= %1 个
 quest.xp=%1 点经验;
 quest.level=%1 级经验;
 quest.stone_point=%1 点石源
@@ -336,6 +339,8 @@ quest.condition.any_item=§6任意之一：§r
 quest.award.header=§e完成奖励§r：
 quest.award.none=无奖励
 quest.or=§e或§r
+sc.text.quote_open=「
+sc.text.quote_close=」
 quest.condition.any_tag_item=§6任意之一：§r
 quest.not_enough.any_tag_item=缺少任意一个该类型的物品：%s
 quest.item_with_tag=属于 §e%s§r 类型的物品
@@ -383,6 +388,7 @@ quest.completed=(§6已完成§r)
 quest.not_completed=(未完成)
 quest.not_completed_yet=§7暂未完成§r
 quest.already_completed=§6已完成§r
+quest.ui.completed=已完成
 quest.reward_claimed_success=§6已领取奖励§r
 quest.reward_already_claimed=§6奖励已领取§r
 quest.reset=§6周常已刷新！§r
@@ -423,8 +429,6 @@ sc.tide.tide_ends=§a石潮平息了...§r
 sc.tide.totem_died=§c§l时空的裂隙已然形成，石潮将有概率在晚上出现§r
 
 stonecraft.tag.stone_food=石头食物
-sc.quest.seven_curses_seal.condition=接触七兆
-sc.quest.seven_curses_unc_5.condition=解除低光失明
 
 sc.menu.achievements=成就
 sc.menu.achievements.body=记录你一路走来的足迹
@@ -436,6 +440,10 @@ stonecraft.settings.display_mode=石心显示设置
 stonecraft.settings.mode.chat=聊天栏模式
 stonecraft.settings.mode.ui=ui模式
 stonecraft.settings.changed=切换模式
+stonecraft.command.clear_stone_heart=§a已清除所有玩家的石心数据。
+stonecraft.command.show_stone_heart=§a已显示所有玩家的石心（持有/上限）。
+stonecraft.command.add_stone_point=§a已增加 %1 点石源
+stonecraft.command.refresh_weekly=§a周常任务已刷新
 
 stonecraft.stone_heart.status=：%1/%2
 stonecraft.attribute.resistance=§7抗性§r
@@ -446,6 +454,22 @@ stonecraft.attribute.bulwark=§8坚壁§r
 stonecraft.attribute.speed=§b迅捷§r
 stonecraft.attribute.coagulate_armor=§7凝甲§r
 stonecraft.attribute.veil=§3幽暗§r
+stonecraft.attribute.wither=§j凋零§r
+stonecraft.attribute.blindness=§5失明§r
+stonecraft.attribute.regeneration=§a再生§r
+stonecraft.attribute.cleansing=§b净化§r
+stonecraft.attribute.stun=§8震击§r
+stonecraft.attribute.battle_fury=§c战意§r
+stonecraft.attribute.concuss=§8昏眩§r
+stonecraft.attribute.bleeding=§c失血§r
+stonecraft.attribute.dash=§b迅突§r
+stonecraft.attribute.accumulate=§d积爆§r
+stonecraft.attribute.combo=§6连锋§r
+stonecraft.attribute.return_blade=§b回锋§r
+stonecraft.attribute.keen=§d锐利§r
+stonecraft.attribute.execute=§4处决§r
+stonecraft.attribute.sunder=§4破甲§r
+stonecraft.attribute.sonic=§3尖啸§r
 
 stonecraft.attributes.none=无护甲属性
 stonecraft.stone_heart.info=: %s/%s
@@ -593,8 +617,8 @@ sc.chapter_6.description=埋葬于幽匿之地的游魂，正诉说着千年的�
 sc.quest.trail_compass.title=寻迹罗盘
 sc.quest.trail_compass.body=在工作台合成寻迹罗盘，探寻远方的未知。
 sc.quest.trail_compass.body1=§o传闻，曾经的冒险家都习惯带上这件罗盘，游历四方。§r
-sc.quest.ominous_bottle.title=不详之瓶
-sc.quest.ominous_bottle.body=获得不详之瓶。
+sc.quest.ominous_bottle.title=不祥之瓶
+sc.quest.ominous_bottle.body=获得不祥之瓶。
 sc.quest.ominous_bottle.body1=§o“你们死在过往的罪恶之中，主叫你们复活。那时，你们在其中行事为人，随从今世的风俗，顺服风中掌权者的首领，就是现今在悖逆之子心中运行的邪灵。”§r
 sc.quest.septem_seal_stone.title=七兆印石
 sc.quest.septem_seal_stone.body=击败白衣的殉道者，获得七兆印石。
@@ -602,12 +626,14 @@ sc.quest.septem_seal_stone.body1=§o“我们从前也都在他们中间，放�
 sc.quest.seven_curses_seal.title=七兆
 sc.quest.seven_curses_seal.body=使用七兆印石，背负旧文明的诅咒。
 sc.quest.seven_curses_seal.body1=§o§5你拿到了它。接触它吧，你将得知更多的真相。§r
+sc.quest.seven_curses_seal.condition=接触七兆
 sc.quest.kill_warden.title=监守者
 sc.quest.kill_warden.body=身负七兆诅咒，击败监守者，解除一项诅咒。
 sc.quest.kill_warden.body1=§o§5背负诅咒的孩子，渴望光明的孩子，去摘下罪恶之兽的眼睛吧。§r
 sc.quest.seven_curses_unc_5.title=低光失明
 sc.quest.seven_curses_unc_5.body=你解除了诅咒：低光失明。
 sc.quest.seven_curses_unc_5.body1=§o§5你做的很好，很好。§r
+sc.quest.seven_curses_unc_5.condition=解除低光失明
 
 ## 生物志
 
@@ -692,7 +718,6 @@ sc.quest.pale_martyr.body2=分两个阶段，一阶段为7个§k白衣§r的殉�
 
 sc.achievements.title=成就
 sc.achievements.description=去吧，去追寻你心中的疑惑，去获取未知的真相。
-achievements.chapter_not_found=§c找不到成就章节§r
 sc.ach.cobblestone.title=石头工艺&磐石之旅
 sc.ach.cobblestone.body=欢迎来到磐石之旅！
 sc.ach.andesite.title=获得安山岩
@@ -717,8 +742,11 @@ sc.ach.pale_martyr.title=揭却五兆
 sc.ach.pale_martyr.body=击败一次白衣的殉道者
 sc.ach.seven_curses_seal.title=七兆之影
 sc.ach.seven_curses_seal.body=使用七兆印石
+sc.ach.seven_curses_seal.condition=接触七兆
 sc.ach.lv5stone_armors.title=五级压缩石套
 sc.ach.lv5stone_armors.body=凑齐五级压缩石套
+
+achievements.chapter_not_found=§c找不到成就章节§r
 
 stonecraft.expansion_slab=§r§l§9通用§r
 stonecraft.weapon_only=§r§l§9仅武器§r
@@ -789,44 +817,45 @@ stonecraft.stone_heart_hurt=石心损坏
 ## 白衣的殉道者
 stonecraft.summon_boss.level_too_low=§c尔灵澄净，未蒙垂听§r
 stonecraft.pale_martyr.phase2_line=§c吾等数目既已满足，主为何仍不审判！§r
+stonecraft.spire_remnant.enrage=§5高塔余裔进入狂暴阶段
 
 ## 七兆印石 lore
 stonecraft.septem_seal_line_1=§8使用后解开七兆封印
 stonecraft.septem_seal_line_2=§c 七咒
-stonecraft.septem_seal_line_3=§7· 再也无法入睡
+stonecraft.septem_seal_line_3=§7· 无法入睡
 stonecraft.septem_seal_line_4=§7· 无法与村民和行商交易
 stonecraft.septem_seal_line_5=§7· 工具与装备磨损加倍
 stonecraft.septem_seal_line_6=§7· 受伤更重，石心愈合减半
 stonecraft.septem_seal_line_7=§7· 幽暗之处陷入失明
 stonecraft.septem_seal_line_8=§7· 中立生灵不再对你友善
-stonecraft.septem_seal_line_9=§7· 石化：行动迟缓、永远饥饿、挖掘疲惫、出手无力
+stonecraft.septem_seal_line_9=§7· 陷入石化
 stonecraft.septem_seal_line_10=§a 此外，
 stonecraft.septem_seal_line_11=§7· 击败石头生物可得石源
 stonecraft.septem_seal_line_12=§7· 击杀生灵额外获得经验
 stonecraft.septem_seal_line_13=§7· 周常全清奖励翻倍
 stonecraft.septem_seal_line_14=§7· 死亡时保留更多经验
-stonecraft.septem_seal_line_15=§7· BOSS战利品效果翻倍
-stonecraft.septem_seal_line_16=§7· 免疫监守者的声波
+stonecraft.septem_seal_line_15=§7· BOSS战利品能力翻倍
+stonecraft.septem_seal_line_16=§7· 免疫监守者声波
 stonecraft.septem_seal_line_17=§7· 部分物品的真正力量得以释放
 
 ## 七兆印石界面与提示
 stonecraft.septem.title=§5七兆封印
 stonecraft.septem.line1=解开后将背负七道诅咒。
 stonecraft.septem.line2=七道祝福同时生效。
-stonecraft.septem.line3=诅咒可逐条解除，但需代价。
+stonecraft.septem.line3=诅咒可逐条解除。
 stonecraft.septem.ask=确定要解开封印吗？
 stonecraft.septem.ok=确定
 stonecraft.septem.already=§7你身上已经有七兆封印了。
 stonecraft.septem.no_item=§c封印石不在手上。
 stonecraft.septem.failed=§c封印失败了。
 stonecraft.septem.done_title=§5§l七兆封印已解
-stonecraft.septem.done_body=§7七道诅咒与七重祝福同时生效，可在磐石大典主页查看详情。
+stonecraft.septem.done_body=§7七道诅咒与七重祝福同时生效。
 stonecraft.septem.cmd.no_seal=§7你没有背负七咒。
 stonecraft.septem.cmd.curse_done=§a已解除诅咒 
 stonecraft.septem.cmd.bless_done=§a已解除祝福 
 stonecraft.septem.cmd.bad_index=§c编号必须是 1~7。
 stonecraft.septem.cancel=再想想
-stonecraft.septem.body=解开后将背负七道诅咒。\n\n七道祝福同时生效。\n\n诅咒可逐条解除，但需代价。\n\n确定要解开封印吗？
+stonecraft.septem.body=解开后将背负七道诅咒。\n\n七道祝福同时生效。\n\n诅咒可逐条解除\n\n确定要解开封印吗？
 
 ## 七咒界面
 stonecraft.septem.curse2_blocked=§c七咒缠身，无法与村民交易。
@@ -860,7 +889,7 @@ stonecraft.locator.entry.stone_hoodoo_fields=石柱荒原
 stonecraft.locator.entry.ancient_stone_altar=古石祭坛
 stonecraft.locator.entry.snatcher_camp=掠宝者营地
 stonecraft.locator.entry.stone_battle_tower=石之战塔
-stonecraft.locator.entry.stone_sacrifice_land=石祭之地
+stonecraft.locator.entry.stone_sacrifice_land=石祭堡垒
 stonecraft.locator.entry.sunken_stone_altar=沉没古石祭坛
 stonecraft.locator.btn_locate=定位
 stonecraft.locator.btn_back=取消
@@ -869,3 +898,5 @@ stonecraft.locator.status_ready=已就绪
 stonecraft.locator.distance=，距离 
 stonecraft.locator.blocks= 格
 stonecraft.locator.cost=消耗 %s 石源
+
+quest.not_enough.player_tag=你还需要满足条件：%1

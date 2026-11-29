@@ -47,7 +47,7 @@ export function collectAchievementDefinitions(chapters = [ACHIEVEMENTS_CHAPTER],
 		id: ACHIEVEMENT_ID_PREFIX + quest.id,
 		questId: quest.id,
 		title: typeof quest.title === "string" ? quest.title : quest.title?.translate ?? quest.id,
-		subtitle: firstDescriptionLine(quest.description) ?? "§7成就达成",
+		subtitle: firstDescriptionLine(quest.description) ?? "stonecraft.achievement.default_subtitle",
 		icon: iconOf(quest),
 	}));
 }

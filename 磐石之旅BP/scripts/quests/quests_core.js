@@ -413,12 +413,13 @@ export function checkQuestConditionWithQuest(player, quest) {
         const current = getBreakCount(player, quest.id);
         if (current < required) {
             messages.push({
-                rawtext: [
-                    { text: "还需要挖掘 " },
-                    { text: required.toString() },
-                    { text: " 个 " },
-                    breakBlockNameNode(condition.breakBlock)
-                ]
+                translate: "quest.not_enough.break_block",
+                with: {
+                    rawtext: [
+                        { text: required.toString() },
+                        breakBlockNameNode(condition.breakBlock)
+                    ]
+                }
             });
         }
     }
@@ -521,9 +522,9 @@ export function giveQuestAward(player, quest) {
         const message = {
             rawtext: [
                 prefix,
-                { text: "「" },
+                { translate: "sc.text.quote_open" },
                 titleMessage,
-                { text: "」" }
+                { translate: "sc.text.quote_close" }
             ]
         };
         player.sendMessage(message);
@@ -675,7 +676,12 @@ export function buildQuestBody(quest, player) {
             const progress = player ? progressSuffix(player, quest, current, required) : "";
             body.rawtext.push({ text: "  " });
             body.rawtext.push(name);
-            body.rawtext.push({ text: ` ${required} 个${progress}\n` });
+            body.rawtext.push({
+                translate: "quest.item_count",
+                with: { rawtext: [{ text: required.toString() }] }
+            });
+            body.rawtext.push({ text: progress });
+            body.rawtext.push({ text: "\n" });
         }
     } else if (condition.hitEntityWithItem) {
         const required = condition.hitEntityWithItem.amount || 1;
@@ -772,9 +778,9 @@ export function notifyAchievementComplete(player, quest) {
     const message = {
         rawtext: [
             prefix,
-            { text: "「" },
+            { translate: "sc.text.quote_open" },
             titleMessage,
-            { text: "」" }
+            { translate: "sc.text.quote_close" }
         ]
     };
     displayMessage(player, message);
@@ -788,9 +794,9 @@ export function notifyQuestCompleted(player, quest) {
     displayMessage(player, {
         rawtext: [
             { translate: "quest.done" },
-            { text: "「" },
+            { translate: "sc.text.quote_open" },
             titleMessage,
-            { text: "」" }
+            { translate: "sc.text.quote_close" }
         ]
     });
 }

@@ -188,9 +188,9 @@ function notifyWeeklyComplete(player, quest) {
     const message = {
         rawtext: [
             { translate: "sc.weekly.completed" },
-            { text: "「" },
+            { translate: "sc.text.quote_open" },
             titleMessage,
-            { text: "」" }
+            { translate: "sc.text.quote_close" }
         ]
     };
     displayMessage(player, message);

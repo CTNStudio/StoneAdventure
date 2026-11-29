@@ -566,7 +566,7 @@ function enterPhaseTwo(boss, diff) {
     try {
         for (const player of dimension.getPlayers({ location: center, maxDistance: 32 })) {
             try {
-                player.sendMessage("§5高塔余裔进入狂暴阶段");
+                player.sendMessage({ translate: "stonecraft.spire_remnant.enrage" });
             } catch {
             }
         }

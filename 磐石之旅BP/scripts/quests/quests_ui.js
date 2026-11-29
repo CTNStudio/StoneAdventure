@@ -174,7 +174,7 @@ function showQuestDetail(player, quest, returnCallback) {
         form.button2({ translate: "quest.claim_reward" });
     } else if (!manualReward) {
         //没有手动领奖步骤（生物志）：奖励在提交时已经发放，这里只是状态说明
-        form.button2({ text: "已完成" });
+        form.button2({ translate: "quest.ui.completed" });
     } else {
         form.button2({ translate: "quest.reward_claimed" });
     }

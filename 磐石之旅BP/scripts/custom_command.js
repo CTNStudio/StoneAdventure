@@ -48,7 +48,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
             }
             const executor = origin.sourceEntity;
             if (executor) {
-                executor.sendMessage("§a已清除所有玩家的石心数据。");
+                executor.sendMessage({ translate: "stonecraft.command.clear_stone_heart" });
             }
         }
     );
@@ -70,7 +70,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 }
             }
             if (executor) {
-                executor.sendMessage("§a已显示所有玩家的石心（持有/上限）。");
+                executor.sendMessage({ translate: "stonecraft.command.show_stone_heart" });
             }
         }
     );
@@ -89,7 +89,10 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
             addStonePoint(player, amount);
             return {
                 status: CustomCommandStatus.Success,
-                message: `增加 ${amount} 点石源`,
+                message: {
+                    translate: "stonecraft.command.add_stone_point",
+                    with: { rawtext: [{ text: String(amount) }] }
+                },
             };
         }
     );
@@ -104,7 +107,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
             forceRefreshWeekly();
             return {
                 status: CustomCommandStatus.Success,
-                message: "周常任务已刷新",
+                message: { translate: "stonecraft.command.refresh_weekly" },
             };
         }
     );
