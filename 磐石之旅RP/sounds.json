@@ -457,6 +457,57 @@
         },
         "pitch": [0.8, 1.2],
         "volume": 1.0
+      },
+      "stonecraft:pale_martyr_shard": {
+        "events": {
+          "ambient": "stonecraft.stone.step",
+          "death": "stonecraft.stone.death",
+          "hurt": {
+            "sound": "stonecraft.stone.hurt",
+            "volume": 1.0
+          },
+          "step": {
+            "pitch": 1.0,
+            "sound": "stonecraft.stone.step",
+            "volume": 1.0
+          }
+        },
+        "pitch": [0.8, 1.2],
+        "volume": 1.0
+      },
+      "stonecraft:pale_martyr": {
+        "events": {
+          "ambient": "stonecraft.stone.step",
+          "death": "stonecraft.stone.death",
+          "hurt": {
+            "sound": "stonecraft.stone.hurt",
+            "volume": 1.0
+          },
+          "step": {
+            "pitch": 1.0,
+            "sound": "stonecraft.stone.step",
+            "volume": 1.0
+          }
+        },
+        "pitch": [0.8, 1.2],
+        "volume": 1.0
+      },
+      "stonecraft:pale_martyr_shade": {
+        "events": {
+          "ambient": "stonecraft.stone.step",
+          "death": "stonecraft.stone.death",
+          "hurt": {
+            "sound": "stonecraft.stone.hurt",
+            "volume": 1.0
+          },
+          "step": {
+            "pitch": 1.0,
+            "sound": "stonecraft.stone.step",
+            "volume": 1.0
+          }
+        },
+        "pitch": [0.8, 1.2],
+        "volume": 1.0
       }
     }
   }
