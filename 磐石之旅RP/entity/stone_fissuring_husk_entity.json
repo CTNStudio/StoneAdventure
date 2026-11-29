@@ -32,8 +32,7 @@
         "bob": "animation.humanoid.bob",
         "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
         "swimming": "animation.humanoid.swimming",
-        "use_item_progress": "animation.humanoid.use_item_progress"/*,
-        "creeper_swelling": "animation.creeper.swelling"*/
+        "use_item_progress": "animation.humanoid.use_item_progress"
       },
       "animation_controllers": [
         {
@@ -62,7 +61,8 @@
         },
         {
           "damage_nearby_mobs": "controller.animation.humanoid.damage_nearby_mobs"
-        },
+        },
+
         {
           "swimming": "controller.animation.humanoid.swimming"
         },
