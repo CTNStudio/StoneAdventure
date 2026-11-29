@@ -71,6 +71,7 @@ tile.stonecraft:stone_convert_table.name=石头转换台
 tile.stonecraft:stone_smithing_table.name=石头锻造台
 tile.stonecraft:stone_crafting_table.name=石头工作台
 tile.stonecraft:stone_essence_ore.name=石髓矿石
+tile.stonecraft:cobblestone_essence_ore.name=圆石石髓矿石
 tile.stonecraft:deepslate_stone_essence_ore.name=深层石髓矿石
 tile.stonecraft:stone_summoner.name=血祭石柱
 tile.stonecraft:stone_summoner_activated.name=激活的血祭石柱

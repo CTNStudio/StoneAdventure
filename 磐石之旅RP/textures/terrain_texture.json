@@ -19,6 +19,9 @@
     "lv5stone": {
       "textures": "textures/blocks/compressed_stones/lv5"
     },
+    "cobblestone_essence_ore": {
+      "textures": "textures/blocks/cobblestone_essence_ore"
+    },
     "stone_essence_ore": {
       "textures": "textures/blocks/stone_essence_ore"
     },
