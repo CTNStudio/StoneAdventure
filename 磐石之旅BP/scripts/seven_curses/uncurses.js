@@ -1,11 +1,4 @@
-//七兆解咒：把「某条诅咒怎么解除」写成声明式规则表。
-//
-//加一条解咒 = 往 UNCURSE_RULES 加一个对象（不用改任何派发代码）。
-//加一种新的触发方式（不是击杀，而是使用物品 / 踩到某处 / 到达某地……）= 在文件底部
-//加一段对应的订阅，从 rulesFor("<新 trigger>") 取规则；规则表结构不用动。
-//
-//解除的保证：removeCurse 只去掉 tag，而每条诅咒的效果都是每 tick 重读 tag + hasCurse
-//判定的，所以 tag 一没就不会再被施加；已经贴在身上的即时效果由各模块的 onRemoved 清掉。
+
 import { world } from "@minecraft/server";
 import { hasCurse, hasSeal, removeCurse } from "./index.js";
 import { CURSE } from "./curse.js";
