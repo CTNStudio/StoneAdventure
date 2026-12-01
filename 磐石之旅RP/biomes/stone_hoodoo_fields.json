@@ -5,6 +5,15 @@
       "identifier": "stonecraft:stone_hoodoo_fields" 
     },
     "components": {
+      "minecraft:atmosphere_identifier": {
+        "atmosphere_identifier": "stonecraft:barren_atmospherics"
+      },
+      "minecraft:lighting_identifier": {
+        "lighting_identifier": "minecraft:default_lighting"
+      },
+      "minecraft:color_grading_identifier": {
+        "color_grading_identifier": "minecraft:default_color_grading"
+      },
       "minecraft:sky_color": {
         "sky_color": "#696969" //天空颜色，改改改
       }, //你不加这玩意那就是默认群系的天空
