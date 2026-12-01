@@ -5,6 +5,7 @@ import { tryBulwarkBlock } from '../forge/armor_timed_effects.js';
 import { canBlock } from '../lib/StoneAPI/shield.js';
 import { hasCurse } from '../seven_curses/index.js';
 import { CURSE } from '../seven_curses/curse.js';
+import { updateStoneHeartDisplay } from './stone_heart_display.js';
 
 const regenDelay = 100;
 const regenSpeed = 0.5;
@@ -46,7 +47,8 @@ function notifyStoneHeartChanged(player, stoneHeart, stoneHeartMax) {
   }
 
   const displayMode = getDisplayMode(player);
-  if (displayMode === displayModes.ui) {
+  //ui 与 actionbar 模式由 updateStoneHeartDisplay 持续刷新，不再额外发消息
+  if (displayMode === displayModes.ui || displayMode === displayModes.actionbar) {
     return;
   }
 
@@ -175,6 +177,8 @@ function regenStoneHeart() {
     }
 
     const stoneHeart = getStoneHeart(player);
+    //显示跟着回血循环走（5 刻一次），不再单独开 2 刻定时器
+    updateStoneHeartDisplay(player, stoneHeart, stoneHeartMax);
 
     if (stoneHeart >= stoneHeartMax) {
       if (stoneHeart !== stoneHeartMax) {

@@ -242,11 +242,11 @@ export function initPlayerAttributes() {
     });
   }
 
-  //每秒全量兜底一次（值没变不会写动态属性，代价只有 22 次内存比较 + 每秒一次效果扫描）
+  //每 5 秒全量兜底一次（值没变不会写动态属性，代价只有 22 次内存比较 + 每 5 秒一次效果扫描）
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
       if (!isPlayerValid(player)) continue;
       updatePlayerAttributes(player);
     }
-  }, 20);
+  }, 100);
 }

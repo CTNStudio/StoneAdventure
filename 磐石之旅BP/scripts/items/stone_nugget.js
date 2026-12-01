@@ -10,8 +10,9 @@ world.afterEvents.entitySpawn.subscribe((event) => {
     if (STOP_SOUND_BALLS.includes(entity.typeId)) {
         let ticks = 0;
 
+        //压制投掷时的弓声余音：前 5 刻足够盖住起手音，不必整段循环 20 次
         const intervalId = system.runInterval(() => {
-            if (!entity.isValid || ticks >= 20) {
+            if (!entity.isValid || ticks >= 5) {
                 system.clearRun(intervalId);
                 return;
             }

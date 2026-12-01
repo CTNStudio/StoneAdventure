@@ -36,7 +36,6 @@ import './entities/stone_vagabond.js';
 import './entities/abyss_eye.js';
 import "./stone_heart/stone_heart_eat.js";
 import "./stone_heart/stone_heart_feedback.js";
-import './stone_heart/stone_heart_display.js';
 import "./forge/forge_core.js";
 import { initPlayerAttributes } from "./forge/player_attributes.js";
 import { initWeaponEffects } from "./forge/weapon_effects.js";

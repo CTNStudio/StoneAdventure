@@ -1,14 +1,20 @@
-import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+import { system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
+//按钮顺序就是这里声明的顺序：ui → 聊天栏 → 动作栏
 export const displayModes = {
+    ui: "ui",
     chat: "chat",
-    ui: "ui"
+    actionbar: "actionbar"
 };
+
+const MODE_ORDER = [displayModes.ui, displayModes.chat, displayModes.actionbar];
 
 const storageKey = "stonecraft:display_mode";
 const modeKeys = {
+    [displayModes.ui]: "stonecraft.settings.mode.ui",
     [displayModes.chat]: "stonecraft.settings.mode.chat",
-    [displayModes.ui]: "stonecraft.settings.mode.ui"
+    [displayModes.actionbar]: "stonecraft.settings.mode.actionbar"
 };
 
 export function getDisplayMode(player) {
@@ -30,39 +36,45 @@ export function showSettingsMenu(player, backCallback) {
         .button({ translate: "gui.back" });
 
     form.show(player).then(response => {
-        if (response.canceled) return;
+        if (response.canceled || response.selection === undefined) return;
         if (response.selection === 1) {
             if (backCallback) backCallback(player);
             return;
         }
-        if (response.selection === 0) {
-            showStoneHeartSettings(player, () => showSettingsMenu(player, backCallback));
-        }
+        showStoneHeartSettings(player, backCallback);
     });
 }
 
+//点一项就写进玩家动态属性，然后立刻重开自己刷新"当前"标记
 function showStoneHeartSettings(player, backCallback) {
-    const form = new ModalFormData()
+    const current = getDisplayMode(player);
+
+    const form = new ActionFormData()
         .title({ translate: "stonecraft.settings.stone_heart" })
-        .dropdown(
-            { translate: "stonecraft.settings.display_mode" },
-            [
-                { translate: "stonecraft.settings.mode.chat" },
-                { translate: "stonecraft.settings.mode.ui" }
-            ]
-        );
+        .body({ translate: "stonecraft.settings.body" });
+
+    for (const mode of MODE_ORDER) {
+        const parts = [{ translate: modeKeys[mode] }];
+        if (mode === current) parts.push({ text: "  " }, { translate: "stonecraft.settings.current" });
+        form.button({ rawtext: parts });
+    }
+
+    form.button({ translate: "gui.back" });
 
     form.show(player).then(response => {
-        if (response.canceled) return;
-        if (backCallback) backCallback(player);
+        if (response.canceled || response.selection === undefined) return;
 
-        const selectedIndex = response.formValues?.[0];
-        const selectedMode = selectedIndex === 1 ? displayModes.ui : displayModes.chat;
-        setDisplayMode(player, selectedMode);
+        const picked = MODE_ORDER[response.selection];
+        if (!picked) {
+            if (backCallback) backCallback(player);
+            return;
+        }
+
+        setDisplayMode(player, picked);
         player.sendMessage({
             translate: "stonecraft.settings.changed",
-            with: { rawtext: [{ translate: modeKeys[selectedMode] }] }
+            with: { rawtext: [{ translate: modeKeys[picked] }] }
         });
-        if (backCallback) backCallback(player);
+        system.run(() => showStoneHeartSettings(player, backCallback));
     });
 }
