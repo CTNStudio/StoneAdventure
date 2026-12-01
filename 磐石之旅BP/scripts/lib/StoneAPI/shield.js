@@ -316,6 +316,18 @@ function subscribeOnce() {
 				player.playSound("item.shield.block");
 			} catch {
 			}
+			//格挡后熄灭玩家身上的火。点燃可能发生在受击事件之前，也可能之后，
+			//所以同刻先试一次、下一拍再补一次，把"被烧一下"压到最短。
+			const canIgnite = cause === "projectile" || cause === "entityAttack"
+				|| cause === "mobAttack" || cause === "entityExplosion";
+			if (canIgnite) {
+				player.extinguishFire(false);
+				system.runTimeout(() => {
+					if (!player.isValid) return;
+					const fire = player.getComponent(EntityComponentTypes.OnFire);
+					if (fire && fire.onFireTicksRemaining > 0) player.extinguishFire(false);
+				},);
+			}
 			//原版按取整后的伤害算（2.5 记作 3）：不足 3 点不消耗，3 点及以上消耗 伤害+1
 			const blocked = Math.round(damage);
 			const durabilityCost = blocked < 3 ? 0 : blocked + 1;
