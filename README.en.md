@@ -4,7 +4,7 @@
 
 [![Release](https://img.shields.io/github/v/release/CTNStudio/StoneAdventure?label=release&sort=semver&color=2f81f7)](https://github.com/CTNStudio/StoneAdventure/releases)
 [![License](https://img.shields.io/github/license/CTNStudio/StoneAdventure?label=license&color=2ea043)](LICENSE)
-[![Minecraft](https://img.shields.io/badge/Minecraft_Bedrock-1.26.40%2B-3C8527)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft_Bedrock-1.26.60%2B-3C8527)](https://www.minecraft.net/)
 [![Downloads](https://img.shields.io/github/downloads/CTNStudio/StoneAdventure/total?label=downloads&color=e3b341)](https://github.com/CTNStudio/StoneAdventure/releases)
 [![Issues](https://img.shields.io/github/issues/CTNStudio/StoneAdventure?label=issues&color=d73a49)](https://github.com/CTNStudio/StoneAdventure/issues)
 
@@ -16,8 +16,8 @@ Icon designed by [@星零大队长](https://www.mcmod.cn/author/29211.html). A [
 
 | | |
 | --- | --- |
-| Latest release | **1.2.2** |
-| Requires | **Minecraft Bedrock 1.26.40+** |
+| Latest release | **1.3.0** |
+| Requires | **Minecraft Bedrock 1.26.60+** |
 | Type | Behavior Pack + Resource Pack (add-on) |
 | Languages | 简体中文 / 繁體中文 / English / Русский |
 
@@ -54,10 +54,13 @@ Mine stone and hunt stone creatures to stockpile stone and compressed stone, the
 
 - **Stone as currency** — every cobblestone converts into power
 - **Five compression tiers** — nine stone become one; everything builds on this
-- **Marrow gems** — 20+ socketable gems, each with a dedicated gear slot
+- **Inlaid Essence Beads** — 20+ socketable beads, each with a dedicated gear slot
 - **Stone Codex** — quests, achievements and a shop in one book
 - **Stone source and weekly quests** — sell coins for source, three new weeklies every game-week
 - **Stone hearts** — a second health pool that regenerates out of combat
+- **Stone shields** — sneak to raise one; higher tiers hit back harder
+- **The Seven Seals** — take on seven curses and seven blessings at once
+- **Trail Compass** — spend stone source to locate biomes and landmarks
 - **Stone tide** — after you beat the boss, weekend nights can turn into a siege
 - **Multiple bosses** — the Stone Totem, the Tower Scion, each a different fight
 - **Battle towers** — eight floors of escalating trials
@@ -71,7 +74,7 @@ Mine stone and hunt stone creatures to stockpile stone and compressed stone, the
 1. **Mine** — cobblestone, deepslate, or stone creatures give you stone and stone nuggets.
 2. **Compress** — 9 stone become one tier-1 compressed stone, 9 tier-1 become tier-2, and so on up to tier 5; tier 4 and above need the **Stone Crafting Table**.
 3. **Upgrade** — turn compressed stone into tools, weapons and armor. The higher the tier, the stronger.
-4. **Explore** — head into the Boulder Wasteland, Abandoned Post and Battle Tower for stone marrow, marrow gems and expansion slabs.
+4. **Explore** — head into the Boulder Wasteland, Abandoned Post and Battle Tower for stone marrow, inlaid essence beads and expansion slabs.
 5. **Challenge** — gather a Blood Sacrifice Bottle and summon **the Stone Totem**. Beat it and the world remembers you: the Stone Tide begins.
 
 Along the way keep the **Stone Codex** open — it always tells you what to do next.
@@ -87,7 +90,7 @@ Items are the bulk of this add-on, and almost all of them are tied to stone.
 - **Stone tools and weapons** — axes, pickaxes, shovels, hoes and swords are fully covered and kept up to date with new Minecraft versions; there are also hammers, spears, slingshots and a multi-tool.
 - **Stone armor** — crafted from compressed stone of each tier, with stronger protection the higher you go; tier 4 and above are also made in the **Stone Crafting Table**.
 - **More food** — stone bread, stone apple, stone carrot, stone melon slice… and the Stone Snickers.
-- **More items** — stone nuggets, the Hidden Stone, lava remains, stone marrow, marrow gems, expansion slabs and stone coins.
+- **More items** — stone nuggets, the Hidden Stone, lava remains, stone marrow, inlaid essence beads, expansion slabs, stone coins, stone shields, the Trail Compass and the Sevenfold Seal Stone.
 
 > **Tip**: tier-5 compressed stone items can no longer burn, so dropping them in lava is not a disaster.
 
@@ -105,7 +108,7 @@ Here stone stops being a stepping stone and becomes a real resource.
 
 ![blocks](https://s41.ax1x.com/2026/08/29/pnPAMcD.png)
 
-### Marrow gems
+### Inlaid Essence Beads
 
 Socket a gem into gear and the gear gains its affix. **Each gem is restricted to specific slots** — put it in the wrong place and nothing happens. The table below covers only part of the set.
 
@@ -125,15 +128,20 @@ Socket a gem into gear and the gear gains its affix. **Each gem is restricted to
 | Swiftness | Boots | Grants swiftness |
 | Reforge | Weapon | Restores durability every 3s, amount = level |
 | Plate Mend | Armor | Restores durability every 3s, amount = level |
+| Keen | Weapon | Attacks have a chance to critically hit |
+| Execute | Sword | Damage doubles against low-health targets |
+| Sunder | Axe | Hits pierce armor for extra true damage |
+| Sonic | Weapon | At full charge, right-click to fire a Warden shriek |
+| Veil | Armor | At full charge, sneaking blinds and slows nearby creatures |
 
 ### Stone Codex
 
 The **quest book, achievement list and shop** in one — the newcomer's guide and the backbone of the whole gameplay loop.
 
 - **Chapter quests** — starting from mining and compressing, advancing chapter by chapter into exploration, combat and boss fights; progress is tracked automatically and submitted automatically, rewards are claimed in the book.
-- **Achievements** — long-term goals independent of quests, claimed manually.
-- **Shop** — spend **stone source** on coins, marrow gems, expansion slabs, Star Stones and other rare goods.
-- **Settings** — switch how stone hearts are displayed; if the UI flickers or the action bar does not show, switch to **chat mode**.
+- **Achievements** — long-term goals independent of quests; finishing one pops a toast, and rewards are claimed manually.
+- **Shop** — spend **stone source** on coins, inlaid essence beads, expansion slabs, Star Stones and other rare goods.
+- **Settings** — pick how stone hearts are displayed, in three modes: **UI** (graphic on the action bar), **Chat** (a message whenever the value changes) and **Action bar** (plain text that always occupies the action bar). If the UI flickers or the action bar stays empty, switch to **chat mode**.
 
 > You can also open the Stone Codex with the `/sab` command.
 
@@ -149,9 +157,9 @@ The stone world has an economy of its own:
 
 **Stone hearts** — a second life bar independent of your health:
 
-- Small boss **Tower Scion** drops stone hearts; eating one grants **4 stone hearts**.
+- Small boss **Tower Scion** drops stone hearts; eating one grants **2 stone hearts**.
 - Stone hearts absorb damage first; out of combat they regenerate slowly after 5 seconds, and hunger does not affect them.
-- The display mode can be switched in the Stone Codex settings (UI / chat).
+- The display mode can be switched in the Stone Codex settings (UI / chat / action bar).
 
 **Stone Tide** — the world's "thank-you gift" after you beat the boss:
 
@@ -160,17 +168,40 @@ The stone world has an economy of its own:
 - When it breaks out, large numbers of stone creatures spawn around players.
 - You **cannot sleep** during a Stone Tide.
 
+### The Sevenfold Seal
+
+Defeating the boss **White-Robed Martyr** drops the **Sevenfold Seal Stone** (one per player). Right-click to use it and you gain seven curses and seven blessings at once.
+
+| Seven curses | Sevenfold blessings |
+| --- | --- |
+| Petrified | Stone creatures you kill yield stone source |
+| Take more damage; stone hearts heal at half rate | Kills grant extra experience |
+| Cannot trade with villagers or wandering traders | Weekly completion rewards are doubled |
+| Tools and armor wear twice as fast | Keep more experience on death |
+| Neutral creatures turn hostile | Immune to the Warden's sonic boom |
+| Blinded in the dark | Boss loot effects are doubled |
+| Can never sleep | Some items reveal their true power |
+
+### Trail Compass
+
+Crafted at a crafting table. Right-click to open its menu and spend **stone source** to locate a chosen biome or structure:
+
+- **Biomes** — reports exact coordinates and distance.
+- **Structures** — runs the vanilla locate; read the result in chat.
+- **Cost** — **50 stone source** per use, with a **5-minute** cooldown.
+
 ### Mobs
 
 - [Stone Guardian](https://www.mcmod.cn/item/695533.html): a stone creature whose attacks apply Slowness.
-- [Stone Archer](https://www.mcmod.cn/item/695532.html): ranged attacker that drops arrows, with sandstone and deepslate variants.
+- [Stone Archer](https://www.mcmod.cn/item/695532.html): ranged attacker with sandstone and deepslate variants.
 - [Stone Vendor](https://www.mcmod.cn/item/698394.html): neutral, trades in stone coins.
-- **Stone Golem**: splits into Stone Guardians (nerfed — no longer summons endlessly).
-- **Stone Wanderer**, **Bursting Shell**: common hostile stone creatures, the backbone of a Stone Tide.
-- **Wandering Collector**: a roaming trader, its offers rebalanced several times.
-- **Pillage Seeker**: belongs to the illager faction but never joins raids; roams the plains camps and attacks villagers, wandering traders, wandering collectors and you.
+- **Stone Golem**: splits into Stone Guardians.
+- **Stone Wanderer**, **Bursting Shell**: hostile stone creatures found in the Boulder Wasteland.
+- **Wandering Collector**: a roaming trader.
+- **Pillage Seeker**: belongs to the illager faction; roams the plains camps and attacks villagers, wandering traders, wandering collectors and you.
 - **Sculk Statue**: spawns in the Deep Dark, hides among sculk blocks and summons stone golems when prey comes close.
-- **Tower Scion**: mini-boss at the top of a Battle Tower; in its second phase it moves faster and gains 40% damage reduction.
+- **Tower Scion**: mini-boss at the top of a Battle Tower; it has two phases.
+- **White-Robed Martyr**: a boss that splits into seven shards and drops the **Sevenfold Seal Stone**.
 - **Stone Totem**: the boss — two phases and four forms.
 
 There are also **Mossy Guardian**, **Sandstone Guardian**, **Molten Golem** and **Ancient Stone Guardian** variants; the in-game **Bestiary** records your kills and discoveries.
@@ -184,6 +215,7 @@ There are also **Mossy Guardian**, **Sandstone Guardian**, **Molten Golem** and 
 - **Pillage Seeker Camp**: pillage seekers camp in the plains.
 - **Stone Fortress**: a full-scale stronghold where loot and danger come together.
 - **Ancient Stone Altar**: in the Boulder Wasteland; the Sacrificial Dagger is on the upper floor, the Blood Pillar on the lower one.
+- **Sculk Altar**: buried in the Deep Dark; this is where the White-Robed Martyr is summoned.
 - **Blood Sacrifice Fortress**: an underground fortress whose roof already carries tier-5 compressed stone and an activated Blood Pillar — summon the boss without any sacrifice.
 - **Stone Battle Tower**: eight floors, with the Tower Scion guarding the top.
 
@@ -215,7 +247,7 @@ The surface is made of cobblestone. This is where the **Ancient Stone Altar** is
 1. Download the latest release from [Releases](https://github.com/CTNStudio/StoneAdventure/releases).
 2. Double-click the file to import, or use Settings → Storage → Import in game.
 3. Create a world and enable **both** the behavior pack and the resource pack in world settings.
-4. Make sure you are on **1.26.40 or newer**, otherwise the behavior pack will fail to load.
+4. Make sure you are on **1.26.60 or newer**, otherwise the behavior pack will fail to load.
 
 ---
 

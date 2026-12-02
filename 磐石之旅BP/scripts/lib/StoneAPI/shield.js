@@ -176,31 +176,34 @@ function knockbackAttacker(player, attacker) {
 	} catch {
 	}
 }
-//反弹箭矢：朝射击者生成一支反向箭矢
-function reflectArrow(player, shooter) {
-	try {
-		const from = player.getHeadLocation();
-		const to = shooter.getHeadLocation();
-		let dx = to.x - from.x;
-		let dy = to.y - from.y;
-		let dz = to.z - from.z;
-		const len = Math.hypot(dx, dy, dz) || 1;
-		dx /= len;
-		dy /= len;
-		dz /= len;
-		const arrow = player.dimension.spawnEntity("minecraft:arrow", {
-			x: from.x + dx * 0.8,
-			y: from.y + dy * 0.8,
-			z: from.z + dz * 0.8,
-		});
-		arrow.clearVelocity();
-		arrow.applyImpulse({
-			x: dx * 2.6,
-			y: dy * 2.6 + 0.1,
-			z: dz * 2.6,
-		});
-	} catch {
-	}
+//回射普通箭：在受伤事件取消前缓存投射物状态，之后再生成反向箭
+function snapshotArrow(projectile) {
+	if (!projectile?.isValid || !matchesFamily(projectile, REFLECT_PROJECTILE_FAMILY)) return undefined;
+	const velocity = projectile.getVelocity();
+	return {
+		typeId: projectile.typeId,
+		dimension: projectile.dimension,
+		velocity: { x: velocity.x, y: velocity.y, z: velocity.z }
+	};
+}
+function reflectArrow(player, shot) {
+	if (!shot || !player?.isValid) return;
+	const v = shot.velocity;
+	const speed = Math.hypot(v.x, v.y, v.z);
+	if (speed < 0.01) return;
+
+	const dir = { x: -v.x / speed, y: -v.y / speed, z: -v.z / speed };
+	const head = player.getHeadLocation();
+	const arrow = shot.dimension.spawnEntity(shot.typeId, {
+		x: head.x + dir.x * 0.8,
+		y: head.y + dir.y * 0.8,
+		z: head.z + dir.z * 0.8
+	});
+	const projectile = arrow.getComponent(EntityComponentTypes.Projectile);
+	if (!projectile) return;
+	projectile.owner = player;
+	//回射速度在原速上加强，避免反弹后飞不远
+	projectile.shoot({ x: -v.x * 1.6, y: -v.y * 1.6, z: -v.z * 1.6 });
 }
 //眩晕：触发劫掠兽原版眩晕事件（定身 + 眩晕动作）
 function stunEntity(entity) {
@@ -301,15 +304,14 @@ function subscribeOnce() {
 		if (!canBlock(player, event)) return;
 		const shield = getShield(player);
 		if (!shield) return;
-		event.cancel = true;
 		const attacker = event.damageSource?.damagingEntity;
 		const cause = event.damageSource?.cause;
 		const damage = Number(event.damage) || 0;
 		const thorns = readThorns(shield);
 		const disable = shouldDisableShield(attacker, cause);
-		//投掷物 family 判定要在事件内完成（箭矢随后会被移除）
-		const projectile = event.damageSource?.damagingProjectile;
-		const reflect = matchesFamily(projectile, REFLECT_PROJECTILE_FAMILY);
+		//投射物状态要在取消伤害前缓存：原箭随后会被引擎移除，读不到了
+		const shot = snapshotArrow(event.damageSource?.damagingProjectile);
+		event.cancel = true;
 		system.run(() => {
 			if (!player.isValid) return;
 			try {
@@ -326,15 +328,15 @@ function subscribeOnce() {
 					if (!player.isValid) return;
 					const fire = player.getComponent(EntityComponentTypes.OnFire);
 					if (fire && fire.onFireTicksRemaining > 0) player.extinguishFire(false);
-				},);
+				}, 1);
 			}
 			//原版按取整后的伤害算（2.5 记作 3）：不足 3 点不消耗，3 点及以上消耗 伤害+1
 			const blocked = Math.round(damage);
 			const durabilityCost = blocked < 3 ? 0 : blocked + 1;
 			if (durabilityCost > 0) damageShield(player, shield, durabilityCost);
+			if (shot) reflectArrow(player, shot);
 			if (attacker?.isValid) {
 				knockbackAttacker(player, attacker);
-				if (reflect) reflectArrow(player, attacker);
 				if (matchesFamily(attacker, STUN_FAMILY) && Math.random() < 0.5) stunEntity(attacker);
 				if (thorns > 0) {
 					try {
