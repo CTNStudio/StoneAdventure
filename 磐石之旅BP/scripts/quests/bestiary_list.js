@@ -776,22 +776,34 @@ export const BESTIARY_CHAPTER = {
                  stonePoint: 50,
                  items: [
                     {
-                        itemId: "stonecraft:stone_coin", 
-                        amount: 32, 
+                        itemId: "stonecraft:lv5stone", 
+                        amount: 4, 
                         name: { 
-                            translate: "stonecraft.item.stone_coin" 
+                            translate: "tile.stonecraft:lv5stone.name" 
                         }
                     },
                     {
                         itemId: "minecraft:iron_ingot",
-                        amount: 16,
+                        amount: 64,
                         name: { translate: "item.iron_ingot.name" }
                     },
                     {
+                        itemId: "stonecraft:stone_star",
+                        amount: 1,
+                        name: { translate: "stonecraft.item.stone_star" }
+                    },
+                    {
                         itemId: "minecraft:diamond",
-                        amount: 8,
+                        amount: 16,
                         name: { translate: "item.diamond.name" }
                     },
+                    {
+                        itemId: "minecraft:netherite_ingot", 
+                        amount: 4, 
+                        name: { 
+                            translate: "item.netherite_ingot.name" 
+                        }
+                    }
                 ]
             },
             iconPath: "textures/ui/quest/entities/pale_martyr"
