@@ -2,8 +2,6 @@ import { world, system, EquipmentSlot, ItemComponentTypes } from "@minecraft/ser
 import { hasBless } from "../seven_curses/index.js";
 import { BLESS } from "../seven_curses/bless.js";
 
-const ITEM_ID = "stonecraft:sculk_veined_cross";
-const SHADE_ID = "stonecraft:pale_martyr_shade";
 const SHADE_FADE_TICK = 580;
 
 function spawnShade(player, angle) {
@@ -13,7 +11,7 @@ function spawnShade(player, angle) {
         z: player.location.z + Math.sin(angle) * 1.5
     };
 
-    const shade = player.dimension.spawnEntity(SHADE_ID, location);
+    const shade = player.dimension.spawnEntity("stonecraft:pale_martyr_shade", location);
     const tameable = shade.getComponent("minecraft:tameable");
     if (tameable) tameable.tame(player);
 
@@ -32,13 +30,13 @@ function spawnShade(player, angle) {
 
 world.afterEvents.itemCompleteUse.subscribe((event) => {
     const player = event.source;
-    if (!player || event.itemStack?.typeId !== ITEM_ID) return;
+    if (!player || event.itemStack?.typeId !== "stonecraft:sculk_veined_cross") return;
 
     const equippable = player.getComponent("equippable");
     if (!equippable) return;
 
     const item = equippable.getEquipment(EquipmentSlot.Mainhand);
-    if (!item || item.typeId !== ITEM_ID) return;
+    if (!item || item.typeId !== "stonecraft:sculk_veined_cross") return;
 
     const count = hasBless(player, BLESS.doll) ? 7 : 4;
     for (let i = 0; i < count; i++) {
@@ -66,6 +64,6 @@ world.beforeEvents.entityHurt.subscribe((event) => {
     const victim = event.hurtEntity;
     const attacker = event.damageSource?.damagingEntity;
     if (victim?.typeId !== "minecraft:player") return;
-    if (attacker?.typeId !== SHADE_ID) return;
+    if (attacker?.typeId !== "stonecraft:pale_martyr_shade") return;
     event.cancel = true;
 });

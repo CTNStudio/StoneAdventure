@@ -30,14 +30,14 @@
       "minecraft:teleport": {
         "max_random_teleport_time": 18.0,
         "min_random_teleport_time": 12.0,
-        "random_teleport_cube": [4, 2, 4],
+        "random_teleport_cube": [4, 1, 4],
         "random_teleports": true
       },
       "minecraft:knockback_resistance": {
         "value": 100.0
       },
       "minecraft:attack": {
-        "damage": 6,
+        "damage": 8,
         "effect_duration": 2,
         "effect_name": "slowness"
       },
