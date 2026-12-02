@@ -4,7 +4,7 @@
     "description": {
       "identifier": "stonecraft:stone_essence_ore_feature"
     },
-    "count": 6,
+    "count": 5,
     "discard_chance_on_air_exposure": 0.25,
     "replace_rules": [
       {

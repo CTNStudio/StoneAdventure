@@ -4,7 +4,7 @@
     "description": {
       "identifier": "stonecraft:stone_essence_ore_buried_feature"
     },
-    "count": 10,
+    "count": 8,
     "discard_chance_on_air_exposure": 0.5,
     "replace_rules": [
       {

@@ -1269,11 +1269,12 @@ export const CHAPTERS = [
                 },
                 award: {
                     exp: 25,
+                    stonePoint: 100,
                     items: [
                         {
-                            itemId: "stonecraft:stone_coin",
-                            amount: 16,
-                            name: { translate: "stonecraft.item.stone_coin" }
+                            itemId: "stonecraft:lv5stone",
+                            amount: 4,
+                            name: { translate: "tile.stonecraft:lv5stone.name" }
                         }
                     ]
                 },
@@ -1300,6 +1301,7 @@ export const CHAPTERS = [
                 },
                 award: {
                     exp: 200,
+                    stonePoint: 50,
                     items: [
                         {
                             itemId: "stonecraft:stone_star",
