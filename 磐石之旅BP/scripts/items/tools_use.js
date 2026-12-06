@@ -6,11 +6,12 @@ import {
 } from "@minecraft/server";
 import { StoneToolRegistry } from "../lib/StoneAPI/index.js";
 
-// 可被潜行转换为草径的方块
+// 可被潜行转换为土径的方块
 const pathConvertibleBlocks = [
   "minecraft:dirt",
   "minecraft:grass_block",
   "minecraft:coarse_dirt",
+  "minecraft:dirt_with_roots",
   "minecraft:rooted_dirt",
   "minecraft:podzol",
   "minecraft:mycelium"
@@ -36,14 +37,12 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
   //检查玩家是否处于潜行状态
   if (!player.isSneaking) return;
 
-  //延迟到下一个 tick 执行方块替换（beforeEvents 中不能直接修改方块）
+  //取消原版交互，土径由脚本替换（beforeEvents 中不能直接改方块，延迟一 tick）
+  event.cancel = true;
+  const dimension = block.dimension;
+  const { x, y, z } = block;
   system.run(() => {
-    const dimension = block.dimension;
-    // 使用 runCommandAsync 或 setBlockType 都可以，这里用命令更直观
-    dimension.runCommand(
-      `setblock ${block.x} ${block.y} ${block.z} minecraft:grass_path`
-    );
-    dimension.playSound("dig.grass", { x: block.x, y: block.y, z: block.z });
+    dimension.getBlock({ x, y, z })?.setType("minecraft:grass_path");
   });
 });
 

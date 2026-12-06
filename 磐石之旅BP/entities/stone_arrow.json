@@ -189,7 +189,7 @@
           "queue_command": {
             "command": [
               "gamerule sendcommandfeedback false",
-              "give @p[r=3] stonecraft:stone_arrow 1 0",
+              "execute as @s[tag=!stonecraft:infinity_arrow] run give @p[r=3] stonecraft:stone_arrow 1 0",
               "gamerule sendcommandfeedback true"
             ]
           },
