@@ -11,6 +11,38 @@ export const ACHIEVEMENTS_CHAPTER = {
     iconPath: "textures/ui/quest/sc_achievements",
     quests: [
         {
+            id: "stone_ach",
+            title: { translate: "sc.ach.stone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.stone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                breakBlock: {
+                    blockType: "minecraft:stone",
+                    amount: 1,
+                    name: { translate: "tile.stone.stone.name" }
+                }
+            },
+            award: {
+                 exp: 10,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "minecraft:cobblestone",
+                        amount: 9,
+                        name: {
+                            translate: "tile.cobblestone.name"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/stone"
+        },
+        {
             id: "cobblestone_ach",
             title: { translate: "sc.ach.cobblestone.title" },
             description: {
@@ -77,6 +109,492 @@ export const ACHIEVEMENTS_CHAPTER = {
                 ]
             },
             iconPath: "textures/ui/quest/andesite_ach"
+        },
+        {
+            id: "diorite_ach",
+            title: { translate: "sc.ach.diorite.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.diorite.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:diorite",
+                    amount: 1,
+                    name: {
+                        translate: "tile.stone.diorite.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/diorite_ach"
+        },
+        {
+            id: "tuff_ach",
+            title: { translate: "sc.ach.tuff.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.tuff.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:tuff",
+                    amount: 1,
+                    name: {
+                        translate: "tile.tuff.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/tuff_ach"
+        },
+        {
+            id: "calcite_ach",
+            title: { translate: "sc.ach.calcite.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.calcite.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:calcite",
+                    amount: 1,
+                    name: {
+                        translate: "tile.calcite.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/calcite_ach"
+        },
+        {
+            id: "cobbled_deepslate_ach",
+            title: { translate: "sc.ach.cobbled_deepslate.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.cobbled_deepslate.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:cobbled_deepslate",
+                    amount: 1,
+                    name: {
+                        translate: "tile.cobbled_deepslate.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/cobbled_deepslate_ach"
+        },
+        {
+            id: "obsidian_ach",
+            title: { translate: "sc.ach.obsidian.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.obsidian.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:obsidian",
+                    amount: 1,
+                    name: {
+                        translate: "tile.obsidian.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/obsidian_ach"
+        },
+        {
+            id: "end_stone_ach",
+            title: { translate: "sc.ach.end_stone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.end_stone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:end_stone",
+                    amount: 1,
+                    name: {
+                        translate: "tile.end_stone.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/end_stone_ach"
+        },
+        {
+            id: "netherrack_ach",
+            title: { translate: "sc.ach.netherrack.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.netherrack.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:netherrack",
+                    amount: 1,
+                    name: {
+                        translate: "tile.netherrack.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/netherrack_ach"
+        },
+        {
+            id: "blackstone_ach",
+            title: { translate: "sc.ach.blackstone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.blackstone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:blackstone",
+                    amount: 1,
+                    name: {
+                        translate: "tile.blackstone.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/blackstone_ach"
+        },
+        {
+            id: "mossy_cobblestone_ach",
+            title: { translate: "sc.ach.mossy_cobblestone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.mossy_cobblestone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:mossy_cobblestone",
+                    amount: 1,
+                    name: {
+                        translate: "tile.stone.mossycobblestone.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/mossy_cobblestone_ach"
+        },
+        {
+            id: "granite_ach",
+            title: { translate: "sc.ach.granite.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.granite.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:granite",
+                    amount: 1,
+                    name: {
+                        translate: "tile.stone.granite.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/granite_ach"
+        },
+        {
+            id: "we_three_ach",
+            title: { translate: "sc.ach.we_three.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.we_three.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                allItems: [
+                    {
+                        itemId: "minecraft:andesite",
+                        amount: 1,
+                        name: { translate: "tile.stone.andesite.name" }
+                    },
+                    {
+                        itemId: "minecraft:diorite",
+                        amount: 1,
+                        name: { translate: "tile.stone.diorite.name" }
+                    },
+                    {
+                        itemId: "minecraft:granite",
+                        amount: 1,
+                        name: { translate: "tile.stone.granite.name" }
+                    }
+                ]
+            },
+            award: {
+                 exp: 50,
+                 stonePoint: 5,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 10,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/we_three_ach"
+        },
+        {
+            id: "flint_ach",
+            title: { translate: "sc.ach.flint.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.flint.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:flint",
+                    amount: 1,
+                    name: {
+                        translate: "item.flint.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/items/flint"
+        },
+        {
+            id: "redstone_ach",
+            title: { translate: "sc.ach.redstone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.redstone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:redstone",
+                    amount: 1,
+                    name: {
+                        translate: "item.redstone.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/items/redstone_dust"
+        },
+        {
+            id: "glowstone_ach",
+            title: { translate: "sc.ach.glowstone.title" },
+            description: {
+                rawtext: [
+                    { translate: "sc.ach.glowstone.body"  }
+                ]
+            },
+            autoComplete: true,
+            manualReward: true,
+            condition: {
+                item: {
+                    itemId: "minecraft:glowstone",
+                    amount: 1,
+                    name: {
+                        translate: "tile.lightgem.name"
+                    }
+                }
+            },
+            award: {
+                 exp: 20,
+                 stonePoint: 1,
+                 items: [
+                    {
+                        itemId: "stonecraft:stone_coin",
+                        amount: 5,
+                        name: {
+                            translate: "stonecraft.item.stone_coin"
+                        }
+                    }
+                ]
+            },
+            iconPath: "textures/ui/quest/glowstone_ach"
         },
         {
             id: "stone_guard_ach",
