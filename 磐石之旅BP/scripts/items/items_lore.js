@@ -136,6 +136,10 @@ const ITEM_LORE_CONFIG = {
         { translate: 'stonecraft.armor_only' },
         { translate: 'stonecraft.veil_lore' }
     ],
+    'stonecraft:inlaid_essence_bead_parry': [
+        { translate: 'stonecraft.shield_only' },
+        { translate: 'stonecraft.parry_lore' }
+    ],
 };
 
 function isLoreEqual(currentLore, expectedLore) {

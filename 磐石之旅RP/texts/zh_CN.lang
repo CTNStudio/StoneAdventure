@@ -61,6 +61,7 @@ stonecraft.item.stone_essence_crystal.execute=镶髓石珠·§4处决§r
 stonecraft.item.stone_essence_crystal.sunder=镶髓石珠·§4破甲§r
 stonecraft.item.stone_essence_crystal.sonic=镶髓石珠·§3尖啸§r
 stonecraft.item.stone_essence_crystal.veil=镶髓石珠·§3幽暗§r
+stonecraft.item.stone_essence_crystal.parry=镶髓石珠·§3盾反§r
 
 tile.stonecraft:lv1stone.name=一级压缩圆石
 tile.stonecraft:lv2stone.name=二级压缩圆石
@@ -473,6 +474,7 @@ stonecraft.attribute.keen=§d锐利§r
 stonecraft.attribute.execute=§4处决§r
 stonecraft.attribute.sunder=§4破甲§r
 stonecraft.attribute.sonic=§3尖啸§r
+stonecraft.attribute.parry=§3盾反§r
 
 stonecraft.attributes.none=无护甲属性
 stonecraft.stone_heart.info=: %s/%s
@@ -754,6 +756,7 @@ achievements.chapter_not_found=§c找不到成就章节§r
 stonecraft.expansion_slab=§r§l§9通用§r
 stonecraft.weapon_only=§r§l§9仅武器§r
 stonecraft.armor_only=§r§l§9仅护甲§r
+stonecraft.shield_only=§r§l§9仅盾牌§r
 stonecraft.hammer_only=§r§l§9仅锤子§r
 stonecraft.spear_only=§r§l§9仅长矛§r
 stonecraft.sword_only=§r§l§9仅剑§r
@@ -793,6 +796,7 @@ stonecraft.execute_lore=§r§f目标低血量时伤害§4翻倍§r
 stonecraft.sunder_lore=§r§f命中时无视护甲造成额外的§4真实伤害§r
 stonecraft.sonic_lore=§r§f蓄能满后右键发射监守者尖啸§r
 stonecraft.veil_lore=§r§f蓄能满后潜行三秒使周围生物陷入黑暗与迟缓§r
+stonecraft.parry_lore=§r§f格挡瞬间眩晕攻击者，并强化下一次攻击§r
 
 stonecraft.sonic.ready=尖啸已蓄能
 stonecraft.sonic.not_ready=尖啸蓄能不足
@@ -903,3 +907,4 @@ stonecraft.locator.blocks= 格
 stonecraft.locator.cost=消耗 %s 石源
 
 quest.not_enough.player_tag=你还需要满足条件：%1
+stonecraft.blunderbuss.no_ammo=没有石球，无法装填

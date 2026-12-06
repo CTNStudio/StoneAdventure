@@ -61,6 +61,7 @@ stonecraft.item.stone_essence_crystal.execute=Inlaid Essence Bead·§4Execute§r
 stonecraft.item.stone_essence_crystal.sunder=Inlaid Essence Bead·§4Sunder§r
 stonecraft.item.stone_essence_crystal.sonic=Inlaid Essence Bead·§3Sonic§r
 stonecraft.item.stone_essence_crystal.veil=Inlaid Essence Bead·§5Veil§r
+stonecraft.item.stone_essence_crystal.parry=Inlaid Essence Bead·§3Parry§r
 
 tile.stonecraft:lv1stone.name=Compressed Cobblestone Level 1
 tile.stonecraft:lv2stone.name=Compressed Cobblestone Level 2
@@ -472,6 +473,7 @@ stonecraft.attribute.keen=§dKeen§r
 stonecraft.attribute.execute=§4Execute§r
 stonecraft.attribute.sunder=§4Sunder§r
 stonecraft.attribute.sonic=§3Sonic§r
+stonecraft.attribute.parry=§3Parry§r
 
 stonecraft.attributes.none=No Armor Attributes
 stonecraft.stone_heart.info=: %s/%s
@@ -753,6 +755,7 @@ achievements.chapter_not_found=§cAchievement chapter not found§r
 stonecraft.expansion_slab=§r§l§9Universal§r
 stonecraft.weapon_only=§r§l§9Weapon Only§r
 stonecraft.armor_only=§r§l§9Armor Only§r
+stonecraft.shield_only=§r§l§9Shield Only§r
 stonecraft.hammer_only=§r§l§9Hammer Only§r
 stonecraft.spear_only=§r§l§9Spear Only§r
 stonecraft.sword_only=§r§l§9Sword Only§r
@@ -792,6 +795,7 @@ stonecraft.execute_lore=§r§fDamage is §4doubled§r§f when the target is at l
 stonecraft.sunder_lore=§r§fOn hit, deals extra §4true damage§r§f that ignores armor§r
 stonecraft.sonic_lore=§r§fRight-click to fire a Warden sonic boom when charged§r
 stonecraft.veil_lore=§r§fSneak for 3 seconds when charged to blind and slow nearby mobs§r
+stonecraft.parry_lore=§r§fParrying a hit stuns the attacker and empowers your next attack§r
 
 stonecraft.sonic.ready=Sonic charge ready
 stonecraft.sonic.not_ready=Sonic charge insufficient
@@ -902,3 +906,4 @@ stonecraft.locator.blocks= blocks away
 stonecraft.locator.cost=%s stone essence
 
 quest.not_enough.player_tag=You still need to meet this requirement: %1
+stonecraft.blunderbuss.no_ammo=No stone balls to load

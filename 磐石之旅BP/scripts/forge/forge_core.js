@@ -525,7 +525,7 @@ export function applyBeadToWeapon(player, weapon, beadItem) {
     }
   }
   const currentLevel = getOrZero(weapon, def.key, 0);
-  if (currentLevel >= 3) {
+  if (currentLevel >= (def.maxLevel ?? 3)) {
     //失败不消耗材料，因此不再补偿经验（旧系统的残留，且可被反复刷）
     return { ok: false, reason: "stonecraft.error.attribute_maxed" };
   }

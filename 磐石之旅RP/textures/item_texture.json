@@ -375,6 +375,9 @@
     "stonecraft.stone_bow_pulling_2": {
       "textures": "textures/items/tools/bows/stone_bow_pulling_2"
     },
+    "stonecraft.stone_curse_blunderbuss_standby": {
+      "textures": "textures/items/tools/blunderbuss/crossbow_standby"
+    },
     "stonecraft.wooden_slingshot": {
       "textures": "textures/items/tools/slingshots/wooden_slingshot"
     },

@@ -902,3 +902,4 @@ stonecraft.locator.blocks= блоков
 stonecraft.locator.cost=%s каменной эссенции
 
 quest.not_enough.player_tag=Ещё нужно выполнить условие: %1
+stonecraft.blunderbuss.no_ammo=Нечем заряжать: нет каменных шаров

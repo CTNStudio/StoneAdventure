@@ -60,6 +60,12 @@ function addCharge(player, target, attr, level, delta) {
   return true;
 }
 
+function addVeilCharge(player, amount) {
+  const chest = equippableOf(player).getEquipment(EquipmentSlot.Chest);
+  const level = levelOf(chest, "veil");
+  if (level > 0) addCharge(player, player, "veil", level, amount); //蓄能记在玩家身上，不写护甲槽
+}
+
 function chargeEquipped(player, amount) {
   if (amount <= 0) return;
 
@@ -70,9 +76,7 @@ function chargeEquipped(player, amount) {
     equippable.setEquipment(EquipmentSlot.Mainhand, sword);
   }
 
-  const chest = equippable.getEquipment(EquipmentSlot.Chest);
-  const veilLevel = levelOf(chest, "veil");
-  if (veilLevel > 0) addCharge(player, player, "veil", veilLevel, amount); //蓄能记在玩家身上，不写护甲槽
+  addVeilCharge(player, amount);
 }
 
 function tickCharges(player, now) {
@@ -202,6 +206,13 @@ export function initChargeAbilities() {
       : getLethalCredit(event.deadEntity);
     if (killer?.typeId !== "minecraft:player") return;
     chargeEquipped(killer, 5); //击杀 +5
+  });
+
+  world.afterEvents.entityHurt.subscribe((event) => {
+    const player = event.hurtEntity;
+    if (player?.typeId !== "minecraft:player") return;
+    if (!event.damageSource.damagingEntity) return;
+    addVeilCharge(player, 5); //受击 +5
   });
 
   world.afterEvents.playerLeave.subscribe(({ playerId }) => {

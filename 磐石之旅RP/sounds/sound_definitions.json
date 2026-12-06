@@ -233,6 +233,27 @@
           "load_on_low_memory": false
         }
       ]
+    },
+    "stonecraft.curse_blunderbuss": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/blunderbuss/blunderbuss_charge",
+          "load_on_low_memory": false,
+          "volume": 1
+        }
+      ]
+    },
+    "stonecraft.curse_blunderbuss_fire": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/blunderbuss/curse_blunderbuss",
+          "load_on_low_memory": false,
+          "volume": 1,
+          "pitch": 1.45
+        }
+      ]
     }
   }
 }

@@ -205,6 +205,15 @@ export const ATTRIBUTE_DEFS = [
         loreKey: "stonecraft.attribute.veil",
         beadTagPrefix: "inlaid_essence_bead",
         materialTagPrefix: "forge"
+    },
+    {
+        //盾反：仅盾牌，格挡瞬间眩晕攻击者并强化下一次攻击
+        id: "parry",
+        key: "stonecraft:parry_level",
+        playerKey: "stonecraft:parry",
+        loreKey: "stonecraft.attribute.parry",
+        beadTagPrefix: "inlaid_essence_bead",
+        materialTagPrefix: "forge"
     }];
 
 export function extractTagSuffix(tag, prefix) {

@@ -64,7 +64,7 @@
         "queue_command": {
           "command": [
             "stopsound @p random.bow",
-            "playsound use.stone @p ~~~ 1 0.8"
+            "playsound stonecraft.curse_blunderbuss_fire @p ~~~ 1 0.8"
           ]
         }
       },

@@ -902,3 +902,4 @@ stonecraft.locator.blocks= 格
 stonecraft.locator.cost=消耗 %s 石源
 
 quest.not_enough.player_tag=你還需要滿足條件：%1
+stonecraft.blunderbuss.no_ammo=沒有石球，無法裝填

@@ -17,7 +17,8 @@
 			},
 			"minecraft:tags": {
 				"tags": [
-					"stonecraft:shield"
+					"stonecraft:shield",
+					"forge_shield"
 				]
 			},
 			"minecraft:display_name": {
