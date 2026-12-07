@@ -4,15 +4,15 @@
 
 | 组件 | 作者 / 来源 | 许可 | 位置 |
 | --- | --- | --- | --- |
-| StarTenonAPI（Occultus SDK） | © 2025 CTN Studios | MIT | `磐石之旅BP/scripts/lib/StarTenonAPI/` |
+| StarTenonAPI（Occultus SDK） | © 2025 CTN Studios | MIT | `StoneAdventure(BP)/scripts/lib/StarTenonAPI/` |
 | CustomAchievement | 初汐HoPE | 以组件内声明为准 | 成就提示相关脚本 |
 
 引入第三方组件时，请一并保留其原始许可文件，不要合并或删除。
 
 ## StarTenonAPI
 
-- 许可文件：`磐石之旅BP/scripts/lib/StarTenonAPI/LICENSE`
-- 说明文档：`磐石之旅BP/scripts/lib/StarTenonAPI/README.md`
+- 许可文件：`StoneAdventure(BP)/scripts/lib/StarTenonAPI/LICENSE`
+- 说明文档：`StoneAdventure(BP)/scripts/lib/StarTenonAPI/README.md`
 
 原始许可文本摘要：
 

@@ -30,7 +30,7 @@
 
 ## 关于代码
 
-- 脚本位于 `磐石之旅BP/scripts/`，遵循现有模块划分；
+- 脚本位于 `StoneAdventure(BP)/scripts/`，遵循现有模块划分；
 - 新增依赖请谨慎，引入第三方库必须保留其 LICENSE 并在 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 中登记；
 - 涉及存档数据的改动，请在 PR 里明确标注兼容性风险。
 

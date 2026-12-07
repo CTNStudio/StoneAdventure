@@ -7,8 +7,8 @@
 
 以下内容均属 **星屹工作室（CTN STUDIO）** 所有，保留所有权利：
 
-- 全部纹理（`磐石之旅RP/textures/`）
-- 全部模型与动画（`磐石之旅RP/models/`、`attachables/`）
+- 全部纹理（`StoneAdventure(RP)/textures/`）
+- 全部模型与动画（`StoneAdventure(RP)/models/`、`attachables/`）
 - 自定义字体与字形文件
 - 图标、Logo、宣传图与预告素材
 - 行为包中以数据形式存在的自定义美术配置

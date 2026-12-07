@@ -255,8 +255,8 @@ The surface is made of cobblestone. This is where the **Ancient Stone Altar** is
 
 | Path | Contents |
 | --- | --- |
-| `磐石之旅BP/` | Behavior pack: items, blocks, entities, recipes, loot tables, quests, scripts |
-| `磐石之旅RP/` | Resource pack: textures, models, sounds, fonts, localization |
+| `StoneAdventure(BP)/` | Behavior pack: items, blocks, entities, recipes, loot tables, quests, scripts |
+| `StoneAdventure(RP)/` | Resource pack: textures, models, sounds, fonts, localization |
 | `.github/` | Issue templates, PR template and collaboration config |
 | `changelog.md` | Release notes |
 | `LICENSE` | BSD-3-Clause license for the code |
