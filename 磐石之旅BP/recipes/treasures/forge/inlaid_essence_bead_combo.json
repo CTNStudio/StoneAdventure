@@ -1,0 +1,43 @@
+{
+    "format_version": "1.20.60",
+    "minecraft:recipe_shaped": {
+      "description": {
+        "identifier": "stonecraft:inlaid_essence_bead_combo"
+      },
+      "tags": ["crafting_table"],
+      "pattern": [
+        "GSG",
+        "SOS",
+        "GSG"
+      ],
+      "key": {
+        "G": {
+          "item": "minecraft:gunpowder"
+        },
+        "S": {
+          "item": "minecraft:iron_sword"
+        },
+        "O": {
+          "item": "stonecraft:inlaid_essence_bead"
+        }
+      },
+      "unlock": [
+        {
+          "item": "minecraft:gunpowder"
+        },
+        {
+          "item": "minecraft:iron_sword"
+        },
+        {
+          "item": "stonecraft:inlaid_essence_bead"
+        },
+        {
+          "item": "stonecraft:inlaid_essence_bead_combo"
+        }
+      ],
+      "result": {
+        "item": "stonecraft:inlaid_essence_bead_combo",
+        "count": 1
+      }
+    }
+}

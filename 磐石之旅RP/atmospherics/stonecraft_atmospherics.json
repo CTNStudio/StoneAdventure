@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:atmosphere_settings": {
+    "description": { "identifier": "stonecraft:barren_atmospherics" },
+    "rayleigh_strength": { "0.0": 0.4, "0.25": 0.2, "0.75": 0.2 },
+    "sun_mie_strength": { "0.0": 0.3, "0.25": 0.8, "0.75": 0.8 },
+    "sky_zenith_color":   { "0.0": [90, 98, 108], "0.25": [60, 66, 78], "0.5": [10, 12, 16], "0.75": [70, 76, 90] },
+    "sky_horizon_color":  { "0.0": [150, 152, 156], "0.25": [120, 96, 90], "0.5": [24, 26, 32], "0.75": [130, 120, 120] }
+  }
+}

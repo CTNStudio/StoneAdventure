@@ -1,0 +1,92 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "stonecraft:thrown_stone_nugget",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "spawn_category": "misc",
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "component_groups": {
+      "despawn": {
+        "minecraft:instant_despawn": {
+          }
+       }
+    },
+    "components": {
+    "minecraft:type_family": {
+      "family": ["projectile","thrown_stone_nugget"]
+      },
+      "minecraft:tick_world": {
+       "never_despawn": true,
+       "radius": 2
+      },
+      "minecraft:persistent": {
+      },
+    "minecraft:damage_sensor": {
+         "triggers": {
+          "cause": "all",
+          "deals_damage": "no"
+          }
+        },
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "anchor": "eye_height",
+        "angle_offset": 0.0,
+        "offset": [0, -0.1, 0],
+        "on_hit": {
+         "impact_damage": {
+          "apply_knockback_to_blocking_targets": true,
+            "damage": {
+              "min": 1,
+              "max": 1
+            },
+            "knockback": true
+          }
+        },
+        "isolated_physics": false,
+        "gravity": 0.03,
+        "power": 1.5
+      },
+	    "minecraft:physics": {
+      },
+      "minecraft:pushable_by_block": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:despawn": {
+      "despawn_from_distance": {
+        "min_distance": 512,
+        "max_distance": 1024
+       }
+    },
+ "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 100.0,
+          "max_dropped_ticks": 7,
+          "use_motion_prediction_hints": true
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+          "queue_command": {
+            "command": [
+              "stopsound @p random.bow",
+              "playsound hit.stone @p ~~~ 0.37 0.5"
+            ]
+          }
+        },
+        "despawn": {
+          "add": {
+              "component_groups": [
+                "despawn"
+              ]
+            }
+          }
+    }
+  }
+}

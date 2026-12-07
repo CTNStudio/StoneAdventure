@@ -1,0 +1,583 @@
+{
+  "namespace": "hud",
+  "toasty": {
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "max_size": [
+      "100%",
+      "50%"
+    ],
+    "controls": [
+      {
+        "stack_panel": {
+          "type": "stack_panel",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "use_child_anchors": true,
+          "factory": {
+            "name": "chat_item_factory",
+            "max_children_size": 50,
+            "control_ids": {
+              "chat_item": "achievement_stacked@hud.achievement_stacked"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "achievement_animation_in": {
+    "anim_type": "offset",
+    "easing": "out_quart",
+    "duration": 1,
+    "from": [
+      "14% + 180px",
+      30
+    ],
+    "to": [
+      0,
+      30
+    ],
+    "next": "@hud.achievement_animation_stay"
+  },
+  "achievement_animation_stay": {
+    "anim_type": "wait",
+    "duration": 6.7,
+    "next": "@hud.achievement_animation_out"
+  },
+  "achievement_animation_out": {
+    "anim_type": "offset",
+    "easing": "in_quart",
+    "duration": 1,
+    "from": [
+      0,
+      30
+    ],
+    "to": [
+      "14% + 180px",
+      30
+    ],
+    "destroy_at_end": "chat_grid_item"
+  },
+  "achievement_element": {
+    "layer": 1,
+    "type": "image",
+    "texture": "textures/ui/achievement_temp",
+    "anims": [
+      "@hud.achievement_animation_in"
+    ],
+    "$when_draw|default": "unknown",
+    "$content_text|default": "Unknown",
+    "$achievement_text|default": "Unknown",
+    "$achievement_icon|default": "textures/ui/crafting",
+    "clips_children": true,
+    "anchor_from": "bottom_right",
+    "anchor_to": "bottom_right",
+    "offset": [
+      0,
+      33
+    ],
+    "size": [
+      163,
+      33
+    ],
+    "uv_size": [
+      163,
+      32
+    ],
+    "$uv|default": [
+      0,
+      0
+    ],
+    "uv": "$uv",
+    "controls": [
+      {
+        "achievement_icon_texture": {
+          "type": "image",
+          "texture": "$achievement_icon",
+          "layer": 3,
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [
+            "-84.0%",
+            "-2.4%"
+          ],
+          "size": [
+            19,
+            19
+          ]
+        }
+      },
+      {
+        "achievement_title": {
+          "type": "label",
+          "color": "$main_header_text_color",
+          "layer": 2,
+          "shadow": true,
+          "offset": [
+            "18%",
+            -5
+          ],
+          "text": "$achievement_text",
+          "size": [
+            "default",
+            12
+          ],
+          "max_size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "localize": true
+        }
+      },
+      {
+        "achievement_content_texts": {
+          "type": "label",
+          "shadow": true,
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "color": "$main_header_text_color",
+          "text": "$content_text",
+          "layer": 2,
+          "offset": [
+            "18%",
+            5
+          ],
+          "localize": true
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#chat_text",
+        "binding_name_override": "#text",
+        "binding_type": "collection",
+        "binding_collection_name": "chat_text_grid",
+        "binding_condition": "once"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((('%.10s' * #text) = 'bob.toast;') and ((#text - ('%.10s' * #text)) = $when_draw))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "achievement_stacked": {
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "size": [ "100%c", "100%c" ],
+    "controls": [
+      {
+        "pudding": {
+          "type": "panel",
+          "size": [ 0, 2 ]
+        }
+      },
+      {
+        "custom.achievement.stone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/stone",
+          "$achievement_text": "sc.ach.stone.title",
+          "$content_text": "sc.ach.stone.body"
+        }
+      },
+      {
+        "custom.achievement.cobblestone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.cobblestone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/cobblestone",
+          "$achievement_text": "sc.ach.cobblestone.title",
+          "$content_text": "sc.ach.cobblestone.body"
+        }
+      },
+      {
+        "custom.achievement.andesite_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.andesite_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/andesite_ach",
+          "$achievement_text": "sc.ach.andesite.title",
+          "$content_text": "sc.ach.andesite.body"
+        }
+      },
+      {
+        "custom.achievement.diorite_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.diorite_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/diorite_ach",
+          "$achievement_text": "sc.ach.diorite.title",
+          "$content_text": "sc.ach.diorite.body"
+        }
+      },
+      {
+        "custom.achievement.tuff_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.tuff_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/tuff_ach",
+          "$achievement_text": "sc.ach.tuff.title",
+          "$content_text": "sc.ach.tuff.body"
+        }
+      },
+      {
+        "custom.achievement.calcite_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.calcite_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/calcite_ach",
+          "$achievement_text": "sc.ach.calcite.title",
+          "$content_text": "sc.ach.calcite.body"
+        }
+      },
+      {
+        "custom.achievement.cobbled_deepslate_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.cobbled_deepslate_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/cobbled_deepslate_ach",
+          "$achievement_text": "sc.ach.cobbled_deepslate.title",
+          "$content_text": "sc.ach.cobbled_deepslate.body"
+        }
+      },
+      {
+        "custom.achievement.obsidian_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.obsidian_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/obsidian_ach",
+          "$achievement_text": "sc.ach.obsidian.title",
+          "$content_text": "sc.ach.obsidian.body"
+        }
+      },
+      {
+        "custom.achievement.end_stone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.end_stone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/end_stone_ach",
+          "$achievement_text": "sc.ach.end_stone.title",
+          "$content_text": "sc.ach.end_stone.body"
+        }
+      },
+      {
+        "custom.achievement.netherrack_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.netherrack_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/netherrack_ach",
+          "$achievement_text": "sc.ach.netherrack.title",
+          "$content_text": "sc.ach.netherrack.body"
+        }
+      },
+      {
+        "custom.achievement.blackstone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.blackstone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/blackstone_ach",
+          "$achievement_text": "sc.ach.blackstone.title",
+          "$content_text": "sc.ach.blackstone.body"
+        }
+      },
+      {
+        "custom.achievement.mossy_cobblestone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.mossy_cobblestone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/mossy_cobblestone_ach",
+          "$achievement_text": "sc.ach.mossy_cobblestone.title",
+          "$content_text": "sc.ach.mossy_cobblestone.body"
+        }
+      },
+      {
+        "custom.achievement.granite_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.granite_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/granite_ach",
+          "$achievement_text": "sc.ach.granite.title",
+          "$content_text": "sc.ach.granite.body"
+        }
+      },
+      {
+        "custom.achievement.we_three_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.we_three_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/we_three_ach",
+          "$achievement_text": "sc.ach.we_three.title",
+          "$content_text": "sc.ach.we_three.body"
+        }
+      },
+      {
+        "custom.achievement.flint_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.flint_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/flint",
+          "$achievement_text": "sc.ach.flint.title",
+          "$content_text": "sc.ach.flint.body"
+        }
+      },
+      {
+        "custom.achievement.redstone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.redstone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/redstone_dust",
+          "$achievement_text": "sc.ach.redstone.title",
+          "$content_text": "sc.ach.redstone.body"
+        }
+      },
+      {
+        "custom.achievement.glowstone_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.glowstone_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/glowstone_ach",
+          "$achievement_text": "sc.ach.glowstone.title",
+          "$content_text": "sc.ach.glowstone.body"
+        }
+      },
+      {
+        "custom.achievement.stone_guard_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_guard_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/entities/stone_guard",
+          "$achievement_text": "sc.ach.stone_guard.title",
+          "$content_text": "sc.ach.stone_guard.body"
+        }
+      },
+      {
+        "custom.achievement.stone_shooter_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_shooter_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/entities/stone_shooter",
+          "$achievement_text": "sc.ach.stone_shooter.title",
+          "$content_text": "sc.ach.stone_shooter.body"
+        }
+      },
+      {
+        "custom.achievement.spire_remnant_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.spire_remnant_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/entities/spire_remnant",
+          "$achievement_text": "sc.ach.spire_remnant.title",
+          "$content_text": "sc.ach.spire_remnant.body"
+        }
+      },
+      {
+        "custom.achievement.hit_with_arrow_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.hit_with_arrow_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/stone_arrow",
+          "$achievement_text": "sc.ach.hit_with_arrow.title",
+          "$content_text": "sc.ach.hit_with_arrow.body"
+        }
+      },
+      {
+        "custom.achievement.stone_food_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_food_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/foods/stone_bread",
+          "$achievement_text": "sc.ach.stone_food.title",
+          "$content_text": "sc.ach.stone_food.body"
+        }
+      },
+      {
+        "custom.achievement.stone_baguette_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_baguette_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/foods/stone_bread",
+          "$achievement_text": "sc.ach.stone_baguette.title",
+          "$content_text": "sc.ach.stone_baguette.body"
+        }
+      },
+      {
+        "custom.achievement.stone_food_collector_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_food_collector_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/foods/stone_bread",
+          "$achievement_text": "sc.ach.stone_food_collector.title",
+          "$content_text": "sc.ach.stone_food_collector.body"
+        }
+      },
+      {
+        "custom.achievement.stone_totem_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.stone_totem_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/entities/ancient_stone_totem",
+          "$achievement_text": "sc.ach.stone_totem.title",
+          "$content_text": "sc.ach.stone_totem.body"
+        }
+      },
+      {
+        "custom.achievement.pale_martyr_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.pale_martyr_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/ui/quest/entities/pale_martyr",
+          "$achievement_text": "sc.ach.pale_martyr.title",
+          "$content_text": "sc.ach.pale_martyr.body"
+        }
+      },
+      {
+        "custom.achievement.seven_curses_seal_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.seven_curses_seal_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/treasures/septem_seal_stone",
+          "$achievement_text": "sc.ach.seven_curses_seal.title",
+          "$content_text": "sc.ach.seven_curses_seal.body"
+        }
+      },
+      {
+        "custom.achievement.lv5stone_armors_ach@hud.achievement_element": {
+          "$when_draw": "custom.achievement.lv5stone_armors_ach",
+          "$uv": [ 0, 0 ],
+          "$achievement_icon": "textures/items/armors/chestplates/lv5",
+          "$achievement_text": "sc.ach.lv5stone_armors.title",
+          "$content_text": "sc.ach.lv5stone_armors.body"
+        }
+      }
+    ]
+  },
+  "chat_label": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_type": "view",
+          "source_property_name": "(not (('%.10s' * #text) = 'bob.toast;'))",
+          "target_property_name": "#visible"
+        }
+      }
+    ],
+    "type": "label",
+    "layer": 31,
+    "text": "#text",
+    "size": [
+      "100%",
+      "default"
+    ],
+    "shadow": true,
+    "localize": false,
+    "color": "$chat_text_color",
+    "enable_profanity_filter": true,
+    "font_type": "$chat_font_type",
+    "font_scale_factor": "$chat_font_scale_factor",
+    "line_padding": "$chat_line_spacing",
+    "anims": [
+      "@hud.anim_chat_txt_wait"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#chat_text",
+        "binding_name_override": "#text",
+        "binding_type": "collection",
+        "binding_collection_name": "chat_text_grid",
+        "binding_condition": "once"
+      }
+    ]
+  },
+    "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          { "toast_panel@hud.toasty": {} }
+        ]
+      }
+    ]
+  },
+    "hud_actionbar_text": {
+    "size": [ "100%", "100%" ],
+    "offset": [ 0, 0 ],
+    "texture": "textures/ui/blank",
+    "controls": [
+      { "actionbar_panel@stone_heart.stone_heart_actionbar_panel": {} }
+    ]
+  },
+  "boss_health_panel": {
+    "type": "panel",
+    "size": [
+      188,
+      26
+    ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "$progress_bar_collection": "boss_bars",
+    "controls": [
+      {
+        "boss_name@boss_name_panel": {
+          "layer": 50,
+          "offset": [
+            0,
+            -2
+          ]
+        }
+      },
+      {
+        "totem_skins": {
+          "type": "panel",
+          "size": [
+            232,
+            35
+          ],
+          "offset": [
+            0,
+            3
+          ],
+          "layer": 5,
+          "controls": [
+            {
+              "totem_base@boss.totem_base": {}
+            },
+            {
+              "totem_conquest@boss.totem_conquest": {}
+            },
+            {
+              "totem_war@boss.totem_war": {}
+            },
+            {
+              "totem_famine@boss.totem_famine": {}
+            },
+            {
+              "totem_death@boss.totem_death": {}
+            }
+          ]
+        }
+      },
+      {
+        "progress_bar_for_collections@common.progress_bar_for_collections": {
+          "offset": [
+            0,
+            16
+          ],
+          "layer": 1
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#bar_visible",
+        "binding_type": "collection",
+        "binding_collection_name": "boss_bars",
+        "binding_name_override": "#visible"
+      }
+    ]
+  },
+  "boss_health_grid": {
+    "type": "grid",
+    "grid_dimension_binding": "#boss_grid_dimension",
+    "grid_item_template": "hud.boss_health_panel",
+    "grid_fill_direction": "vertical",
+    "collection_name": "boss_bars",
+    "anchor_to": "top_middle",
+    "anchor_from": "top_middle",
+    "size": [
+      188,
+      "30%"
+    ],
+    "bindings": [
+      {
+        "binding_name": "(not #on_new_death_screen)",
+        "binding_name_override": "#visible"
+      }
+    ]
+  }
+}
