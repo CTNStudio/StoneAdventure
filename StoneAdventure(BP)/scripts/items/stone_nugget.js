@@ -1,29 +1,4 @@
 import { world, system, ItemStack} from "@minecraft/server";
-const STOP_SOUND_BALLS = [
-    "stonecraft:thrown_stone_nugget",
-];
-
-world.afterEvents.entitySpawn.subscribe((event) => {
-    const entity = event.entity;
-    if (!entity) return;
-
-    if (STOP_SOUND_BALLS.includes(entity.typeId)) {
-        let ticks = 0;
-
-        const intervalId = system.runInterval(() => {
-            if (!entity.isValid || ticks >= 5) {
-                system.clearRun(intervalId);
-                return;
-            }
-
-            try {
-                entity.runCommand("stopsound @p random.bow");
-            } catch (e) {}
-
-            ticks++;
-        }, 1);
-    }
-});
 
 const ballEffects = {
     
