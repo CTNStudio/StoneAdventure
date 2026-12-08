@@ -55,6 +55,18 @@ export function showMainMenu(player) {
     const form = new ActionFormData()
         .title({ translate: "stonecraft.item.stone_encyclopedia" })
         .body({ translate: "stonecraft.item.stone_encyclopedia.body" });
+    const stonePoint = getStonePoint(player);
+    form.label({
+        translate: "stonecraft.stone_point.info",
+        with: { rawtext: [{ text: stonePoint.toString() }] }
+    });
+    const stoneHeart = getStoneHeart(player);
+    const stoneHeartMax = getStoneHeartMax(player);
+    form.label({
+        translate: "stonecraft.stone_heart.info",
+        with: { rawtext: [{ text: stoneHeart.toString() }, { text: stoneHeartMax.toString() }] }
+    });
+    form.divider();
     form.button({ translate: "sc.menu.tasks" }, "textures/ui/quest/tasks");
     form.button({ translate: "sc.menu.bestiary" }, "textures/ui/quest/biogeography");
     form.button({ translate: "sc.menu.weekly" }, "textures/ui/quest/weekly_routine");
@@ -83,18 +95,9 @@ export function showMainMenu(player) {
               return acc;
           }, []) }
         : { translate: "stonecraft.attributes.none" };
-    const stonePoint = getStonePoint(player);
-    form.label({
-        translate: "stonecraft.stone_point.info",
-        with: { rawtext: [{ text: stonePoint.toString() }] }
-    });
+    
     form.label(attrMessage);
-    const stoneHeart = getStoneHeart(player);
-    const stoneHeartMax = getStoneHeartMax(player);
-    form.label({
-        translate: "stonecraft.stone_heart.info",
-        with: { rawtext: [{ text: stoneHeart.toString() }, { text: stoneHeartMax.toString() }] }
-    });
+    
     form.show(player).then((response) => {
         if (response.canceled) return;
         switch (response.selection) {

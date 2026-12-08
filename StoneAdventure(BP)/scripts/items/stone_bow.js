@@ -5,9 +5,10 @@ const ARROW_ID = "stonecraft:stone_arrow";
 const INFINITY_ARROW_TAG = "stonecraft:infinity_arrow"; // 无限弓射出的箭：落地后不再回收
 
 function markArrow(arrow, shooter) {
+  if (!arrow.isValid || arrow.typeId !== ARROW_ID) return; // 射中实体的箭 destroy_on_hit，命中事件里实体已被移除
   const bow = shooter?.getComponent(EntityComponentTypes.Equippable)?.getEquipment(EquipmentSlot.Mainhand);
   const infinity = bow?.getComponent(ItemComponentTypes.Enchantable)?.getEnchantment("infinity");
-  if (arrow.typeId !== ARROW_ID || bow?.typeId !== BOW_ID || !infinity) return;
+  if (bow?.typeId !== BOW_ID || !infinity) return;
   arrow.addTag(INFINITY_ARROW_TAG);
 }
 
