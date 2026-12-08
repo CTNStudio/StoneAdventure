@@ -3,8 +3,8 @@ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { RECIPES, QUEUE_LIMIT } from "./furnace_config.js";
 import { readState, writeState, reservedEnergy, reservedMarrow } from "./furnace_state.js";
 import { getStonePoint, setStonePoint } from "../stone_point.js";
-import { displayMessage, messageChannels } from "../messageManager.js";
-import { giveItem } from "./furnace_inventory.js";
+import { giveItem } from "../lib/inventory.js";
+import { notify } from "../lib/notify.js";
 
 function reopen(player, key) {
     system.run(() => showFurnace(player, key));
@@ -43,11 +43,6 @@ function bodyOf(s) {
             { translate: "stonecraft.furnace.hint" }
         ]
     };
-}
-
-export function notify(player, key, withArgs) {
-    const message = withArgs === undefined ? { translate: key } : { translate: key, with: withArgs };
-    displayMessage(player, message, { channel: messageChannels.actionbar });
 }
 
 function injectEnergy(player, key, amount) {

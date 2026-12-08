@@ -105,6 +105,9 @@
     },
     "stonecraft.petrified_husk": {
       "textures": "textures/blocks/petrified_husk"
+    },
+    "essence_crystal": {
+      "textures": "textures/blocks/amethyst_block"
     }
   }
 }

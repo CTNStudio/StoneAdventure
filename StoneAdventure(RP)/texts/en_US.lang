@@ -945,3 +945,11 @@ stonecraft.furnace.queue.cancelled=Cancelled
 stonecraft.furnace.full=Queue is full
 stonecraft.furnace.queued=Queued %1
 stonecraft.furnace.hint=Right-click with materials in hand
+
+tile.stonecraft:essence_crystal.name=Source Crystal
+stonecraft.essence_crystal.collected=Collected %1 Source
+stonecraft.essence_crystal.empty=No Source stored
+stonecraft.essence_crystal.coin=Stored 1 Source (%1)
+stonecraft.essence_crystal.full=Crystal is full
+stonecraft.essence_crystal.no_xp=Not enough XP
+stonecraft.essence_crystal.amethyst=Accelerated 30s

@@ -3,9 +3,11 @@ import { CONVERT_TABLE, QUEUE_LIMIT, RECIPES } from "./furnace_config.js";
 import { detectStructure } from "./furnace_structure.js";
 import { readState, writeState, clearState } from "./furnace_state.js";
 import { keyOf, register, unregisterKey, startTicker } from "./furnace_registry.js";
-import { showFurnace, notify } from "./furnace_ui.js";
+import { showFurnace } from "./furnace_ui.js";
+import { notify } from "../lib/notify.js";
+import { throttled } from "../lib/throttle.js";
 import { getStonePoint, setStonePoint } from "../stone_point.js";
-import { giveItem, takeItem, containerOf, mainHandOf } from "./furnace_inventory.js";
+import { giveItem, takeItem, containerOf, mainHandOf } from "../lib/inventory.js";
 
 const FILL_MAP = {
     "stonecraft:lv3stone": 0,
@@ -66,7 +68,18 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     const block = event.block;
     if (block?.typeId !== CONVERT_TABLE) return;
 
+    if (event.isFirstEvent === false) {
+        event.cancel = true;
+        return;
+    }
+
     const player = event.player;
+
+    if (throttled(player, block, 5)) {   // 5 tick 内同一方块只响应一次
+        event.cancel = true;
+        return;
+    }
+
     const dir = detectStructure(block);
 
     if (!dir) {

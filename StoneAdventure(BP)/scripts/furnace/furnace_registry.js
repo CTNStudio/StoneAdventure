@@ -2,6 +2,7 @@ import { system, world } from "@minecraft/server";
 import { CONVERT_TABLE, STEP } from "./furnace_config.js";
 import { advance, readState } from "./furnace_state.js";
 import { displayMessage, messageChannels } from "../messageManager.js";
+import { keyOf } from "../lib/blockKey.js";
 
 const K_LIST = "stonecraft:furnaces";
 
@@ -13,9 +14,7 @@ export function saveList(list) {
     world.setDynamicProperty(K_LIST, JSON.stringify(list));
 }
 
-export function keyOf(dimension, location) {
-    return `${dimension.id}:${location.x}:${location.y}:${location.z}`;
-}
+export { keyOf };
 
 export function register(block) {
     const list = loadList();

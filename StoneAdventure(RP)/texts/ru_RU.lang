@@ -941,3 +941,11 @@ stonecraft.furnace.queue.cancelled=Отменено
 stonecraft.furnace.full=Очередь заполнена
 stonecraft.furnace.queued=В очередь: %1
 stonecraft.furnace.hint=ПКМ с материалом в руке
+
+tile.stonecraft:essence_crystal.name=Кристалл источника
+stonecraft.essence_crystal.collected=Собрано %1 источника
+stonecraft.essence_crystal.empty=Источник не накоплен
+stonecraft.essence_crystal.coin=Сохранён 1 источник (%1)
+stonecraft.essence_crystal.full=Кристалл заполнен
+stonecraft.essence_crystal.no_xp=Не хватает опыта
+stonecraft.essence_crystal.amethyst=Ускорено на 30 с

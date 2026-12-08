@@ -397,7 +397,7 @@ export const ACHIEVEMENTS_CHAPTER = {
                     itemId: "minecraft:mossy_cobblestone",
                     amount: 1,
                     name: {
-                        translate: "tile.stone.mossycobblestone.name"
+                        translate: "tile.mossy_cobblestone.name"
                     }
                 }
             },

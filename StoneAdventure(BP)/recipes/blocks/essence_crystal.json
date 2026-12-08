@@ -1,0 +1,46 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:essence_crystal"
+    },
+    "tags": ["crafting_table", "stone_crafting_table"],
+    "pattern": [
+      "AEA", 
+      "B B", 
+      "SSS"
+    ],
+    "key": {
+      "E": {
+        "item": "stonecraft:stone_essence_crystal"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "S": {
+        "item": "minecraft:smooth_stone"
+      },
+      "B": {
+        "item": "minecraft:amethyst_block"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:stone_essence_crystal"
+      },
+      {
+        "item": "minecraft:smooth_stone"
+      },
+      {
+        "item": "minecraft:amethyst_shard"
+      },
+      {
+        "item": "stonecraft:essence_crystal"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:essence_crystal",
+      "count": 1
+    }
+  }
+}

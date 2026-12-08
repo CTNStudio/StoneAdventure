@@ -46,6 +46,7 @@ import { initDamageEffects } from "./forge/special_effects/damage_effects.js";
 import { initChargeAbilities } from "./forge/special_effects/charge_abilities.js";
 import { initParryEffects } from "./forge/special_effects/parry_effects.js";
 import "./furnace/index.js";
+import "./essence_crystal/index.js";
 import "./seven_curses/index.js";
 import "./seven_curses/curse.js";
 import "./seven_curses/uncurses.js";

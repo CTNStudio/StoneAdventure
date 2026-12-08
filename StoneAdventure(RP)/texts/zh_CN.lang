@@ -976,3 +976,11 @@ stonecraft.furnace.queue.cancelled=已取消
 stonecraft.furnace.full=队列已满
 stonecraft.furnace.queued=已排入 %1 个
 stonecraft.furnace.hint=手持材料右键投入
+
+tile.stonecraft:essence_crystal.name=汲源晶石
+stonecraft.essence_crystal.collected=已回收 %1 石源
+stonecraft.essence_crystal.empty=暂无石源
+stonecraft.essence_crystal.coin=已存入 1 点（当前 %1）
+stonecraft.essence_crystal.full=已积满
+stonecraft.essence_crystal.no_xp=经验不足
+stonecraft.essence_crystal.amethyst=已加速 30 秒
