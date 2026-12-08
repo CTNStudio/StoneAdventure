@@ -8,7 +8,7 @@
       }
     },
     "components": {
-       "minecraft:sound": {
+      "minecraft:sound": {
         "sound": "stone"
       },
       "minecraft:loot": "loot_tables/blocks/stone_convert_table.json",

@@ -87,13 +87,12 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
         (origin, amount) => {
             const player = origin.sourceEntity;
             addStonePoint(player, amount);
-            return {
-                status: CustomCommandStatus.Success,
-                message: {
-                    translate: "stonecraft.command.add_stone_point",
-                    with: { rawtext: [{ text: String(amount) }] }
-                },
-            };
+            // CustomCommandResult.message 只接受 string，翻译文本必须自己发
+            player?.sendMessage({
+                translate: "stonecraft.command.add_stone_point",
+                with: [String(amount)]
+            });
+            return { status: CustomCommandStatus.Success };
         }
     );
     customCommandRegistry.registerCommand(
@@ -105,10 +104,9 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
         },
         (origin) => {
             forceRefreshWeekly();
-            return {
-                status: CustomCommandStatus.Success,
-                message: { translate: "stonecraft.command.refresh_weekly" },
-            };
+            const player = origin.sourceEntity;
+            player?.sendMessage({ translate: "stonecraft.command.refresh_weekly" });
+            return { status: CustomCommandStatus.Success };
         }
     );
 });

@@ -56,18 +56,21 @@ function getBlockCacheKey(block) {
   }
 }
 
-function blockSupportsDynamicProperties(block) {
-  return typeof block?.setDynamicProperty === "function" && typeof block?.getDynamicProperty === "function";
+function blockSupportsDynamicProperties() {
+  return true;
+}
+
+function worldPropertyKey(block, key) {
+  return `stonecraft:forge:${key}:${getBlockCacheKey(block)}`;
+}
+
+function readWorldProperty(block, key) {
+  return normalizeStoredValue(world.getDynamicProperty(worldPropertyKey(block, key)));
 }
 
 function writeBlockDynamicProperty(block, key, value) {
-  if (!blockSupportsDynamicProperties(block)) return false;
-  try {
-    block.setDynamicProperty(key, value);
-    return true;
-  } catch {
-    return false;
-  }
+  world.setDynamicProperty(worldPropertyKey(block, key), value);
+  return true;
 }
 
 function sendFeedback(player, key) {
@@ -266,15 +269,9 @@ function normalizeStoredValue(value) {
 }
 
 function getStoredType(block) {
-  const blockKey = getBlockCacheKey(block);
-  const cached = BLOCK_CACHE.get(blockKey);
-  if (blockSupportsDynamicProperties(block)) {
-    try {
-      const value = normalizeStoredValue(block.getDynamicProperty(PROP_STORED_TYPE));
-      if (value && isStoredTypeValid(value)) return value;
-    } catch {
-    }
-  }
+  const cached = BLOCK_CACHE.get(getBlockCacheKey(block));
+  const value = readWorldProperty(block, PROP_STORED_TYPE);
+  if (value && isStoredTypeValid(value)) return value;
   return cached && isStoredTypeValid(cached.type) ? cached.type : "";
 }
 
@@ -283,15 +280,9 @@ function setStoredType(block, value) {
 }
 
 function getStoredData(block) {
-  const blockKey = getBlockCacheKey(block);
-  const cached = BLOCK_CACHE.get(blockKey);
-  if (blockSupportsDynamicProperties(block)) {
-    try {
-      const value = normalizeStoredValue(block.getDynamicProperty(PROP_STORED_DATA));
-      if (value) return value;
-    } catch {
-    }
-  }
+  const cached = BLOCK_CACHE.get(getBlockCacheKey(block));
+  const value = readWorldProperty(block, PROP_STORED_DATA);
+  if (value) return value;
   return cached?.data ?? "";
 }
 
@@ -304,15 +295,9 @@ function setStoredItemId(block, value) {
 }
 
 function getStoredItemId(block) {
-  const blockKey = getBlockCacheKey(block);
-  const cached = BLOCK_CACHE.get(blockKey);
-  if (blockSupportsDynamicProperties(block)) {
-    try {
-      const value = normalizeStoredValue(block.getDynamicProperty(PROP_STORED_ITEM_ID));
-      if (value) return value;
-    } catch {
-    }
-  }
+  const cached = BLOCK_CACHE.get(getBlockCacheKey(block));
+  const value = readWorldProperty(block, PROP_STORED_ITEM_ID);
+  if (value) return value;
   return cached?.itemId ?? "";
 }
 
@@ -416,10 +401,8 @@ function clearBlockStorage(block) {
 
   try { setBlockFilled(block, false); } catch {}
 
-  if (blockSupportsDynamicProperties(block)) {
-    try { setStoredType(block, ""); } catch {}
-    try { setStoredItemId(block, ""); } catch {}
-    try { setStoredData(block, ""); } catch {}
+  for (const key of [PROP_STORED_TYPE, PROP_STORED_ITEM_ID, PROP_STORED_DATA]) {
+    world.setDynamicProperty(worldPropertyKey(block, key), undefined);
   }
 }
 
