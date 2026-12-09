@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "versatile_stone_tool",
+    "metalness_emissive_roughness": "versatile_stone_tool_mer"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "withered_remains",
+    "metalness_emissive_roughness": "withered_remains_mer"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "wandering_collector",
+    "metalness_emissive_roughness": "wandering_collector_mer"
+  }
+}

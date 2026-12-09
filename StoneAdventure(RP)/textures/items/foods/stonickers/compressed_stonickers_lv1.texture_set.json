@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "compressed_stonickers_lv1",
+    "metalness_emissive_roughness": "compressed_stonickers_lv1_mer"
+  }
+}

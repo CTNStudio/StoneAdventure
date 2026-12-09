@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "budding_stone",
+    "metalness_emissive_roughness": "budding_stone_mer"
+  }
+}

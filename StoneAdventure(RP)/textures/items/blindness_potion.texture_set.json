@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "blindness_potion",
+    "metalness_emissive_roughness": "blindness_potion_mer"
+  }
+}

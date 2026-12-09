@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "stone_carrot",
+    "metalness_emissive_roughness": "stone_carrot_mer"
+  }
+}

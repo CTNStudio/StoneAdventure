@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "stone_smithing_table",
+    "metalness_emissive_roughness": "stone_smithing_table_mer"
+  }
+}

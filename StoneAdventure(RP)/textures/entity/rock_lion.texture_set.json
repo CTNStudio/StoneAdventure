@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "rock_lion",
+    "metalness_emissive_roughness": "rock_lion_mer"
+  }
+}

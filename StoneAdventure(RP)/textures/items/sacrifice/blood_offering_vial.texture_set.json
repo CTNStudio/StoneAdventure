@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "blood_offering_vial",
+    "metalness_emissive_roughness": "blood_offering_vial_mer"
+  }
+}

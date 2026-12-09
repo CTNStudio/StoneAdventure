@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "activated_stone_summoner_front",
+    "metalness_emissive_roughness": "activated_stone_summoner_front_mer"
+  }
+}

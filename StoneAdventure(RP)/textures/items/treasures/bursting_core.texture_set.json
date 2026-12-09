@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "bursting_core",
+    "metalness_emissive_roughness": "bursting_core_mer"
+  }
+}

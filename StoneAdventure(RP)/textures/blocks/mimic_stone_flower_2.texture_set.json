@@ -1,0 +1,7 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:texture_set": {
+    "color": "mimic_stone_flower_2",
+    "metalness_emissive_roughness": "mimic_stone_flower_2_mer"
+  }
+}
