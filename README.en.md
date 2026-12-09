@@ -16,7 +16,7 @@ Icon designed by [@星零大队长](https://www.mcmod.cn/author/29211.html). A [
 
 | | |
 | --- | --- |
-| Latest release | **1.3.0** |
+| Latest release | **1.3.1** |
 | Requires | **Minecraft Bedrock 1.26.60+** |
 | Type | Behavior Pack + Resource Pack (add-on) |
 | Languages | 简体中文 / 繁體中文 / English / Русский |
@@ -70,6 +70,8 @@ Mine stone and hunt stone creatures to stockpile stone and compressed stone, the
 ---
 
 ## Getting started
+
+The whole loop comes down to five steps:
 
 1. **Mine** — cobblestone, deepslate, or stone creatures give you stone and stone nuggets.
 2. **Compress** — 9 stone become one tier-1 compressed stone, 9 tier-1 become tier-2, and so on up to tier 5; tier 4 and above need the **Stone Crafting Table**.
@@ -351,7 +353,7 @@ In short: **take the code, not the art.**
 - simple-mq: code contributor
 - 星云: code contributor
 
-### Thanks
+### Thanks (in no particular order)
 
 - simple-mq: technical support and sponsorship
 - 星零大队长: some textures
@@ -360,6 +362,7 @@ In short: **take the code, not the art.**
 - StoneNugget: English translation
 - MingxuanMC, 爱发电用户_VBTH: sponsorship
 - 初汐HoPE: CustomAchievement component
+- 虚月之主: Vibrant Visuals texture support
 
 ---
 
