@@ -17,6 +17,7 @@
        "minecraft:can_destroy_in_creative": {
         "value": false
        },
+       "minecraft:allow_off_hand": false,
        "minecraft:display_name": {
         "value": "item.stonecraft:stone_bow"
        },
