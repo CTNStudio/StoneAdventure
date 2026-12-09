@@ -1,10 +1,13 @@
 //血祭自己
-import { world, Player, EquipmentSlot, ItemStack  } from "@minecraft/server";
+import { world, ItemStack } from "@minecraft/server";
+import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
 
-const firstHandId = "stonecraft:sacrificial_blade";
-const inventoryHeldId = "minecraft:glass_bottle";
+const BLADE_ID = "stonecraft:sacrificial_blade";
+const BOTTLE_ID = "minecraft:glass_bottle";
+const BLOOD_ID = "stonecraft:blood_bottle";
+
 function findItemSlot(player, itemId) {
-    const container = player.getComponent("inventory").container;
+    const container = player.getComponent("minecraft:inventory").container;
     if (!container) return -1;
     for (let i = 0; i < container.size; i++) {
         const item = container.getItem(i);
@@ -17,27 +20,27 @@ function findItemSlot(player, itemId) {
 
 world.afterEvents.itemUse.subscribe((event) => {
     const { source, itemStack } = event;
-    if (!source || source.typeId !== 'minecraft:player') return;
+    if (source?.typeId !== "minecraft:player" || itemStack?.typeId !== BLADE_ID) return;
 
-    if (itemStack.typeId === firstHandId) {
-        const slot = findItemSlot(source, inventoryHeldId);
+    const handSlot = InventoryUtil.resolveUsedSlot(source, BLADE_ID);
+    if (!handSlot) return;
 
-        if (slot !== -1) {
-            const container = source.getComponent("inventory").container;
-            const item = container.getItem(slot);
+    const bottleSlot = findItemSlot(source, BOTTLE_ID);
+    if (bottleSlot === -1) return;
 
-            if (item) {
-                if (item.amount > 1) {
-                    item.amount -= 1;
-                    container.setItem(slot, item);
-                } else {
-                    container.setItem(slot, undefined);
-                }
-            }
-            source.getComponent("equippable").setEquipment(EquipmentSlot.Mainhand, new ItemStack("stonecraft:blood_bottle", 1));
-            source.applyDamage(10);
-            source.playSound("random.break");
-            source.playSound("stonecraft.poured_into_the_bottle");
-        }
+    // 先占位再扣瓶，避免副手放不下血瓶时把瓶子吞了
+    if (!InventoryUtil.setHandItem(source, handSlot, new ItemStack(BLOOD_ID, 1))) return;
+
+    const container = source.getComponent("minecraft:inventory").container;
+    const bottle = container.getItem(bottleSlot);
+    if (bottle.amount > 1) {
+        bottle.amount -= 1;
+        container.setItem(bottleSlot, bottle);
+    } else {
+        container.setItem(bottleSlot, undefined);
     }
+
+    source.applyDamage(10);
+    source.playSound("random.break");
+    source.playSound("stonecraft.poured_into_the_bottle");
 });

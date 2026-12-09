@@ -6,9 +6,11 @@ const INFINITY_ARROW_TAG = "stonecraft:infinity_arrow"; // 无限弓射出的箭
 
 function markArrow(arrow, shooter) {
   if (!arrow.isValid || arrow.typeId !== ARROW_ID) return; // 射中实体的箭 destroy_on_hit，命中事件里实体已被移除
-  const bow = shooter?.getComponent(EntityComponentTypes.Equippable)?.getEquipment(EquipmentSlot.Mainhand);
-  const infinity = bow?.getComponent(ItemComponentTypes.Enchantable)?.getEnchantment("infinity");
-  if (bow?.typeId !== BOW_ID || !infinity) return;
+  const equippable = shooter?.getComponent(EntityComponentTypes.Equippable);
+  const bow = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]
+    .map((slot) => equippable?.getEquipment(slot))
+    .find((item) => item?.typeId === BOW_ID);
+  if (!bow?.getComponent(ItemComponentTypes.Enchantable)?.getEnchantment("infinity")) return;
   arrow.addTag(INFINITY_ARROW_TAG);
 }
 

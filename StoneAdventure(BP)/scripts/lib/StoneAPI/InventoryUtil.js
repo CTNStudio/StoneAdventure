@@ -56,6 +56,70 @@ export default class InventoryUtil {
     }
 
     /**
+     * @desc 获取实体指定手的物品
+     * @param target - 目标实体
+     * @param slot - EquipmentSlot
+     * @returns {ItemStack|undefined}
+     */
+    static getHandItem(target, slot) {
+        if (!EntityUtil.isValidEntity(target)) return undefined;
+        try {
+            return target.getComponent(EntityComponentTypes.Equippable)?.getEquipment(slot) ?? undefined;
+        } catch {
+            return undefined;
+        }
+    }
+
+    /**
+     * @desc 设置实体指定手的物品
+     * @param target - 目标实体
+     * @param slot - EquipmentSlot
+     * @param item - ItemStack 或 undefined（清空）
+     * @returns {boolean}
+     */
+    static setHandItem(target, slot, item) {
+        if (!EntityUtil.isValidEntity(target)) return false;
+        try {
+            const equippable = target.getComponent(EntityComponentTypes.Equippable);
+            if (!equippable) return false;
+            equippable.setEquipment(slot, item);
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * @desc 由物品类型解析右键用的是哪只手（主手优先）
+     * @param target - 目标实体
+     * @param itemTypeId - 物品类型 id
+     * @returns {EquipmentSlot|undefined}
+     */
+    static resolveUsedSlot(target, itemTypeId) {
+        if (InventoryUtil.getHandItem(target, EquipmentSlot.Mainhand)?.typeId === itemTypeId) return EquipmentSlot.Mainhand;
+        if (InventoryUtil.getHandItem(target, EquipmentSlot.Offhand)?.typeId === itemTypeId) return EquipmentSlot.Offhand;
+        return undefined;
+    }
+
+    /**
+     * @desc 从指定手扣除物品
+     * @param target - 目标实体
+     * @param slot - EquipmentSlot
+     * @param itemTypeId - 物品类型 id
+     * @param amount - 数量
+     * @returns {boolean}
+     */
+    static consumeHandItem(target, slot, itemTypeId, amount = 1) {
+        const item = InventoryUtil.getHandItem(target, slot);
+        if (!item || item.typeId !== itemTypeId || item.amount < amount) return false;
+        if (item.amount > amount) {
+            item.amount -= amount;
+            return InventoryUtil.setHandItem(target, slot, item);
+        }
+        return InventoryUtil.setHandItem(target, slot, undefined);
+    }
+
+    /**
      * @desc 将物品放入实体背包，无位置则生成在脚下
      * @param target - 目标实体
      * @param item - ItemStack

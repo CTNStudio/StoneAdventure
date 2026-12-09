@@ -18,7 +18,7 @@
 							"third_person": "!c.is_first_person"
 						},
 						{
-							"blocking_first_person": "query.is_sneaking"
+							"blocking_first_person": "query.is_sneaking || query.is_using_item"
 						}
 					],
 					"blend_transition": 0.1
@@ -37,7 +37,7 @@
 							"third_person": "!c.is_first_person"
 						},
 						{
-							"first_person": "!query.is_sneaking"
+							"first_person": "!query.is_sneaking && !query.is_using_item"
 						}
 					],
 					"blend_transition": 0.1
@@ -48,10 +48,10 @@
 					],
 					"transitions": [
 						{
-							"first_person": "c.is_first_person && !query.is_sneaking"
+							"first_person": "c.is_first_person && !query.is_sneaking && !query.is_using_item"
 						},
 						{
-							"blocking_first_person": "c.is_first_person && query.is_sneaking"
+							"blocking_first_person": "c.is_first_person && (query.is_sneaking || query.is_using_item)"
 						}
 					],
 					"blend_transition": 0.1

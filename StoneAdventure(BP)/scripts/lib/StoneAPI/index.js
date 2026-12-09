@@ -39,6 +39,7 @@ import {
   ShieldRegistry,
   isShieldDisabled,
   getShieldComponents,
+  getRaisingStartTick,
 } from "./shield.js";
 export {
   AttackerInFront,
@@ -46,6 +47,7 @@ export {
   ShieldRegistry,
   isShieldDisabled,
   getShieldComponents,
+  getRaisingStartTick,
 };
 
 import { ShootersEffects } from "./shooters_effects.js";

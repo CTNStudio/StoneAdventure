@@ -7,6 +7,7 @@ import {
 } from "@minecraft/server";
 
 import { displayMessage } from "../../messageManager.js";
+import InventoryUtil from "../../lib/StoneAPI/InventoryUtil.js";
 import { getOrZero } from "../forge_utils.js";
 import { getLethalCredit } from "../damage_credit.js";
 import { fireSonicBoom } from "./sonic_boom.js";
@@ -70,10 +71,12 @@ function chargeEquipped(player, amount) {
   if (amount <= 0) return;
 
   const equippable = equippableOf(player);
-  const sword = equippable.getEquipment(EquipmentSlot.Mainhand);
-  const swordLevel = levelOf(sword, "sonic");
-  if (swordLevel > 0 && addCharge(player, sword, "sonic", swordLevel, amount)) {
-    equippable.setEquipment(EquipmentSlot.Mainhand, sword);
+  for (const slot of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
+    const sword = equippable.getEquipment(slot);
+    const swordLevel = levelOf(sword, "sonic");
+    if (swordLevel > 0 && addCharge(player, sword, "sonic", swordLevel, amount)) {
+      equippable.setEquipment(slot, sword);
+    }
   }
 
   addVeilCharge(player, amount);
@@ -181,7 +184,7 @@ function onItemUse(event) {
   lastUse.set(key, now);
 
   item.setDynamicProperty("stonecraft:xp_sonic", 0);
-  equippable.setEquipment(EquipmentSlot.Mainhand, item);
+  equippable.setEquipment(InventoryUtil.resolveUsedSlot(player, item.typeId) ?? EquipmentSlot.Mainhand, item);
 
   fireSonicBoom(player, [8, 12, 20][level - 1]);
 }

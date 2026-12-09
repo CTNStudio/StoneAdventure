@@ -80,6 +80,29 @@ function stopUsing(entity) {
 	} catch {
 	}
 }
+//用盾（副手功能实验下的右键使用）与潜行举盾并列，命中任一即视为举盾
+//entityId -> 本次连续举盾的起始 tick
+const raising = new Map();
+function isShieldItem(stack) {
+	if (!stack) return false;
+	for (const id of shieldComponents) {
+		if (stack.getComponent(id)) return true;
+	}
+	return false;
+}
+function startRaising(entity) {
+	if (entity?.isValid) raising.set(entity.id, nowTick());
+}
+function stopRaising(entity) {
+	if (entity) raising.delete(entity.id);
+}
+function isRaising(entity) {
+	return raising.has(entity.id);
+}
+//当前连续举盾的起始 tick；未举盾返回 undefined（盾反窗口要用它算起举时长）
+export function getRaisingStartTick(entity) {
+	return entity ? raising.get(entity.id) : undefined;
+}
 function isBusy(entity) {
 	try {
 		if (usingItem.has(entity.id)) return true;
@@ -133,8 +156,8 @@ export function canBlock(player, event) {
 		if (player.typeId !== "minecraft:player") return false;
 		const source = event?.damageSource;
 		if (!source) return false;
-		//蹲下举盾
-		if (!player.isSneaking) return false;
+		//蹲下举盾，或正在使用盾牌（副手功能实验）
+		if (!player.isSneaking && !isRaising(player)) return false;
 		//禁用冷却中
 		if (isDisabled(player)) return false;
 		//正在攻击或使用物品
@@ -241,13 +264,11 @@ function shouldDisableShield(attacker, cause) {
 	if (DISABLE_FOR_MELEE_MOBS.has(attacker.typeId)) return true;
 	return holdsAxe(attacker);
 }
-function disableShield(player, shield) {
+function disableShield(player) {
 	try {
+		stopRaising(player);
 		disableUntil.set(player.id, nowTick() + 100);
 		player.playSound("random.break");
-		//同步物品自身冷却，让快捷栏有冷却显示
-		const cooldown = shield.item.getComponent("minecraft:cooldown");
-		if (cooldown) cooldown.startCooldown(player);
 	} catch {
 	}
 }
@@ -261,37 +282,52 @@ function subscribeOnce() {
 	subscribed = true;
 	//攻击中：挥手即标记
 	world.afterEvents.playerSwingStart.subscribe(({ player }) => {
-		if (player) markBusy(player);
+		if (!player) return;
+		//挥手会打断举盾
+		stopRaising(player);
+		markBusy(player);
 	});
 	//攻击中：命中实体再标记一次
 	world.afterEvents.entityHitEntity.subscribe(({ damagingEntity }) => {
 		if (damagingEntity?.typeId === "minecraft:player") markBusy(damagingEntity);
 	});
 	//使用物品中：按开始/结束事件追踪，吃长时长食物期间同样无法格挡
-	world.afterEvents.itemStartUse.subscribe(({ source }) => {
-		if (source?.typeId === "minecraft:player") startUsing(source);
-	});
-	world.afterEvents.itemStopUse.subscribe(({ source }) => {
-		if (source?.typeId === "minecraft:player") {
-			stopUsing(source);
-			markBusy(source, 4);
+	world.afterEvents.itemStartUse.subscribe(({ source, itemStack }) => {
+		if (source?.typeId !== "minecraft:player") return;
+		//用盾要算举盾而不是“使用物品中”，否则一举起就被自己判成忙
+		if (isShieldItem(itemStack)) {
+			startRaising(source);
+			return;
 		}
+		startUsing(source);
 	});
-	world.afterEvents.itemCompleteUse.subscribe(({ source }) => {
-		if (source?.typeId === "minecraft:player") {
-			stopUsing(source);
-			markBusy(source, 4);
-		}
+	world.afterEvents.itemStopUse.subscribe(({ source, itemStack }) => {
+		if (source?.typeId !== "minecraft:player") return;
+		if (isShieldItem(itemStack)) stopRaising(source);
+		else stopUsing(source);
+		markBusy(source, 4);
+	});
+	world.afterEvents.itemCompleteUse.subscribe(({ source, itemStack }) => {
+		if (source?.typeId !== "minecraft:player") return;
+		if (isShieldItem(itemStack)) stopRaising(source);
+		else stopUsing(source);
+		markBusy(source, 4);
 	});
 	//切换快捷栏 / 上线 / 离开：清掉使用状态，避免卡在"使用中"
 	world.afterEvents.playerHotbarSelectedSlotChange.subscribe(({ player }) => {
-		if (player) stopUsing(player);
+		if (!player) return;
+		stopUsing(player);
+		stopRaising(player);
 	});
 	world.afterEvents.playerSpawn.subscribe(({ player }) => {
-		if (player) stopUsing(player);
+		if (!player) return;
+		stopUsing(player);
+		stopRaising(player);
 	});
 	world.afterEvents.playerLeave.subscribe(({ playerId }) => {
-		if (playerId) usingItem.delete(playerId);
+		if (!playerId) return;
+		usingItem.delete(playerId);
+		raising.delete(playerId);
 	});
 	//对方块交互后短时间同样不允许格挡
 	world.afterEvents.playerInteractWithBlock.subscribe(({ player }) => {
@@ -345,7 +381,7 @@ function subscribeOnce() {
 					}
 				}
 			}
-			if (disable) disableShield(player, shield);
+			if (disable) disableShield(player);
 		});
 	});
 }

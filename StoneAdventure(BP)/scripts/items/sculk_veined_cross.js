@@ -35,7 +35,13 @@ world.afterEvents.itemCompleteUse.subscribe((event) => {
     const equippable = player.getComponent("equippable");
     if (!equippable) return;
 
-    const item = equippable.getEquipment(EquipmentSlot.Mainhand);
+    // 显式记录物品来自哪个槽位
+    let slot = EquipmentSlot.Mainhand;
+    let item = equippable.getEquipment(EquipmentSlot.Mainhand);
+    if (!item) {
+        slot = EquipmentSlot.Offhand;
+        item = equippable.getEquipment(EquipmentSlot.Offhand);
+    }
     if (!item || item.typeId !== "stonecraft:sculk_veined_cross") return;
 
     const count = hasBless(player, BLESS.doll) ? 7 : 4;
@@ -49,7 +55,8 @@ world.afterEvents.itemCompleteUse.subscribe((event) => {
 
     const nextDamage = durability.damage + 7;
     if (nextDamage >= durability.maxDurability) {
-        equippable.setEquipment(EquipmentSlot.Mainhand, undefined);
+        // 只清空来源槽位（避免误删另一只手的同款物品）
+        equippable.setEquipment(slot, undefined);
         system.run(() => {
             player.playSound("random.break");
         });
@@ -57,7 +64,8 @@ world.afterEvents.itemCompleteUse.subscribe((event) => {
     }
 
     durability.damage = nextDamage;
-    equippable.setEquipment(EquipmentSlot.Mainhand, item);
+    // 写回来源槽位，而不是写死主手
+    equippable.setEquipment(slot, item);
 });
 
 world.beforeEvents.entityHurt.subscribe((event) => {

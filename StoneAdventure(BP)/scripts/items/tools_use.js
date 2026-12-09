@@ -26,13 +26,10 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
   //检查方块是否在可转换列表中
   if (!pathConvertibleBlocks.includes(block.typeId)) return;
 
-  //获取主手物品
+  //右键优先主手，副手只在主手空着时接手，避免抢掉主手的放置/使用
   const equippable = player.getComponent(EntityComponentTypes.Equippable);
-  const heldItem = equippable?.getEquipment(EquipmentSlot.Mainhand);
-  if (!heldItem) return;
-
-  //检查物品是否带有 versatile 标签
-  if (!heldItem.hasTag("stonecraft:versatile")) return;
+  const hand = equippable?.getEquipment(EquipmentSlot.Mainhand) ?? equippable?.getEquipment(EquipmentSlot.Offhand);
+  if (!hand?.hasTag("stonecraft:versatile")) return;
 
   //检查玩家是否处于潜行状态
   if (!player.isSneaking) return;

@@ -8,11 +8,11 @@
 			}
 		},
 		"components": {
-			"minecraft:cooldown": {
-				"category": "shield",
-				"duration": 4.9
-			},
 			"stonecraft:shield": {},
+			"minecraft:use_modifiers": {
+				"use_duration": 72000,
+				"movement_modifier": 0.3
+			},
 			"minecraft:tags": {
 				"tags": [
 					"stonecraft:shield"

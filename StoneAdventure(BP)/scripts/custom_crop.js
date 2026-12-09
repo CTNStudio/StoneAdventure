@@ -28,10 +28,12 @@ const BlockGrowableComponent = {
         const equippable = player.getComponent("minecraft:equippable");
         if (!equippable) return;
 
-        const mainhand = equippable.getEquipmentSlot(EquipmentSlot.Mainhand);
-        const hasBoneMeal = mainhand.hasItem() && mainhand.typeId === "minecraft:bone_meal";
+        //右键优先主手，主手没拿骨粉再看副手
+        const boneMeal = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]
+            .map((slot) => equippable.getEquipmentSlot(slot))
+            .find((hand) => hand.hasItem() && hand.typeId === "minecraft:bone_meal");
 
-        if (!hasBoneMeal) return;
+        if (!boneMeal) return;
 
         if (player.getGameMode() === GameMode.Creative) {
             block.setPermutation(block.permutation.withState(growthState, maxGrowth));
@@ -41,8 +43,8 @@ const BlockGrowableComponent = {
             growth += randomInt(1, maxGrowth - growth);
             block.setPermutation(block.permutation.withState(growthState, growth));
 
-            if (mainhand.amount > 1) mainhand.amount--;
-            else mainhand.setItem(undefined);
+            if (boneMeal.amount > 1) boneMeal.amount--;
+            else boneMeal.setItem(undefined);
         }
 
         const effectLocation = block.center();

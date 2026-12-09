@@ -2,6 +2,7 @@ import { system } from "@minecraft/server";
 import { MessageBox } from "@minecraft/server-ui";
 import { grantSeal, hasSeal, notifyBind } from "./index.js";
 import { displayMessage, messageChannels } from "../messageManager.js";
+import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
 
 const SEAL_ITEM = "stonecraft:septem_seal_stone";
 const SEAL_COMPONENT = "stonecraft:septem_seal";
@@ -46,32 +47,13 @@ function showConfirm(player, onAccept) {
     .catch(() => done());
 }
 
-function consumeSelected(player) {
-  try {
-    const container = player.getComponent("minecraft:inventory")?.container;
-    if (!container) return false;
-    const slot = player.selectedSlotIndex;
-    const item = container.getItem(slot);
-    if (!item || item.typeId !== SEAL_ITEM) return false;
-    if (item.amount > 1) {
-      item.amount -= 1;
-      container.setItem(slot, item);
-    } else {
-      container.setItem(slot, undefined);
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function applySeal(player) {
+function applySeal(player, slot) {
   if (!player?.isValid) return;
   if (hasSeal(player)) {
     notify(player, KEY.already);
     return;
   }
-  if (!consumeSelected(player)) {
+  if (!InventoryUtil.consumeHandItem(player, slot, SEAL_ITEM)) {
     notify(player, KEY.noItem);
     return;
   }
@@ -95,9 +77,11 @@ function onSealUsed(event) {
     notify(player, KEY.already);
     return;
   }
+  const slot = InventoryUtil.resolveUsedSlot(player, SEAL_ITEM);
+  if (!slot) return;
   system.run(() => {
     if (!player.isValid) return;
-    showConfirm(player, () => applySeal(player));
+    showConfirm(player, () => applySeal(player, slot));
   });
 }
 

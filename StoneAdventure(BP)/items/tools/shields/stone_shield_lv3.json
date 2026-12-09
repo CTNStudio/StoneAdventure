@@ -8,9 +8,9 @@
 			}
 		},
 		"components": {
-			"minecraft:cooldown": {
-				"category": "shield",
-				"duration": 4.9
+			"minecraft:use_modifiers": {
+				"use_duration": 72000,
+				"movement_modifier": 0.3
 			},
 			"stonecraft:shield": {
 				"thorns": 6

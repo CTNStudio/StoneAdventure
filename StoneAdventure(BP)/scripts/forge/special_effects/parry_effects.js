@@ -6,7 +6,7 @@ import {
 } from "@minecraft/server";
 
 import { getOrZero } from "../forge_utils.js";
-import { canBlock } from "../../lib/StoneAPI/shield.js";
+import { canBlock, getRaisingStartTick } from "../../lib/StoneAPI/shield.js";
 
 const sneakSince = new Map();
 const charged = new Map();
@@ -55,7 +55,12 @@ export function initParryEffects() {
     const level = parryLevelOf(player);
     if (level <= 0) return;
 
-    const since = sneakSince.get(player.id);
+    //举盾起点取「潜行起蹲」和「右键举盾」里更早的那个：副手举盾不蹲下，只看 crouch 会漏掉窗口
+    const sneakStart = sneakSince.get(player.id);
+    const raiseStart = getRaisingStartTick(player);
+    const since = sneakStart !== undefined && raiseStart !== undefined
+      ? Math.min(sneakStart, raiseStart)
+      : (sneakStart ?? raiseStart);
     if (since !== undefined && system.currentTick - since > [3, 6, 10][level - 1]) return; //按等级判定举盾窗口
 
     charged.set(player.id, [1.5, 1.8, 2][level - 1]);
