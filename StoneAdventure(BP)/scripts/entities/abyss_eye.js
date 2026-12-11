@@ -1,21 +1,37 @@
-import { world, system } from "@minecraft/server";
+import { world, system, EquipmentSlot } from "@minecraft/server";
 
 const BOSS_TYPE = "stonecraft:abyss_eye";
 const PUPIL_TYPE = "stonecraft:abyss_eye_pupil";
+const BOLT_TYPE = "stonecraft:abyss_bolt";
 
 const PHASE2_TAG = "sc:abyss_phase2";
 const PHASE3_TAG = "sc:abyss_phase3";
+const LIGHT_TAG = "sc:light_bearer";
+const NEXT_PHASE_KEY = "stonecraft:abyss_next_phase";
 
 const EROSION_KEY = "stonecraft:abyss_erosion";
 const MARK_KEY = "stonecraft:abyss_echo_mark";
 
 const POOL_BASE = 350;
+const POOL_WIDE = 700;
 const THRESHOLD_P2 = 175;    // 350 的 50%
 const THRESHOLD_P3 = 52;     // 350 的 15%
 const THRESHOLD_FRENZY = 105;    // 700 的 15%
 const PUPIL_CAP = 6;
 const TRANSFORM_TICKS = 80;    // 阶段转换 4 秒
-const HEAL_TICKS = 40;    // 前 2 秒把血回满
+
+const PUPIL_HEAL_INTERVAL = 20;    // 小怪每秒给 Boss 回血
+const PUPIL_KILL_DAMAGE = 25;    // 打死一只召唤物，Boss 掉多少血
+
+const LIGHT_ITEMS = new Set([
+    "minecraft:torch", "minecraft:soul_torch",
+    "minecraft:lantern", "minecraft:soul_lantern",
+    "minecraft:glowstone", "minecraft:sea_lantern", "minecraft:shroomlight",
+    "minecraft:jack_o_lantern", "minecraft:end_rod", "minecraft:beacon", "minecraft:conduit",
+    "minecraft:campfire", "minecraft:soul_campfire",
+    "minecraft:ochre_froglight", "minecraft:verdant_froglight", "minecraft:pearlescent_froglight",
+    "minecraft:lava_bucket", "minecraft:fire_charge", "minecraft:blaze_powder"
+]);
 
 const states = new Map();
 const playerTimers = new Map();
@@ -44,21 +60,51 @@ function stateOf(boss) {
         phase,
         nextPhase: 0,
         transformingUntil: 0,
-        healTo: POOL_BASE,
         summonNext: now + 120,
-        devourNext: now + 120,
         darkNext: 0,
         frenzy: false,
-        frenzyUntil: 0
+        frenzyUntil: 0,
+        sonicUntil: 0,
+        poolFixed: false,
+        gazeOn: false,
+        gazeRoarPhase: 0,
+        gazeNext: 0,
+        healNext: 0
     };
+
+    // 转换中途退出世界：阶段 tag 已加，但血量/血量池没结算。这里补一次。
+    const pend = boss.getDynamicProperty(NEXT_PHASE_KEY);
+    if (pend) {
+        st.nextPhase = pend;
+        st.transformingUntil = Date.now() - 1;
+    }
+
     states.set(boss.id, st);
     return st;
 }
 
+function carriesLight(player) {
+    const equippable = player.getComponent("minecraft:equippable");
+    if (equippable) {
+        for (const slot of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
+            const item = equippable.getEquipment(slot);
+            if (item && LIGHT_ITEMS.has(item.typeId)) return true;
+        }
+    }
+    const container = player.getComponent("minecraft:inventory")?.container;
+    if (container) {
+        for (let i = 0; i < container.size; i++) {
+            const item = container.getItem(i);
+            if (item && LIGHT_ITEMS.has(item.typeId)) return true;
+        }
+    }
+    return false;
+}
+
 function beginTransform(boss, st, nextPhase) {
     st.nextPhase = nextPhase;
-    st.transformingUntil = system.currentTick + TRANSFORM_TICKS;
-    st.healTo = POOL_BASE;
+    st.transformingUntil = Date.now() + TRANSFORM_TICKS * 50;
+    boss.setDynamicProperty(NEXT_PHASE_KEY, nextPhase);
     boss.addTag(nextPhase === 2 ? PHASE2_TAG : PHASE3_TAG);
     boss.triggerEvent(nextPhase === 2 ? "stonecraft:enter_phase2" : "stonecraft:enter_phase3");
 
@@ -73,12 +119,19 @@ function beginTransform(boss, st, nextPhase) {
     }
 }
 
-function finishTransform(boss, st) {
-    st.phase = st.nextPhase;
+function finishTransform(boss, st, health) {
+    const next = st.nextPhase || boss.getDynamicProperty(NEXT_PHASE_KEY) || 2;
+
+    st.phase = next;
     st.nextPhase = 0;
     st.transformingUntil = 0;
+    boss.setDynamicProperty(NEXT_PHASE_KEY, undefined);
     st.summonNext = system.currentTick + 80;
-    st.devourNext = system.currentTick + 120;
+
+    // 回血放在锁血结束时结算，不在无敌期间慢慢填
+    if (next === 3) boss.triggerEvent("stonecraft:enter_phase3_pool");
+    health.setCurrentValue(POOL_BASE);
+
     boss.dimension.playSound("mob.warden.sonic_boom", boss.location);
 }
 
@@ -110,38 +163,6 @@ function spawnPupil(boss) {
     particle(boss.dimension, loc);
 }
 
-function soulLine(boss, from) {
-    const to = boss.location;
-    for (let i = 1; i <= 8; i++) {
-        const t = i / 9;
-        particle(boss.dimension, {
-            x: from.x + (to.x - from.x) * t,
-            y: from.y + (to.y - from.y) * t,
-            z: from.z + (to.z - from.z) * t
-        });
-    }
-}
-
-function devour(boss, st, health, target) {
-    const targetHealth = target.getComponent("minecraft:health");
-    const gain = targetHealth ? targetHealth.currentValue : 0;
-    const typeId = target.typeId;
-
-    soulLine(boss, target.location);
-    target.remove();
-
-    health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + gain));
-    particle(boss.dimension, boss.location);
-
-    if (typeId === "minecraft:warden") {
-        boss.triggerEvent("stonecraft:sonic_start");
-        boss.dimension.playSound("mob.warden.sonic_charge", boss.location);
-    } else {
-        st.frenzyUntil = system.currentTick + 200;    // 战狂 10 秒
-        boss.dimension.playSound("mob.warden.attack_impact", boss.location);
-    }
-}
-
 function tickBoss(boss) {
     if (!boss.isValid) return;
     const st = stateOf(boss);
@@ -151,19 +172,20 @@ function tickBoss(boss) {
     const now = system.currentTick;
 
     if (st.transformingUntil) {
-        if (health.currentValue > st.healTo) {
-            health.setCurrentValue(st.healTo);
-        } else if (health.currentValue < st.healTo) {
-            const step = Math.max(1, Math.ceil(st.healTo / (HEAL_TICKS / 4)));
-            health.setCurrentValue(Math.min(st.healTo, health.currentValue + step));
-        }
-        if (now >= st.transformingUntil) finishTransform(boss, st);
+        if (Date.now() >= st.transformingUntil) finishTransform(boss, st, health);
         return;
     }
 
     if (st.nextPhase) {
         beginTransform(boss, st, st.nextPhase);
         return;
+    }
+
+    // 老存档或异常：已经是三阶段但血量池没翻倍（只补一次，避免事件失效时无限回血）
+    if (st.phase === 3 && !st.poolFixed && health.effectiveMax < POOL_WIDE) {
+        st.poolFixed = true;
+        boss.triggerEvent("stonecraft:enter_phase3_pool");
+        health.setCurrentValue(POOL_BASE);
     }
 
     const hp = health.currentValue;
@@ -180,13 +202,39 @@ function tickBoss(boss) {
     if (!players.length) return;
 
     if (st.phase === 3) {
-        const frenzyNow = hp <= THRESHOLD_FRENZY || now < st.frenzyUntil;
+        const frenzyNow = (hp <= THRESHOLD_FRENZY || now < st.frenzyUntil) && now >= st.sonicUntil;
         if (frenzyNow && !st.frenzy) {
             st.frenzy = true;
             boss.triggerEvent("stonecraft:frenzy_start");
+            shake(boss.dimension, boss.location, 32);
+            boss.dimension.playSound("mob.warden.roar", boss.location);
         } else if (!frenzyNow && st.frenzy) {
             st.frenzy = false;
             boss.triggerEvent("stonecraft:frenzy_end");
+        }
+    }
+
+    // 光源凝视：带光源的玩家优先成为目标，震击也更快
+    if (now >= st.gazeNext) {
+        st.gazeNext = now + 20;
+        let bearer = false;
+        for (const player of boss.dimension.getPlayers({ location: boss.location, maxDistance: 16 })) {
+            if (carriesLight(player)) {
+                player.addTag(LIGHT_TAG);
+                bearer = true;
+            } else {
+                player.removeTag(LIGHT_TAG);
+            }
+        }
+        if (bearer !== st.gazeOn) {
+            st.gazeOn = bearer;
+            boss.triggerEvent(bearer ? "stonecraft:gaze_target_on" : "stonecraft:gaze_target_off");
+        }
+
+        const roarPhase = bearer && !st.frenzy && now >= st.sonicUntil ? st.phase : 0;
+        if (roarPhase !== st.gazeRoarPhase) {
+            st.gazeRoarPhase = roarPhase;
+            boss.triggerEvent(roarPhase ? `stonecraft:gaze_roar_p${roarPhase}_on` : "stonecraft:gaze_roar_off");
         }
     }
 
@@ -200,14 +248,24 @@ function tickBoss(boss) {
         }
     }
 
-    if (st.phase === 3 && hp <= POOL_BASE && now >= st.devourNext) {
-        st.devourNext = now + 60 + Math.floor(Math.random() * 40);    // 3~5 秒
-        const targets = boss.dimension.getEntities({
+    // 小怪给 Boss 输血：每只每秒 +1，逼玩家先清场
+    if (st.phase >= 2 && now >= st.healNext) {
+        st.healNext = now + PUPIL_HEAL_INTERVAL;
+        const count = boss.dimension.getEntities({
             location: boss.location,
-            maxDistance: 8,
-            families: ["abyss_creatures", "warden"]
-        });
-        if (targets.length) devour(boss, st, health, targets[0]);
+            maxDistance: 16,
+            type: PUPIL_TYPE
+        }).length;
+        // 三阶段的回血上限锁在 350，否则打掉的血会被小怪慢慢填回去
+        const cap = st.phase === 3 ? Math.min(health.effectiveMax, POOL_BASE) : health.effectiveMax;
+        if (count && health.currentValue < cap) {
+            health.setCurrentValue(Math.min(cap, health.currentValue + count));
+            boss.dimension.spawnParticle("minecraft:villager_happy", {
+                x: boss.location.x,
+                y: boss.location.y + 1.2,
+                z: boss.location.z
+            });
+        }
     }
 
     if (now >= st.darkNext) {
@@ -235,10 +293,42 @@ function tickBoss(boss) {
 system.runInterval(() => {
     const seen = new Set();
     for (const dimensionId of ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"]) {
-        const bosses = world.getDimension(dimensionId).getEntities({ type: BOSS_TYPE });
+        const dimension = world.getDimension(dimensionId);
+
+        // 低速弹拖尾：按速度往回补 3 个点，填满 4 tick 的间隙
+        for (const bolt of dimension.getEntities({ type: BOLT_TYPE })) {
+            const v = bolt.getVelocity();
+            for (let i = 1; i <= 3; i++) {
+                try {
+                    dimension.spawnParticle("stonecraft:abyss_trail", {
+                        x: bolt.location.x - v.x * i,
+                        y: bolt.location.y - v.y * i,
+                        z: bolt.location.z - v.z * i
+                    });
+                }
+                catch (e) {}
+            }
+        }
+
+        const bosses = dimension.getEntities({ type: BOSS_TYPE });
         for (const boss of bosses) {
             seen.add(boss.id);
             tickBoss(boss);
+
+            // 瞳孔锁链：把召唤物和 Boss 连起来，别让它们看着像各打各的
+            for (const pupil of dimension.getEntities({ location: boss.location, maxDistance: 10, type: PUPIL_TYPE })) {
+                for (let i = 1; i <= 3; i++) {
+                    const t = i / 4;
+                    try {
+                        dimension.spawnParticle("stonecraft:abyss_trail", {
+                            x: pupil.location.x + (boss.location.x - pupil.location.x) * t,
+                            y: pupil.location.y + (boss.location.y - pupil.location.y) * t,
+                            z: pupil.location.z + (boss.location.z - pupil.location.z) * t
+                        });
+                    }
+                    catch (e) {}
+                }
+            }
         }
     }
     for (const id of states.keys()) {
@@ -256,6 +346,7 @@ system.runInterval(() => {
             timer = {
                 last: player.location,
                 still: 0,
+                move: 0,
                 combatUntil: timer?.combatUntil ?? 0,
                 decayAt: timer?.decayAt ?? now
             };
@@ -268,10 +359,17 @@ system.runInterval(() => {
 
         if (moved) {
             timer.still = 0;
-            if (mark > 0 && mark < 5) player.setDynamicProperty(MARK_KEY, mark + 1);
+            timer.move = (timer.move ?? 0) + 1;
+            // 每 10 tick 一次，累到 4 次 = 2 秒叠一层
+            if (timer.move >= 4) {
+                timer.move = 0;
+                if (mark > 0 && mark < 5) player.setDynamicProperty(MARK_KEY, mark + 1);
+            }
         } else {
+            timer.move = 0;
             timer.still += 1;
-            if (timer.still >= 3) {
+            // 累到 8 次 = 4 秒退一层
+            if (timer.still >= 8) {
                 timer.still = 0;
                 if (mark > 0) player.setDynamicProperty(MARK_KEY, mark - 1);
             }
@@ -296,7 +394,9 @@ world.beforeEvents.entityHurt.subscribe((event) => {
         const st = states.get(victim.id);
         if (!st) return;
 
-        if (st.transformingUntil) {
+        // 转换期和吞噬前摇期间都无敌：给玩家一个"打祭品"的窗口，而不是秒 Boss
+        // 三阶段无敌：只能靠打死召唤物扣血
+        if (st.transformingUntil || st.phase === 3) {
             event.cancel = true;
             return;
         }
@@ -315,10 +415,20 @@ world.beforeEvents.entityHurt.subscribe((event) => {
         return;
     }
 
-    if (!isPlayer(victim) || attacker?.typeId !== BOSS_TYPE) return;
+    if (!isPlayer(victim)) return;
+
+    // 瞳孔的弹也算 Boss 的攻击：同样叠侵蚀和标记，召唤物才不是"各打各的"
+    let boss = null;
+    if (attacker?.typeId === BOSS_TYPE) {
+        boss = attacker;
+    } else if (attacker?.typeId === BOLT_TYPE) {
+        const near = victim.dimension.getEntities({ location: victim.location, maxDistance: 32, type: BOSS_TYPE });
+        boss = near[0] ?? null;
+    }
+    if (!boss) return;
 
     addErosion(victim);
-    const st = states.get(attacker.id);
+    const st = states.get(boss.id);
     if (st && st.phase >= 2) addMark(victim);
 
     const erosion = victim.getDynamicProperty(EROSION_KEY) ?? 0;
@@ -330,7 +440,28 @@ world.beforeEvents.entityHurt.subscribe((event) => {
 });
 
 world.afterEvents.entityDie.subscribe((event) => {
-    const boss = event.deadEntity;
+    const dead = event.deadEntity;
+
+    // 打死召唤物 → 扣 Boss 血，这是三阶段唯一的输出方式
+    if (dead?.typeId === PUPIL_TYPE) {
+        const boss = dead.dimension.getEntities({
+            location: dead.location,
+            maxDistance: 64,
+            type: BOSS_TYPE
+        })[0];
+        if (!boss) return;
+        const st = states.get(boss.id);
+        if (!st || st.phase !== 3) return;
+        const health = boss.getComponent("minecraft:health");
+        if (!health) return;
+
+        health.setCurrentValue(Math.max(0, health.currentValue - PUPIL_KILL_DAMAGE));
+        boss.dimension.spawnParticle("minecraft:sculk_soul", boss.location);
+        boss.dimension.playSound("mob.warden.hurt", boss.location);
+        return;
+    }
+
+    const boss = dead;
     if (boss?.typeId !== BOSS_TYPE) return;
 
     states.delete(boss.id);

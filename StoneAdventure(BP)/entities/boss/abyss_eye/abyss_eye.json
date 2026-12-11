@@ -20,9 +20,21 @@
           "knockback_height_cap": 0.5,
           "knockback_filters": {
             "any_of": [
-              { "test": "is_family", "subject": "other", "value": "player" },
-              { "test": "is_family", "subject": "other", "value": "irongolem" },
-              { "test": "is_family", "subject": "other", "value": "snowgolem" }
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
             ]
           }
         }
@@ -40,9 +52,21 @@
           "knockback_height_cap": 0.5,
           "knockback_filters": {
             "any_of": [
-              { "test": "is_family", "subject": "other", "value": "player" },
-              { "test": "is_family", "subject": "other", "value": "irongolem" },
-              { "test": "is_family", "subject": "other", "value": "snowgolem" }
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
             ]
           }
         },
@@ -50,12 +74,16 @@
           "random_teleports": true,
           "min_random_teleport_time": 1,
           "max_random_teleport_time": 2,
-          "random_teleport_cube": [8, 0, 8]
+          "random_teleport_cube": [
+            8,
+            0,
+            8
+          ]
         }
       },
       "stonecraft:wide_pool": {
         "minecraft:health": {
-          "value": 700,
+          "value": 350,
           "max": 700
         }
       },
@@ -65,6 +93,198 @@
             {
               "deals_damage": "yes",
               "damage_multiplier": 1.5
+            }
+          ]
+        },
+        "minecraft:behavior.knockback_roar": {
+          "priority": 3,
+          "attack_time": 0.4,
+          "duration": 0.8,
+          "cooldown_time": 2.0,
+          "knockback_damage": 16,
+          "knockback_range": 14,
+          "knockback_horizontal_strength": 2.0,
+          "knockback_vertical_strength": 0.7,
+          "knockback_height_cap": 0.5,
+          "knockback_filters": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
+            ]
+          }
+        }
+      },
+      "stonecraft:gaze_target": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "within_radius": 16,
+          "must_reach": false,
+          "reselect_targets": true,
+          "must_see_forget_duration": 20,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "sc:light_bearer"
+                  }
+                ]
+              },
+              "max_dist": 16
+            }
+          ]
+        }
+      },
+      "stonecraft:gaze_roar_p1": {
+        "minecraft:behavior.knockback_roar": {
+          "priority": 3,
+          "attack_time": 0.4,
+          "duration": 0.8,
+          "cooldown_time": 3.0,
+          "knockback_damage": 6,
+          "knockback_range": 12,
+          "knockback_horizontal_strength": 1.2,
+          "knockback_vertical_strength": 0.4,
+          "knockback_height_cap": 0.4,
+          "knockback_filters": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
+            ]
+          }
+        }
+      },
+      "stonecraft:gaze_roar_p2": {
+        "minecraft:behavior.knockback_roar": {
+          "priority": 3,
+          "attack_time": 0.4,
+          "duration": 0.8,
+          "cooldown_time": 2.4,
+          "knockback_damage": 8,
+          "knockback_range": 12,
+          "knockback_horizontal_strength": 1.5,
+          "knockback_vertical_strength": 0.5,
+          "knockback_height_cap": 0.5,
+          "knockback_filters": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
+            ]
+          }
+        }
+      },
+      "stonecraft:gaze_roar_p3": {
+        "minecraft:behavior.knockback_roar": {
+          "priority": 3,
+          "attack_time": 0.4,
+          "duration": 0.8,
+          "cooldown_time": 1.8,
+          "knockback_damage": 12,
+          "knockback_range": 12,
+          "knockback_horizontal_strength": 1.8,
+          "knockback_vertical_strength": 0.6,
+          "knockback_height_cap": 0.5,
+          "knockback_filters": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "irongolem"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "snowgolem"
+              }
+            ]
+          }
+        }
+      },
+      "stonecraft:ring": {
+        "minecraft:behavior.summon_entity": {
+          "priority": 4,
+          "summon_choices": [
+            {
+              "cast_duration": 0.8,
+              "cooldown_time": 7,
+              "min_activation_range": 0,
+              "max_activation_range": 16,
+              "particle_color": "#FF6A1CB0",
+              "start_sound_event": "mob.warden.roar",
+              "weight": 1,
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "size": 3.5,
+                  "num_entities_spawned": 8,
+                  "base_delay": 0.8,
+                  "delay_per_summon": 0,
+                  "entity_lifespan": 1.0,
+                  "entity_type": "minecraft:evocation_fang"
+                },
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "size": 7.0,
+                  "num_entities_spawned": 14,
+                  "base_delay": 1.5,
+                  "delay_per_summon": 0.03,
+                  "entity_lifespan": 1.0,
+                  "entity_type": "minecraft:evocation_fang"
+                }
+              ]
             }
           ]
         }
@@ -96,7 +316,11 @@
     },
     "components": {
       "minecraft:type_family": {
-        "family": ["monster", "stone", "stone_boss"]
+        "family": [
+          "monster",
+          "stone",
+          "stone_boss"
+        ]
       },
       "minecraft:collision_box": {
         "width": 1.6,
@@ -155,9 +379,21 @@
         "knockback_height_cap": 0.4,
         "knockback_filters": {
           "any_of": [
-            { "test": "is_family", "subject": "other", "value": "player" },
-            { "test": "is_family", "subject": "other", "value": "irongolem" },
-            { "test": "is_family", "subject": "other", "value": "snowgolem" }
+            {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            {
+              "test": "is_family",
+              "subject": "other",
+              "value": "irongolem"
+            },
+            {
+              "test": "is_family",
+              "subject": "other",
+              "value": "snowgolem"
+            }
           ]
         }
       },
@@ -167,7 +403,10 @@
         "y_dist": 4,
         "y_offset": 1,
         "interval": 40,
-        "hover_height": [1, 3]
+        "hover_height": [
+          1,
+          3
+        ]
       },
       "minecraft:behavior.move_towards_target": {
         "priority": 2,
@@ -184,14 +423,41 @@
           {
             "filters": {
               "all_of": [
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "abyss_creatures" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "stone" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "stone_boss" },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "abyss_creatures"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "stone"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "stone_boss"
+                },
                 {
                   "any_of": [
-                    { "test": "is_family", "subject": "other", "value": "player" },
-                    { "test": "is_family", "subject": "other", "value": "irongolem" },
-                    { "test": "is_family", "subject": "other", "value": "snowgolem" }
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "irongolem"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "snowgolem"
+                    }
                   ]
                 }
               ]
@@ -206,9 +472,24 @@
           {
             "filters": {
               "all_of": [
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "abyss_creatures" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "stone" },
-                { "test": "is_family", "subject": "other", "operator": "!=", "value": "stone_boss" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "abyss_creatures"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "stone"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "!=",
+                  "value": "stone_boss"
+                }
               ]
             },
             "max_dist": 64
@@ -227,32 +508,114 @@
     "events": {
       "stonecraft:enter_phase2": {
         "add": {
-          "component_groups": ["stonecraft:phase2"]
+          "component_groups": [
+            "stonecraft:phase2"
+          ]
         }
       },
       "stonecraft:enter_phase3": {
         "add": {
-          "component_groups": ["stonecraft:phase3", "stonecraft:wide_pool"]
+          "component_groups": [
+            "stonecraft:phase3",
+            "stonecraft:ring"
+          ]
+        }
+      },
+      "stonecraft:enter_phase3_pool": {
+        "add": {
+          "component_groups": [
+            "stonecraft:wide_pool"
+          ]
         }
       },
       "stonecraft:frenzy_start": {
         "add": {
-          "component_groups": ["stonecraft:frenzy"]
+          "component_groups": [
+            "stonecraft:frenzy"
+          ]
         }
       },
       "stonecraft:frenzy_end": {
         "remove": {
-          "component_groups": ["stonecraft:frenzy"]
+          "component_groups": [
+            "stonecraft:frenzy"
+          ]
         }
       },
       "stonecraft:sonic_start": {
         "add": {
-          "component_groups": ["stonecraft:sonic"]
+          "component_groups": [
+            "stonecraft:sonic"
+          ]
         }
       },
       "stonecraft:sonic_end": {
         "remove": {
-          "component_groups": ["stonecraft:sonic"]
+          "component_groups": [
+            "stonecraft:sonic"
+          ]
+        }
+      },
+      "stonecraft:gaze_target_on": {
+        "add": {
+          "component_groups": [
+            "stonecraft:gaze_target"
+          ]
+        }
+      },
+      "stonecraft:gaze_target_off": {
+        "remove": {
+          "component_groups": [
+            "stonecraft:gaze_target"
+          ]
+        }
+      },
+      "stonecraft:gaze_roar_p1_on": {
+        "add": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p1"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p2",
+            "stonecraft:gaze_roar_p3"
+          ]
+        }
+      },
+      "stonecraft:gaze_roar_p2_on": {
+        "add": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p2"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p1",
+            "stonecraft:gaze_roar_p3"
+          ]
+        }
+      },
+      "stonecraft:gaze_roar_p3_on": {
+        "add": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p3"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p1",
+            "stonecraft:gaze_roar_p2"
+          ]
+        }
+      },
+      "stonecraft:gaze_roar_off": {
+        "remove": {
+          "component_groups": [
+            "stonecraft:gaze_roar_p1",
+            "stonecraft:gaze_roar_p2",
+            "stonecraft:gaze_roar_p3"
+          ]
         }
       }
     }

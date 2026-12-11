@@ -15,8 +15,8 @@
         "height": 0.8
       },
       "minecraft:health": {
-        "value": { "range_min": 12, "range_max": 20 },
-        "max": 20
+        "value": { "range_min": 16, "range_max": 26 },
+        "max": 26
       },
       "minecraft:pushable": {
         "is_pushable": false,
@@ -40,12 +40,12 @@
         "priority": 0
       },
       "minecraft:shooter": {
-        "def": "minecraft:small_fireball"
+        "def": "stonecraft:abyss_bolt"
       },
       "minecraft:behavior.ranged_attack": {
         "priority": 1,
-        "attack_interval_min": 2.5,
-        "attack_interval_max": 3.5,
+        "attack_interval_min": 2.0,
+        "attack_interval_max": 3.0,
         "attack_radius": 12,
         "attack_radius_min": 4,
         "ranged_fov": 90,

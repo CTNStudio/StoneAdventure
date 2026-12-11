@@ -269,6 +269,7 @@ entity.stonecraft:pale_martyr_shade.name=Pale Martyr Shade
 entity.stonecraft:rock_lion.name=Stone Lion
 entity.stonecraft:abyss_eye.name=Abyss Watcher
 entity.stonecraft:abyss_eye_pupil.name=Abyss Pupil
+entity.stonecraft:abyss_bolt.name=Abyss Bolt
 entity.stonecraft:projectile_stone_ball.name=Stone Ball
 entity.stonecraft:bursting_core_entity.name=Bursting Core
 entity.stonecraft:stone_arrow.name=Stone Arrow

@@ -269,6 +269,7 @@ entity.stonecraft:pale_martyr_shade.name=幽影·白衣殉道者
 entity.stonecraft:rock_lion.name=石獅子
 entity.stonecraft:abyss_eye.name=深淵守望者
 entity.stonecraft:abyss_eye_pupil.name=深淵之瞳
+entity.stonecraft:abyss_bolt.name=深淵彈
 entity.stonecraft:projectile_stone_ball.name=石球
 entity.stonecraft:bursting_core_entity.name=迸裂石核
 entity.stonecraft:stone_arrow.name=石箭
