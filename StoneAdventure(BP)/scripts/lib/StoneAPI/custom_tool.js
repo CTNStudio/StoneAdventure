@@ -8,7 +8,8 @@ const anyName = new StoneToolRegistry();
 anyName.addComponent("namespace:example");   // ← 名字在这里定义
 anyName.register();                               // ← 必须调用
 */
-import { world, system, EntityComponentTypes, EquipmentSlot, GameMode, ItemStack } from "@minecraft/server";
+import { world, system, EntityComponentTypes, GameMode, ItemStack } from "@minecraft/server";
+import InventoryUtil from "./InventoryUtil.js";
 
 //去皮音效
 export function getStripSound(strippedTypeId) {
@@ -71,32 +72,6 @@ function consumeDurability(player, slot) {
   } catch {}
 }
 
-function handTools(player) {
-  const equippable = player.getComponent(EntityComponentTypes.Equippable);
-  const tools = [];
-  let mainhandEmpty = true;
-  for (const slot of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
-    const item = equippable?.getEquipment(slot);
-    if (slot === EquipmentSlot.Mainhand && item) mainhandEmpty = false;
-    if (!item) continue;
-    const { type, registry } = resolveType(item);
-    const def = type ? TOOL_TYPES[type] : undefined;
-    if (def && registry) tools.push({ slot, item, type, def, registry });
-  }
-  return { tools, mainhandEmpty };
-}
-
-//右键优先主手：副手只在主手空着时才接手，锹仍交给原版铲平
-function pickTiller(tools, isSneaking, mainhandEmpty) {
-  for (const tool of tools) {
-    if (tool.slot === EquipmentSlot.Offhand && !mainhandEmpty) return undefined;
-    if (tool.type === "shovel") return undefined;
-    if (tool.type === "hoe") return tool;
-    if (tool.type === "versatile") return isSneaking ? undefined : tool;
-  }
-  return undefined;
-}
-
 function resolveType(item) {
   for (const registry of registries) {
     const fromComponent = registry.resolveComponentType(item);
@@ -112,18 +87,22 @@ function subscribeInteraction() {
   interactionSubscribed = true;
 
   world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
-    const { player, block } = event;
-    if (!player || !block) return;
+    const { player, block, itemStack } = event;
+    if (!player || !block || !itemStack) return;
 
-    const { tools, mainhandEmpty } = handTools(player);
-    if (!tools.length) return;
+    //event.itemStack 就是这次交互实际用到的物品（26.70 起引擎会自己从副手回落）
+    const { type, registry } = resolveType(itemStack);
+    const def = type ? TOOL_TYPES[type] : undefined;
+    if (!def || !registry) return;
+
+    const slot = InventoryUtil.resolveUsedSlot(player, itemStack.typeId);
+    if (!slot) return;
 
     const beforeTypeId = block.typeId;
     const dimension = block.dimension;
     const { x, y, z } = block;
 
-    const tiller = ROOTED_DIRT_IDS.includes(beforeTypeId) ? pickTiller(tools, player.isSneaking, mainhandEmpty) : undefined;
-    if (tiller) {
+    if (ROOTED_DIRT_IDS.includes(beforeTypeId) && (type === "hoe" || (type === "versatile" && !player.isSneaking))) {
       event.cancel = true;
       system.run(() => {
         const current = dimension.getBlock({ x, y, z });
@@ -131,8 +110,8 @@ function subscribeInteraction() {
         if (ROOTED_DIRT_IDS.includes(current.typeId)) current.setType("minecraft:dirt");
         dimension.spawnItem(new ItemStack("minecraft:hanging_roots", 1), current.center()); // 原版锄缠根泥土固定掉1个垂根
         dimension.playSound(TOOL_TYPES.hoe.sound, { x, y, z });
-        consumeDurability(player, tiller.slot);
-        tiller.registry.getHook(tiller.type)?.(player, block, "minecraft:dirt");
+        consumeDurability(player, slot);
+        registry.getHook(type)?.(player, block, "minecraft:dirt");
       });
       return;
     }
@@ -140,15 +119,13 @@ function subscribeInteraction() {
     system.run(() => {
       const afterTypeId = dimension.getBlock({ x, y, z })?.typeId;
       if (!afterTypeId || afterTypeId === beforeTypeId) return;
+      if (!def.matches(afterTypeId)) return;
 
-      const used = tools.find((tool) => tool.def.matches(afterTypeId));
-      if (!used) return;
-
-      const sound = typeof used.def.sound === "function" ? used.def.sound(afterTypeId) : used.def.sound;
+      const sound = typeof def.sound === "function" ? def.sound(afterTypeId) : def.sound;
       dimension.playSound(sound, { x, y, z });
-      consumeDurability(player, used.slot);
+      consumeDurability(player, slot);
 
-      const hook = used.registry.getHook(used.type);
+      const hook = registry.getHook(type);
       if (hook) {
         try {
           hook(player, block, afterTypeId);

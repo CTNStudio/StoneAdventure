@@ -7,7 +7,8 @@ import { showFurnace } from "./furnace_ui.js";
 import { notify } from "../lib/notify.js";
 import { throttled } from "../lib/throttle.js";
 import { getStonePoint, setStonePoint } from "../stone_point.js";
-import { giveItem, takeItem, containerOf, mainHandOf } from "../lib/inventory.js";
+import { giveItem } from "../lib/inventory.js";
+import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
 
 const FILL_MAP = {
     "stonecraft:lv3stone": 0,
@@ -29,9 +30,8 @@ function settle(player, s) {
     }
 }
 
-function fillStone(player, key, recipeIndex, all) {
-    const held = mainHandOf(player);
-    if (!held || held.typeId !== RECIPES[recipeIndex].input) return;
+function fillStone(player, key, recipeIndex, all, held, slot) {
+    if (!held || held.typeId !== RECIPES[recipeIndex].input || !slot) return;
 
     const s = readState(key);
     const room = QUEUE_LIMIT - s.queue.length;
@@ -41,7 +41,7 @@ function fillStone(player, key, recipeIndex, all) {
     }
 
     const count = Math.min(all ? held.amount : 1, room);
-    takeItem(containerOf(player), RECIPES[recipeIndex].input, count);
+    if (!InventoryUtil.consumeHandItem(player, slot, held.typeId, count)) return;
 
     for (let i = 0; i < count; i++) {
         s.queue.push({ r: recipeIndex, s: s.seq });
@@ -52,13 +52,12 @@ function fillStone(player, key, recipeIndex, all) {
     notify(player, "stonecraft.furnace.queued", [String(count)]);
 }
 
-function fillMarrow(player, key, all) {
-    const held = mainHandOf(player);
-    if (!held || held.typeId !== MARROW_ITEM) return;
+function fillMarrow(player, key, all, held, slot) {
+    if (!held || held.typeId !== MARROW_ITEM || !slot) return;
 
     const s = readState(key);
     const count = all ? held.amount : 1;
-    takeItem(containerOf(player), MARROW_ITEM, count);
+    if (!InventoryUtil.consumeHandItem(player, slot, MARROW_ITEM, count)) return;
     s.marrow += count;
     writeState(key, s);
     notify(player, "stonecraft.furnace.marrow_in.done", [String(count)]);
@@ -95,7 +94,9 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     }
 
     event.cancel = true;
-    const typeId = event.itemStack?.typeId;
+    const used = event.itemStack;
+    const typeId = used?.typeId;
+    const slot = used ? InventoryUtil.resolveUsedSlot(player, typeId) : undefined;
     const all = player.isSneaking;
 
     system.run(() => {
@@ -110,13 +111,13 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         register(live);
 
         if (typeId === MARROW_ITEM) {
-            fillMarrow(player, key, all);
+            fillMarrow(player, key, all, used, slot);
             return;
         }
 
         const recipeIndex = FILL_MAP[typeId];
         if (recipeIndex !== undefined) {
-            fillStone(player, key, recipeIndex, all);
+            fillStone(player, key, recipeIndex, all, used, slot);
             return;
         }
 

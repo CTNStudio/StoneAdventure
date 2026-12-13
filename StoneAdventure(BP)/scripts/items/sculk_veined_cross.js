@@ -1,6 +1,7 @@
-import { world, system, EquipmentSlot, ItemComponentTypes } from "@minecraft/server";
+import { world, system, ItemComponentTypes } from "@minecraft/server";
 import { hasBless } from "../seven_curses/index.js";
 import { BLESS } from "../seven_curses/bless.js";
+import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
 
 const SHADE_FADE_TICK = 580;
 
@@ -30,19 +31,15 @@ function spawnShade(player, angle) {
 
 world.afterEvents.itemCompleteUse.subscribe((event) => {
     const player = event.source;
-    if (!player || event.itemStack?.typeId !== "stonecraft:sculk_veined_cross") return;
+    const item = event.itemStack;
+    if (!player || item?.typeId !== "stonecraft:sculk_veined_cross") return;
 
     const equippable = player.getComponent("equippable");
     if (!equippable) return;
 
-    // 显式记录物品来自哪个槽位
-    let slot = EquipmentSlot.Mainhand;
-    let item = equippable.getEquipment(EquipmentSlot.Mainhand);
-    if (!item) {
-        slot = EquipmentSlot.Offhand;
-        item = equippable.getEquipment(EquipmentSlot.Offhand);
-    }
-    if (!item || item.typeId !== "stonecraft:sculk_veined_cross") return;
+    // 本次使用实际来自哪只手（主手优先，主手不是十字时回落副手）
+    const slot = InventoryUtil.resolveUsedSlot(player, item.typeId);
+    if (!slot) return;
 
     const count = hasBless(player, BLESS.doll) ? 7 : 4;
     for (let i = 0; i < count; i++) {

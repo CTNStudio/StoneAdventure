@@ -1,7 +1,5 @@
 import {
   world,
-  EquipmentSlot,
-  EntityComponentTypes,
   system
 } from "@minecraft/server";
 import { StoneToolRegistry } from "../lib/StoneAPI/index.js";
@@ -20,16 +18,14 @@ const pathConvertibleBlocks = [
 //菌丝，灰化土只能被锹转化为草径，砂土被锹直接转为草径，被锄转为耕，缠根泥土被锹转为草径，被锄转为泥土
 
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
-  const { player, block } = event;
+  const { player, block, itemStack } = event;
   if (!player || !block) return;
 
   //检查方块是否在可转换列表中
   if (!pathConvertibleBlocks.includes(block.typeId)) return;
 
-  //右键优先主手，副手只在主手空着时接手，避免抢掉主手的放置/使用
-  const equippable = player.getComponent(EntityComponentTypes.Equippable);
-  const hand = equippable?.getEquipment(EquipmentSlot.Mainhand) ?? equippable?.getEquipment(EquipmentSlot.Offhand);
-  if (!hand?.hasTag("stonecraft:versatile")) return;
+  //event.itemStack 就是这次交互实际用到的物品（26.70 起引擎会自己从副手回落）
+  if (!itemStack?.hasTag("stonecraft:versatile")) return;
 
   //检查玩家是否处于潜行状态
   if (!player.isSneaking) return;

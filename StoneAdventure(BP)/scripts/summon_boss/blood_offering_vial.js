@@ -1,5 +1,5 @@
 //激活summoner
-import { world, BlockPermutation, system, EntityComponentTypes, EquipmentSlot } from '@minecraft/server';
+import { world, BlockPermutation, system } from '@minecraft/server';
 import InventoryUtil from '../lib/StoneAPI/InventoryUtil.js';
 
 const KEY_ID = 'stonecraft:blood_offering_vial';
@@ -24,13 +24,14 @@ function activateSummoner(player, block, slot) {
 }
 
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
-    const { player, block } = event;
+    const { player, block, itemStack } = event;
     if (!player || !block || block.typeId !== SUMMONER_ID) return;
 
-    const equippable = player.getComponent(EntityComponentTypes.Equippable);
-    const mainhand = equippable?.getEquipment(EquipmentSlot.Mainhand);
-    const hand = mainhand ?? equippable?.getEquipment(EquipmentSlot.Offhand); //副手只在主手空着时接手
-    if (hand?.typeId !== KEY_ID) return;
+    //event.itemStack 就是这次交互实际用到的物品（26.70 起引擎会自己从副手回落）
+    if (itemStack?.typeId !== KEY_ID) return;
 
-    activateSummoner(player, block, mainhand ? EquipmentSlot.Mainhand : EquipmentSlot.Offhand);
+    const slot = InventoryUtil.resolveUsedSlot(player, KEY_ID);
+    if (!slot) return;
+
+    activateSummoner(player, block, slot);
 });

@@ -8,7 +8,7 @@ import { readState as readFurnace, writeState as writeFurnace } from "../furnace
 import { keyOf } from "../lib/blockKey.js";
 import { notify } from "../lib/notify.js";
 import { throttled } from "../lib/throttle.js";
-import { containerOf, takeItem } from "../lib/inventory.js";
+import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
 import { getStonePoint, setStonePoint } from "../stone_point.js";
 import { detectStructure } from "../furnace/furnace_structure.js";
 
@@ -113,7 +113,7 @@ function collect(player, key, block) {
     playSuccess(block);
 }
 
-function useCoin(player, key, block) {
+function useCoin(player, key, block, slot) {
     const s = readState(key);
     if (s.stored >= CAP) {
         notify(player, "stonecraft.essence_crystal.full");
@@ -123,7 +123,7 @@ function useCoin(player, key, block) {
         notify(player, "stonecraft.essence_crystal.no_xp");
         return;
     }
-    if (!takeItem(containerOf(player), STONE_COIN, 1)) return;
+    if (!InventoryUtil.consumeHandItem(player, slot, STONE_COIN, 1)) return;
 
     player.addExperience(-XP_COST);
     s.stored += 1;
@@ -132,13 +132,13 @@ function useCoin(player, key, block) {
     playSuccess(block);
 }
 
-function useAmethyst(player, key, block) {
+function useAmethyst(player, key, block, slot) {
     const s = readState(key);
     if (s.stored >= CAP) {
         notify(player, "stonecraft.essence_crystal.full");
         return;
     }
-    if (!takeItem(containerOf(player), AMETHYST, 1)) return;
+    if (!InventoryUtil.consumeHandItem(player, slot, AMETHYST, 1)) return;
 
     s.progress += AMETHYST_TICKS;
     while (s.progress >= TICKS_PER_POINT && s.stored < CAP) {
@@ -170,6 +170,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
 
     event.cancel = true;
     const player = event.player;
+    const slot = typeId === undefined ? undefined : InventoryUtil.resolveUsedSlot(player, typeId);
 
     system.run(() => {
         if (!player.isValid) return;
@@ -179,8 +180,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const key = keyOf(live.dimension, live.location);
         register(live);
 
-        if (typeId === STONE_COIN) useCoin(player, key, live);
-        else if (typeId === AMETHYST) useAmethyst(player, key, live);
+        if (typeId === STONE_COIN) useCoin(player, key, live, slot);
+        else if (typeId === AMETHYST) useAmethyst(player, key, live, slot);
         else collect(player, key, live);
     });
 });
