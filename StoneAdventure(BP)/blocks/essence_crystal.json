@@ -28,8 +28,25 @@
       },
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
+        "up": {
+          "texture": "essence_crystal_top"
+        },
+        "down": {
+          "texture": "essence_crystal_bottom"
+        },
+        "north": {
+          "texture": "essence_crystal_side"
+        },
+        "south": {
+          "texture": "essence_crystal_side"
+        },
+        "east": {
+          "texture": "essence_crystal_side"
+        },
+        "west": {
+          "texture": "essence_crystal_side"
+        },
         "*": {
-          "texture": "essence_crystal",
           "render_method": "opaque"
         }
       },
