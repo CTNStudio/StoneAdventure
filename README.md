@@ -16,7 +16,7 @@
 
 | 项目 | 状态 |
 | --- | --- |
-| 最新发布版本 | **1.3.1** |
+| 最新发布版本 | **1.3.2** |
 | 适配版本 | **Minecraft 基岩版 1.26.60 及以上** |
 | 类型 | 行为包 + 资源包（附加包） |
 | 语言 | 简体中文 / 繁體中文 / English / Русский |
@@ -268,7 +268,7 @@
 - **GitHub Releases**：[点此下载](https://github.com/CTNStudio/StoneAdventure/releases)
 - **苦力怕论坛**：[原帖](https://klpbbs.com/thread-28013-1-1.html)
 - **MC百科**：[下载页](https://www.mcmod.cn/download/30320.html)
-- **网盘**：[备用地址](https://files.ctnstudios.top/down.php/6646664c0fb2dff1e3d8ff000674be0a)
+- **网盘**：[备用地址](https://files.ctnstudios.top/down.php/9289ecb5bc768514537465a6041bdfc7)
 
 ---
 

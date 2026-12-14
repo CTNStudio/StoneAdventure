@@ -16,7 +16,7 @@ Icon designed by [@星零大队长](https://www.mcmod.cn/author/29211.html). A [
 
 | | |
 | --- | --- |
-| Latest release | **1.3.1** |
+| Latest release | **1.3.2** |
 | Requires | **Minecraft Bedrock 1.26.60+** |
 | Type | Behavior Pack + Resource Pack (add-on) |
 | Languages | 简体中文 / 繁體中文 / English / Русский |
@@ -270,7 +270,7 @@ The surface is made of cobblestone. This is where the **Ancient Stone Altar** is
 - **GitHub Releases**: [download](https://github.com/CTNStudio/StoneAdventure/releases)
 - **KLPBBS thread**: [original post](https://klpbbs.com/thread-28013-1-1.html)
 - **MCMod**: [download page](https://www.mcmod.cn/download/30320.html)
-- **Mirror**: [backup link](https://files.ctnstudios.top/down.php/6646664c0fb2dff1e3d8ff000674be0a)
+- **Mirror**: [backup link](https://files.ctnstudios.top/down.php/9289ecb5bc768514537465a6041bdfc7)
 
 ---
 

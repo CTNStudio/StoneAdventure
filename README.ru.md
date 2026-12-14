@@ -16,7 +16,7 @@
 
 | | |
 | --- | --- |
-| Последний релиз | **1.3.1** |
+| Последний релиз | **1.3.2** |
 | Требуется | **Minecraft Bedrock 1.26.60+** |
 | Тип | Behavior Pack + Resource Pack (аддон) |
 | Языки | 简体中文 / 繁體中文 / English / Русский |
@@ -270,7 +270,7 @@
 - **GitHub Releases**: [скачать](https://github.com/CTNStudio/StoneAdventure/releases)
 - **KLPBBS**: [оригинальная тема](https://klpbbs.com/thread-28013-1-1.html)
 - **MCMod**: [страница загрузки](https://www.mcmod.cn/download/30320.html)
-- **Зеркало**: [резервная ссылка](https://files.ctnstudios.top/down.php/6646664c0fb2dff1e3d8ff000674be0a)
+- **Зеркало**: [резервная ссылка](https://files.ctnstudios.top/down.php/9289ecb5bc768514537465a6041bdfc7)
 
 ---
 
