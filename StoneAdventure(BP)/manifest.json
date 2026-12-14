@@ -52,7 +52,6 @@
       "version": "1.2.0"
     }
   ],
-  "capabilities": ["script_eval"],
   "settings": [
     {
       "type": "label",
