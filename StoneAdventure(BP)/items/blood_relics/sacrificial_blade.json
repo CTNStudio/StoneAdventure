@@ -12,6 +12,7 @@
       "minecraft:display_name": {
         "value": "stonecraft.item.sacrificial_blade"
       },
+      "minecraft:damage": 4,
       "minecraft:max_stack_size": 1
     }
   }
