@@ -1,10 +1,7 @@
 import { world, system, Difficulty, MolangVariableMap } from "@minecraft/server";
 
-const BOSS_TYPE = "stonecraft:spire_remnant";
-const MINION_TYPE = "stonecraft:stone_block";
 const MINION_TAG = "sc:sr_minion";
 const MINION_OWNER_PROP = "sc:sr_owner";
-const MINION_LIMIT = 9;
 // 硬兜底上限（只有异常情况下（例如脚本重载丢标记）才会触发）
 const MINION_HARD_CAP = 12;
 // 目标搜索半径（与 JSON 的 nearest_attackable_target max_dist 保持一致）
@@ -227,7 +224,7 @@ function tagNearbyMinions(boss) {
     try {
         const dimension = boss.dimension;
         const list = dimension.getEntities({
-            type: MINION_TYPE,
+            type: "stonecraft:stone_block",
             location: boss.location,
             maxDistance: 24,
         });
@@ -248,7 +245,7 @@ function ownMinions(boss) {
     try {
         const dimension = boss.dimension;
         const list = dimension.getEntities({
-            type: MINION_TYPE,
+            type: "stonecraft:stone_block",
             location: boss.location,
             maxDistance: 48,
         });
@@ -772,20 +769,20 @@ function tickBoss(boss) {
 
 world.afterEvents.entitySpawn.subscribe((event) => {
     const entity = event.entity;
-    if (entity?.typeId !== BOSS_TYPE) return;
+    if (entity?.typeId !== "stonecraft:spire_remnant") return;
     // JSON 的 entity_spawned 事件需要一 tick 生效，延迟初始化
     system.runTimeout(() => initBoss(entity), 2);
 });
 
 world.afterEvents.entityLoad.subscribe((event) => {
     const entity = event.entity;
-    if (entity?.typeId !== BOSS_TYPE) return;
+    if (entity?.typeId !== "stonecraft:spire_remnant") return;
     initBoss(entity);
 });
 
 world.afterEvents.entityDie.subscribe((event) => {
     const dead = event.deadEntity;
-    if (dead?.typeId !== BOSS_TYPE) return;
+    if (dead?.typeId !== "stonecraft:spire_remnant") return;
     bosses.delete(dead);
     clearMinions(dead);
     // 血条随实体消失；未引爆的技能状态一并清掉

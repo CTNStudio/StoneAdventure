@@ -1,7 +1,5 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
 
-const BOSS_TYPE = "stonecraft:abyss_eye";
-const PUPIL_TYPE = "stonecraft:abyss_eye_pupil";
 const BOLT_TYPE = "stonecraft:abyss_bolt";
 
 const PHASE2_TAG = "sc:abyss_phase2";
@@ -159,7 +157,7 @@ function spawnPupil(boss) {
         y: boss.location.y + Math.random(),
         z: boss.location.z + Math.sin(angle) * radius
     };
-    boss.dimension.spawnEntity(PUPIL_TYPE, loc);
+    boss.dimension.spawnEntity("stonecraft:abyss_eye_pupil", loc);
     particle(boss.dimension, loc);
 }
 
@@ -240,7 +238,7 @@ function tickBoss(boss) {
 
     if (st.phase >= 2 && now >= st.summonNext) {
         st.summonNext = now + (st.phase === 3 ? 200 : 280);    // 10 / 14 秒
-        const near = boss.dimension.getEntities({ location: boss.location, maxDistance: 24, type: PUPIL_TYPE });
+        const near = boss.dimension.getEntities({ location: boss.location, maxDistance: 24, type: "stonecraft:abyss_eye_pupil" });
         if (near.length < PUPIL_CAP) {
             const count = Math.min(2 + Math.floor(Math.random() * 3), PUPIL_CAP - near.length);    // 2~4 只
             for (let i = 0; i < count; i++) spawnPupil(boss);
@@ -254,7 +252,7 @@ function tickBoss(boss) {
         const count = boss.dimension.getEntities({
             location: boss.location,
             maxDistance: 16,
-            type: PUPIL_TYPE
+            type: "stonecraft:abyss_eye_pupil"
         }).length;
         // 三阶段的回血上限锁在 350，否则打掉的血会被小怪慢慢填回去
         const cap = st.phase === 3 ? Math.min(health.effectiveMax, POOL_BASE) : health.effectiveMax;
@@ -310,13 +308,13 @@ system.runInterval(() => {
             }
         }
 
-        const bosses = dimension.getEntities({ type: BOSS_TYPE });
+        const bosses = dimension.getEntities({ type: "stonecraft:abyss_eye" });
         for (const boss of bosses) {
             seen.add(boss.id);
             tickBoss(boss);
 
             // 瞳孔锁链：把召唤物和 Boss 连起来，别让它们看着像各打各的
-            for (const pupil of dimension.getEntities({ location: boss.location, maxDistance: 10, type: PUPIL_TYPE })) {
+            for (const pupil of dimension.getEntities({ location: boss.location, maxDistance: 10, type: "stonecraft:abyss_eye_pupil" })) {
                 for (let i = 1; i <= 3; i++) {
                     const t = i / 4;
                     try {
@@ -390,11 +388,9 @@ world.beforeEvents.entityHurt.subscribe((event) => {
     const victim = event.hurtEntity;
     const attacker = event.damageSource?.damagingEntity;
 
-    if (victim?.typeId === BOSS_TYPE) {
+    if (victim?.typeId === "stonecraft:abyss_eye") {
         const st = states.get(victim.id);
         if (!st) return;
-
-        // 转换期和吞噬前摇期间都无敌：给玩家一个"打祭品"的窗口，而不是秒 Boss
         // 三阶段无敌：只能靠打死召唤物扣血
         if (st.transformingUntil || st.phase === 3) {
             event.cancel = true;
@@ -419,10 +415,10 @@ world.beforeEvents.entityHurt.subscribe((event) => {
 
     // 瞳孔的弹也算 Boss 的攻击：同样叠侵蚀和标记，召唤物才不是"各打各的"
     let boss = null;
-    if (attacker?.typeId === BOSS_TYPE) {
+    if (attacker?.typeId === "stonecraft:abyss_eye") {
         boss = attacker;
     } else if (attacker?.typeId === BOLT_TYPE) {
-        const near = victim.dimension.getEntities({ location: victim.location, maxDistance: 32, type: BOSS_TYPE });
+        const near = victim.dimension.getEntities({ location: victim.location, maxDistance: 32, type: "stonecraft:abyss_eye" });
         boss = near[0] ?? null;
     }
     if (!boss) return;
@@ -443,11 +439,11 @@ world.afterEvents.entityDie.subscribe((event) => {
     const dead = event.deadEntity;
 
     // 打死召唤物 → 扣 Boss 血，这是三阶段唯一的输出方式
-    if (dead?.typeId === PUPIL_TYPE) {
+    if (dead?.typeId === "stonecraft:abyss_eye_pupil") {
         const boss = dead.dimension.getEntities({
             location: dead.location,
             maxDistance: 64,
-            type: BOSS_TYPE
+            type: "stonecraft:abyss_eye"
         })[0];
         if (!boss) return;
         const st = states.get(boss.id);
@@ -462,11 +458,11 @@ world.afterEvents.entityDie.subscribe((event) => {
     }
 
     const boss = dead;
-    if (boss?.typeId !== BOSS_TYPE) return;
+    if (boss?.typeId !== "stonecraft:abyss_eye") return;
 
     states.delete(boss.id);
 
-    const pupils = boss.dimension.getEntities({ location: boss.location, maxDistance: 32, type: PUPIL_TYPE });
+    const pupils = boss.dimension.getEntities({ location: boss.location, maxDistance: 32, type: "stonecraft:abyss_eye_pupil" });
     for (const pupil of pupils) {
         pupil.remove();
     }

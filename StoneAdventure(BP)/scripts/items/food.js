@@ -1,4 +1,4 @@
-﻿import { world, Player, system } from "@minecraft/server";
+﻿import { world } from "@minecraft/server";
 import { displayMessage, messageChannels } from "../messageManager.js";
 //食物效果
 const NEGATIVE_EFFECTS = [

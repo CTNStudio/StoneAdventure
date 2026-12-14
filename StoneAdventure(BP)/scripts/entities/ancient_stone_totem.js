@@ -1,6 +1,5 @@
 import { world, system } from "@minecraft/server";
 
-const totemId = "stonecraft:ancient_stone_totem";
 const entityStateMap = new Map();
 //二阶段已完成：持久化在实体身上，实体重载、玩家退出都不会丢
 const PHASE2_TAG = "stonecraft:totem_phase_2";
@@ -79,7 +78,7 @@ world.beforeEvents.entityHurt.subscribe((event) => {
 
     const target = event.hurtEntity;
 
-    if (!target || target.typeId !== totemId) {
+    if (!target || target.typeId !== "stonecraft:ancient_stone_totem") {
         return;
     }
 
@@ -225,7 +224,7 @@ function triggerSecondPhase(entity, state) {
 
 world.afterEvents.entitySpawn.subscribe(({ entity }) => {
 
-    if (!entity || entity.typeId !== totemId) {
+    if (!entity || entity.typeId !== "stonecraft:ancient_stone_totem") {
         return;
     }
 
@@ -246,7 +245,7 @@ world.afterEvents.entitySpawn.subscribe(({ entity }) => {
 
 // 实体重载后：若已二阶段但血量不满（转换被打断），补满
 world.afterEvents.entityLoad.subscribe(({ entity }) => {
-    if (!entity || entity.typeId !== totemId) {
+    if (!entity || entity.typeId !== "stonecraft:ancient_stone_totem") {
         return;
     }
     system.run(() => {
@@ -281,7 +280,7 @@ system.runInterval(() => {
     for (const dimensionId of ["overworld", "nether", "the_end"]) {
         try {
             const dimension = world.getDimension(dimensionId);
-            for (const entity of dimension.getEntities({ type: totemId })) {
+            for (const entity of dimension.getEntities({ type: "stonecraft:ancient_stone_totem" })) {
                 if (!entity || !entity.isValid) {
                     continue;
                 }
