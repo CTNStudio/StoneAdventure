@@ -489,6 +489,16 @@ export function markQuestCompleted(player, quest) {
     resetUseCount(player, quest.id);
     resetHitCount(player, quest.id);
     resetBreakCount(player, quest.id);
+    playChapterCompleteSound(player, quest);
+}
+
+//一整个章节完成播放音效
+function playChapterCompleteSound(player, quest) {
+    const chapter = CHAPTERS.find((ch) => Array.isArray(ch.quests) && ch.quests.some((q) => q.id === quest.id));
+    if (!chapter) return;
+    if (chapter.id === "sc_biogeography" || chapter.id === "sc_achievements") return;
+    if (!chapter.quests.every((q) => isQuestCompleted(player, q))) return;
+    player.playSound("random.levelup");
 }
 
 export function giveQuestAward(player, quest) {
