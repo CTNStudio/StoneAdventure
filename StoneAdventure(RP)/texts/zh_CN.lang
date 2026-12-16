@@ -449,6 +449,8 @@ stonecraft.settings.current=当前
 stonecraft.settings.changed=切换模式
 stonecraft.command.clear_stone_heart=§a已清除所有玩家的石心数据。
 stonecraft.command.show_stone_heart=§a已显示所有玩家的石心（持有/上限）。
+stonecraft.command.show_petrify=§a已显示所有玩家的石化值。
+stonecraft.command.show_petrify_line=§a%1: %2
 stonecraft.command.add_stone_point=§a已增加 %1 点石源
 stonecraft.command.refresh_weekly=§a周常任务已刷新
 
@@ -834,6 +836,8 @@ stonecraft.sunder_lore=§r§f命中时无视护甲造成额外的§4真实伤害
 stonecraft.sonic_lore=§r§f蓄能满后右键发射监守者尖啸§r
 stonecraft.veil_lore=§r§f蓄能满后潜行三秒使周围生物陷入黑暗与迟缓§r
 stonecraft.parry_lore=§r§f格挡瞬间眩晕攻击者，并强化下一次攻击§r
+stonecraft.petrification_lore=§r§f命中附加§8石化§r
+stonecraft.unpetrified_lore=§r§f装备后减少石化影响§r
 
 stonecraft.sonic.ready=尖啸已蓄能
 stonecraft.sonic.not_ready=尖啸蓄能不足

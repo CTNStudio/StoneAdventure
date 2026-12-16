@@ -21,7 +21,7 @@ function levelOf(item, key) {
   }
 }
 
-/** 四件护甲里最高的不石等级；JE 只判定「有没有」，等级只影响显示。 */
+//四件护甲里最高的不石等级。
 export function unpetrifiedLevel(player) {
   const equip = equippable(player);
   if (!equip) return 0;
@@ -33,7 +33,12 @@ export function unpetrifiedLevel(player) {
   return best;
 }
 
-/** 主手武器上的石化等级，1/2/3 对应命中后 1%/20%/50% 的下限。 */
+//不石等级对石化累积间隔的倍率：1/2/3 级分别为 ×2/×4/×8
+export function unpetrifiedSlowFactor(level) {
+  return 2 ** Math.min(Math.max(level, 0), 3);
+}
+
+//主手武器上的石化等级，1/2/3 对应命中后 1%/20%/50% 的下限。
 export function weaponPetrificationLevel(player) {
   const equip = equippable(player);
   if (!equip) return 0;

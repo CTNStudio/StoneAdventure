@@ -9,7 +9,7 @@ import {
 } from "@minecraft/server";
 import { STONEHAVEN_ID, WARD_TOTEM_ID } from "./ids.js";
 import { getStoneHeartMax, setStoneHeartMax } from "../stone_heart/stone_heart_core.js";
-import { unpetrifiedLevel, weaponPetrificationLevel } from "./beads.js";
+import { unpetrifiedLevel, unpetrifiedSlowFactor, weaponPetrificationLevel } from "./beads.js";
 
 const PROGRESS_KEY = "sa:petrify";
 const DOOM_KEY = "sa:petrify_doom";
@@ -47,9 +47,9 @@ const PETRIFICATION_IMMUNE = new Set([
   "stonecraft:stone_vendor"
 ]);
 
-// NONE 无保护；PAUSE 只能暂停增长；FULL 完全免疫并清空
-const Protection = { NONE: 0, PAUSE: 1, FULL: 2 };
-const UNPETRIFIED_FULL_LIMIT = 50;
+// NONE 无保护；SLOW 不石珠 ≤50%：减速累积并持续耗耐久；PAUSE 不石珠 >50%：暂停增长；FULL 完全免疫并清空
+const Protection = { NONE: 0, SLOW: 1, PAUSE: 2, FULL: 3 };
+const UNPETRIFIED_SLOW_LIMIT = 50;
 
 // 被石珠石化的生物：id -> 实体，每 20 tick 补一次效果
 const petrifiedMobs = new Map();
@@ -77,6 +77,8 @@ const wardHud = new Set();
 const wardWarned = new Set();
 const holds = new Map();
 const doomBites = new Map();
+//减速阶段已经等过的 8 tick 轮数，按玩家 id
+const slowedTicks = new Map();
 
 export function maxProgress(entity) {
   const maxHealth = entity.getComponent("minecraft:health")?.effectiveMax ?? 20;
@@ -110,7 +112,7 @@ function addProgress(entity, amount) {
 }
 
 // 兼容两种投递方式：参数逐个传入，或包成一个数组/对象
-function readArgs(received) {
+export function readArgs(received) {
   let flat = received;
   if (flat.length === 1 && Array.isArray(flat[0])) flat = flat[0];
 
@@ -138,8 +140,7 @@ export function isWarded(entity) {
 }
 
 /**
- * 与 Java 版 SaPetrificationProtection.protectionOf 对齐：
- * 石类生物和不石图腾永远完全免疫；不石珠只在石化 ≤50% 时清空，超过后只能暂停增长。
+ * 石类生物和不石图腾永远完全免疫并清空；不石珠在石化 ≤50% 时减速累积，超过后只能暂停增长。
  */
 export function protectionOf(entity) {
   if (!entity) return Protection.NONE;
@@ -147,7 +148,7 @@ export function protectionOf(entity) {
   if (entity.typeId !== "minecraft:player") return Protection.NONE;
   if (isWarded(entity)) return Protection.FULL;
   if (unpetrifiedLevel(entity) > 0) {
-    return percentOf(entity) <= UNPETRIFIED_FULL_LIMIT ? Protection.FULL : Protection.PAUSE;
+    return percentOf(entity) <= UNPETRIFIED_SLOW_LIMIT ? Protection.SLOW : Protection.PAUSE;
   }
   return Protection.NONE;
 }
@@ -364,11 +365,11 @@ function applyBeadPetrification(target, level) {
 const UNPETRIFIED_LEVEL_KEY = "stonecraft:unpetrified_level";
 
 /**
- * 石化超过 50% 后，不石珠只能暂停增长，代价是护甲持续掉耐久。
- * Java 版是 tickCount % 60 固定掉 1 点，和等级无关（PORT_NOTES 里写的 60/100/200 是错的）。
+ * 不石珠的耐久代价，和等级无关：≤50% 的减速阶段每 20 tick、>50% 的暂停阶段每 60 tick，
+ * 每件带珠护甲各扣 1 点。
  */
-function drainUnpetrifiedArmor(player) {
-  if (system.currentTick % 60 !== 0) return;
+function drainUnpetrifiedArmor(player, intervalTicks) {
+  if (system.currentTick % intervalTicks !== 0) return;
   const equip = player.getComponent("minecraft:equippable");
   if (!equip) return;
 
@@ -392,46 +393,33 @@ function drainUnpetrifiedArmor(player) {
 }
 
 export function initPetrify() {
-  system.beforeEvents.startup.subscribe((event) => {
-    event.customCommandRegistry.registerCommand(
-      {
-        name: "sa:petrify",
-        description: "设置石化值",
-        permissionLevel: CommandPermissionLevel.Any,
-        cheatsRequired: false,
-        mandatoryParameters: [{ name: "value", type: CustomCommandParamType.Integer }],
-        optionalParameters: [{ name: "target", type: CustomCommandParamType.PlayerSelector }]
-      },
-      // 指令参数可能是展开成多个实参传进来的
-      (origin, ...received) => {
-        const { value: rawValue, target } = readArgs(received);
-        const player = origin.sourceEntity ?? origin.initiator ?? target;
-        if (!player) return { status: CustomCommandStatus.Failure, message: "找不到执行者" };
-
-        const value = Number(rawValue);
-        if (!Number.isFinite(value)) return { status: CustomCommandStatus.Failure, message: "数值无效" };
-
-        system.run(() => setPercent(player, value));
-        // 返回结果会直接显示在聊天栏，用来确认指令确实执行了
-        return { status: CustomCommandStatus.Success, message: `§7石化值 ${value}%` };
-      }
-    );
-    console.warn("[stonecraft] /sa:petrify 已注册");
-  });
-
-  // 泡在石界的水里就开始石化，8 tick +1（Java 版泡石油的速率）
+  // 泡在石界的水里就开始石化，8 tick +1（Java 版泡石油的速率）；不石珠减速阶段按等级拉长间隔
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
-      if (player.dimension.id !== STONEHAVEN_ID) continue;
-      if (!inWater(player)) continue;
+      if (player.dimension.id !== STONEHAVEN_ID || !inWater(player)) {
+        slowedTicks.delete(player.id);
+        continue;
+      }
 
       const protection = protectionOf(player);
       if (protection === Protection.FULL) {
         // 完全免疫时接触即清空，等价于 Java 版 onOilContact
         if (percentOf(player) > 0) setPercent(player, 0);
+        slowedTicks.delete(player.id);
         continue;
       }
-      if (protection === Protection.PAUSE) continue;
+      if (protection === Protection.PAUSE) {
+        slowedTicks.delete(player.id);
+        continue;
+      }
+      if (protection === Protection.SLOW) {
+        const waited = (slowedTicks.get(player.id) ?? 0) + 1;
+        if (waited < unpetrifiedSlowFactor(unpetrifiedLevel(player))) {
+          slowedTicks.set(player.id, waited);
+          continue;
+        }
+        slowedTicks.delete(player.id);
+      }
       addProgress(player, 1);
     }
   }, 8);
@@ -456,7 +444,7 @@ export function initPetrify() {
       }
 
       const protection = protectionOf(player);
-      // 不石图腾 / 不石珠未过 50%：直接清空
+      // 不石图腾：直接清空
       if (protection === Protection.FULL) {
         setPercent(player, 0);
         resetStage(player);
@@ -464,9 +452,9 @@ export function initPetrify() {
         continue;
       }
 
-      // 超过 50% 后不石珠只能暂停增长，代价是护甲持续掉耐久
-      if (protection === Protection.PAUSE) {
-        drainUnpetrifiedArmor(player);
+      // 不石珠两个阶段都不再清空进度：≤50% 减速阶段每 20 tick 扣护甲耐久，>50% 暂停阶段每 60 tick
+      if (protection === Protection.SLOW || protection === Protection.PAUSE) {
+        drainUnpetrifiedArmor(player, protection === Protection.SLOW ? 20 : 60);
         applyStage(player, percent);
         tickStruggle(player, percent);
         tickDoom(player, percent);

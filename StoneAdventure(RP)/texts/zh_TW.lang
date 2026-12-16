@@ -446,6 +446,8 @@ stonecraft.settings.current=目前
 stonecraft.settings.changed=切換模式
 stonecraft.command.clear_stone_heart=§a已清除所有玩家的石心資料。
 stonecraft.command.show_stone_heart=§a已顯示所有玩家的石心（持有／上限）。
+stonecraft.command.show_petrify=§a已顯示所有玩家的石化值。
+stonecraft.command.show_petrify_line=§a%1: %2
 stonecraft.command.add_stone_point=§a已增加 %1 點石源
 stonecraft.command.refresh_weekly=§a週常任務已更新
 

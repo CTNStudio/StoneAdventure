@@ -446,6 +446,8 @@ stonecraft.settings.current=current
 stonecraft.settings.changed=Mode Switched
 stonecraft.command.clear_stone_heart=§aAll players' stone heart data has been cleared.
 stonecraft.command.show_stone_heart=§aAll players' stone hearts (current/max) have been shown.
+stonecraft.command.show_petrify=§aAll players' petrification values have been shown.
+stonecraft.command.show_petrify_line=§a%1: %2
 stonecraft.command.add_stone_point=§aAdded %1 Stone Source
 stonecraft.command.refresh_weekly=§aWeekly quests refreshed
 

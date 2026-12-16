@@ -3,6 +3,7 @@ import { world, system, ItemStack, CommandPermissionLevel, CustomCommandParamTyp
 import { setStoneHeartMax, getStoneHeart, getStoneHeartMax } from "./stone_heart/stone_heart_core.js";
 import { addStonePoint }  from "./stone_point.js";
 import { forceRefreshWeekly, getWeeklyQuests } from "./quests/weekly_routine.js";
+import { readArgs, setPercent, percentOf } from "./petrification/petrify.js";
 system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     customCommandRegistry.registerCommand(
         {
@@ -107,6 +108,46 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
             const player = origin.sourceEntity;
             player?.sendMessage({ translate: "stonecraft.command.refresh_weekly" });
             return { status: CustomCommandStatus.Success };
+        }
+    );
+    customCommandRegistry.registerCommand(
+        {
+            name: "sa:petrify",
+            description: "设置石化值",
+            permissionLevel: CommandPermissionLevel.Any,
+            cheatsRequired: false,
+            mandatoryParameters: [{ name: "value", type: CustomCommandParamType.Integer }],
+            optionalParameters: [{ name: "target", type: CustomCommandParamType.PlayerSelector }]
+        },
+        // 指令参数可能是展开成多个实参传进来的
+        (origin, ...received) => {
+            const { value: rawValue, target } = readArgs(received);
+            const player = origin.sourceEntity ?? origin.initiator ?? target;
+            if (!player) return { status: CustomCommandStatus.Failure, message: "找不到执行者" };
+    
+            const value = Number(rawValue);
+            if (!Number.isFinite(value)) return { status: CustomCommandStatus.Failure, message: "数值无效" };
+    
+            system.run(() => setPercent(player, value));
+        }
+    );
+    customCommandRegistry.registerCommand(
+        {
+            name: "sa:showpetrify",
+            description: "显示石化值",
+            permissionLevel: CommandPermissionLevel.Any,
+            cheatsRequired: false,
+        },
+        (origin) => {
+            const executor = origin.sourceEntity;
+            if (!executor) return;
+            for (const player of world.getAllPlayers()) {
+                executor.sendMessage({
+                    translate: "stonecraft.command.show_petrify_line",
+                    with: { rawtext: [{ text: player.name }, { text: `${percentOf(player)}%` }] }
+                });
+            }
+            executor.sendMessage({ translate: "stonecraft.command.show_petrify" });
         }
     );
 });

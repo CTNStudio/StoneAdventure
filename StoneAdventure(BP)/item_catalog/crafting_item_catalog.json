@@ -109,7 +109,9 @@
                      "stonecraft:inlaid_essence_bead_coagulate_armor",
                      "stonecraft:inlaid_essence_bead_sonic",
                      "stonecraft:inlaid_essence_bead_veil",
-                     "stonecraft:inlaid_essence_bead_parry"
+                     "stonecraft:inlaid_essence_bead_parry",
+                     "stonecraft:inlaid_essence_bead_petrification",
+                     "stonecraft:inlaid_essence_bead_unpetrified"
                   ]
                }
             ]

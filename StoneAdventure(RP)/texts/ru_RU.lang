@@ -446,6 +446,8 @@ stonecraft.settings.current=текущий
 stonecraft.settings.changed=Режим переключён
 stonecraft.command.clear_stone_heart=§aДанные каменного сердца всех игроков сброшены.
 stonecraft.command.show_stone_heart=§aКаменные сердца всех игроков (текущее/максимум) выведены.
+stonecraft.command.show_petrify=§aЗначения окаменения всех игроков выведены.
+stonecraft.command.show_petrify_line=§a%1: %2
 stonecraft.command.add_stone_point=§aДобавлено %1 каменного источника
 stonecraft.command.refresh_weekly=§aЕженедельные задания обновлены
 

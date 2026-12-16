@@ -1,4 +1,4 @@
-import { EquipmentSlot, world } from "@minecraft/server";
+import { EquipmentSlot, world, system } from "@minecraft/server";
 import { WARD_TOTEM_ID } from "./ids.js";
 import { grantWard, setPercent } from "./petrify.js";
 
@@ -22,7 +22,7 @@ export function initTotem() {
     const equippable = player.getComponent("minecraft:equippable");
     const held = heldTotem(equippable);
     if (!held) return;
-
+    system.run(() => {player.playSound('random.totem');}); //啥子大肥鱼忘记添加声音了
     const durability = held.item.getComponent("minecraft:durability");
     // 创造模式不扣耐久
     const cost = String(player.getGameMode()).toLowerCase() === "creative" ? 0 : DURABILITY_COST;
