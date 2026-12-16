@@ -451,6 +451,7 @@ stonecraft.command.refresh_weekly=§aWeekly quests refreshed
 
 stonecraft.stone_heart.status=：%1/%2
 stonecraft.stone_heart.cap_converted=Stone Heart is at its cap and was converted into 200 Stone Source
+stonecraft.stone_heart.near_cap_refund=Stone Heart is near its cap; refunded 100 Stone Source
 stonecraft.attribute.resistance=§7Resistance§r
 stonecraft.attribute.health_boost=§aHealth Boost§r
 stonecraft.attribute.night_vision=§9Night Vision§r

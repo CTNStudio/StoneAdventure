@@ -452,6 +452,7 @@ stonecraft.command.refresh_weekly=§a周常任务已刷新
 
 stonecraft.stone_heart.status=：%1/%2
 stonecraft.stone_heart.cap_converted=石心已达上限，转化为 200 点石源
+stonecraft.stone_heart.near_cap_refund=石心临近上限，返还 100 点石源
 stonecraft.attribute.resistance=§7抗性§r
 stonecraft.attribute.health_boost=§a生机§r
 stonecraft.attribute.night_vision=§9夜视§r

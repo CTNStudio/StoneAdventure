@@ -245,6 +245,11 @@ function regenStoneHeart() {
   }
 }
 
+//石心不防的伤害类型：直接走原版结算，不消耗石心、不打断回复
+export function isStoneHeartExempt(cause) {
+  return cause === 'selfDestruct';
+}
+
 world.beforeEvents.entityHurt.subscribe(event => {
   const player = event.hurtEntity;
 
@@ -257,9 +262,7 @@ world.beforeEvents.entityHurt.subscribe(event => {
     return;
   }
 
-  const cause = event.damageSource.cause;
-
-  if (cause === 'selfDestruct') {
+  if (isStoneHeartExempt(event.damageSource.cause)) {
     return;
   }
 

@@ -15,7 +15,12 @@ world.afterEvents.itemCompleteUse.subscribe((event) => {
                 addStonePoint(player, 200); // 达到阶段上限后 1 颗食物石心折算的石源
                 displayMessage(player, { translate: "stonecraft.stone_heart.cap_converted" }, { channel: messageChannels.actionbar });
             } else {
-                increaseStoneHeartMax(player, Math.min(2, cap - max)); // 2 点 = 1 颗心，逼近上限时截断
+                const gained = Math.min(2, cap - max); // 2 点 = 1 颗心
+                increaseStoneHeartMax(player, gained);
+                if (gained < 2) { // 临近上限吃不满整颗，按吞掉处理
+                    addStonePoint(player, 100); // 吞掉石心的返还石源
+                    displayMessage(player, { translate: "stonecraft.stone_heart.near_cap_refund" }, { channel: messageChannels.actionbar });
+                }
             }
             system.run(() => {
                 player.playSound("random.levelup", {

@@ -451,6 +451,7 @@ stonecraft.command.refresh_weekly=§aЕженедельные задания о�
 
 stonecraft.stone_heart.status=：%1/%2
 stonecraft.stone_heart.cap_converted=Каменное сердце достигло предела и преобразовано в 200 каменного источника
+stonecraft.stone_heart.near_cap_refund=Каменное сердце близко к пределу: возвращено 100 каменного источника
 stonecraft.attribute.resistance=§7Сопротивление§r
 stonecraft.attribute.health_boost=§aУвеличение здоровья§r
 stonecraft.attribute.night_vision=§9Ночное зрение§r
