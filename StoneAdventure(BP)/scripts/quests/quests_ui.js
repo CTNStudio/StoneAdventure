@@ -2,7 +2,7 @@ import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { displayMessage } from "../messageManager.js";
 import { showAchievements } from "./achievements.js";
 import { showSettingsMenu } from "../settings.js";
-import { getStoneHeart, getStoneHeartMax } from "../stone_heart/stone_heart_core.js";
+import { getStoneHeart, getStoneHeartMax, formatStoneHeartValue } from "../stone_heart/stone_heart_core.js";
 import { ATTRIBUTE_DEFS, getOrZero } from "../forge/forge_utils.js";
 import { TIMED_EFFECT_CONFIG } from "../forge/armor_timed_effects.js";
 import { BOSS_ENTITIES } from "./bestiary_list.js";
@@ -60,8 +60,8 @@ export function showMainMenu(player) {
         translate: "stonecraft.stone_point.info",
         with: { rawtext: [{ text: stonePoint.toString() }] }
     });
-    const stoneHeart = getStoneHeart(player);
-    const stoneHeartMax = getStoneHeartMax(player);
+    const stoneHeart = formatStoneHeartValue(getStoneHeart(player));
+    const stoneHeartMax = formatStoneHeartValue(getStoneHeartMax(player));
     form.label({
         translate: "stonecraft.stone_heart.info",
         with: { rawtext: [{ text: stoneHeart.toString() }, { text: stoneHeartMax.toString() }] }

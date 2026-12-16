@@ -3,7 +3,7 @@ import { showStoneHeartFeedback } from './stone_heart_feedback.js';
 import { displayModes, getDisplayMode } from '../settings.js';
 import { tryBulwarkBlock } from '../forge/armor_timed_effects.js';
 import { canBlock } from '../lib/StoneAPI/shield.js';
-import { hasCurse } from '../seven_curses/index.js';
+import { hasCurse, hasSeal } from '../seven_curses/index.js';
 import { CURSE } from '../seven_curses/curse.js';
 import { updateStoneHeartDisplay } from './stone_heart_display.js';
 
@@ -37,7 +37,7 @@ function getNumberProperty(player, id) {
   return typeof value === 'number' ? value : 0;
 }
 
-function formatStoneHeartValue(value) {
+export function formatStoneHeartValue(value) {
   return (Math.round(value * 2) / 2).toString();
 }
 
@@ -69,6 +69,14 @@ function notifyStoneHeartChanged(player, stoneHeart, stoneHeartMax) {
 
 export function getStoneHeartMax(player) {
   return Math.max(0, getNumberProperty(player, 'stone_heartMax'));
+}
+
+//阶段上限只限制继续吃石心，不截断已超限的 stone_heartMax
+export function getStoneHeartCap(player) {
+  return 10 // 基础阶段上限
+    + (player.hasTag('stonecraft:totem_killed') ? 10 : 0) // 击败石之图腾
+    + (hasSeal(player) ? 10 : 0) // 获得七兆；解除诅咒不会移除 seven_seal
+    + (player.hasTag('stonecraft:pale_martyr_killed') || player.hasTag('stonecraft:septem_seal_claimed') ? 5 : 0); // 击败白衣的殉道者
 }
 
 export function getStoneHeart(player) {
@@ -317,12 +325,12 @@ system.runInterval(regenStoneHeart, 5);
 
 world.afterEvents.playerSpawn.subscribe(event => {
     const player = event.player;
-    // 仅重置恢复相关状态，不操作分数
     lastDamageTick.set(player.id, system.currentTick);
     lastRegenTick.delete(player.id);
     stoneHeartInvulnerabilityUntil.delete(player.id);
     pendingDamage.delete(player.id);
-    if (!event.initialSpawn && getStoneHeartMax(player) > 0) {
-        setStoneHeart(player, getStoneHeartMax(player));
+    if (!event.initialSpawn) {
+        //死亡重生清空当前石心，上限保留
+        setStoneHeart(player, 0);
     }
 });

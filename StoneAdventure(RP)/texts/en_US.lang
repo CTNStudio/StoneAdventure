@@ -450,6 +450,7 @@ stonecraft.command.add_stone_point=§aAdded %1 Stone Source
 stonecraft.command.refresh_weekly=§aWeekly quests refreshed
 
 stonecraft.stone_heart.status=：%1/%2
+stonecraft.stone_heart.cap_converted=Stone Heart is at its cap and was converted into 200 Stone Source
 stonecraft.attribute.resistance=§7Resistance§r
 stonecraft.attribute.health_boost=§aHealth Boost§r
 stonecraft.attribute.night_vision=§9Night Vision§r
@@ -598,7 +599,7 @@ sc.chapter_5.title=Chapter 3 · Truth Enters Play
 sc.chapter_5.description=Having glimpsed the truth, you can no longer stand apart.
 
 sc.quest.stone_heart.title=Stone Heart
-sc.quest.stone_heart.body=Defeat the Spire Remnant to obtain a Stone Heart. Consume it to gain 4 points of Stone Heart health, which can absorb damage.
+sc.quest.stone_heart.body=Defeat the Spire Remnant to obtain a Stone Heart. Consume it to gain 2 points of Stone Heart health, which can absorb damage.
 sc.quest.stone_heart.body1=§oThe shadow of calamity fell upon the spire. At last, the King understood — he was as foolish as his father. How could that towering and sturdy tower hold back the coming of doom? Like his father did back then, he raised his blade and paid for his sins with his life.§r
 sc.quest.sacrificial_blade.title=Sacrificial Blade
 sc.quest.sacrificial_blade.body=Find the Sacrificial Blade within the Ancient Stone Altar.

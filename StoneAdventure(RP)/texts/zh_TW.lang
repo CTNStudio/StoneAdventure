@@ -450,6 +450,7 @@ stonecraft.command.add_stone_point=§a已增加 %1 點石源
 stonecraft.command.refresh_weekly=§a週常任務已更新
 
 stonecraft.stone_heart.status=：%1/%2
+stonecraft.stone_heart.cap_converted=石心已達上限，轉化為 200 點石源
 stonecraft.attribute.resistance=§7抗性§r
 stonecraft.attribute.health_boost=§a生機§r
 stonecraft.attribute.night_vision=§9夜視§r
@@ -598,7 +599,7 @@ sc.chapter_5.title=第三章·真相入局之章
 sc.chapter_5.description=既窺真相，你已無法置身事外。
 
 sc.quest.stone_heart.title=石心
-sc.quest.stone_heart.body=擊敗高塔餘裔獲得石心，食用後給予自身4點石心生命，可以用來抵擋傷害。
+sc.quest.stone_heart.body=擊敗高塔餘裔獲得石心，食用後給予自身2點石心生命，可以用來抵擋傷害。
 sc.quest.stone_heart.body1=§o災厄之影覆於高塔之上，王終是醒悟了——他同父親一般愚昧。那巍峨而堅固的塔樓，又怎能阻擋劫數的降臨？如父親當年那般，他舉起利刃，以命贖罪。§r
 sc.quest.sacrificial_blade.title=獻祭短刀
 sc.quest.sacrificial_blade.body=在古石祭壇裡找到獻祭短刀。

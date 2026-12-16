@@ -450,6 +450,7 @@ stonecraft.command.add_stone_point=§aДобавлено %1 каменного �
 stonecraft.command.refresh_weekly=§aЕженедельные задания обновлены
 
 stonecraft.stone_heart.status=：%1/%2
+stonecraft.stone_heart.cap_converted=Каменное сердце достигло предела и преобразовано в 200 каменного источника
 stonecraft.attribute.resistance=§7Сопротивление§r
 stonecraft.attribute.health_boost=§aУвеличение здоровья§r
 stonecraft.attribute.night_vision=§9Ночное зрение§r
@@ -598,7 +599,7 @@ sc.chapter_5.title=Глава 3 · Истина вступает в игру
 sc.chapter_5.description=Узрев правду, ты больше не можешь оставаться в стороне.
 
 sc.quest.stone_heart.title=Каменное сердце
-sc.quest.stone_heart.body=Победи Остаток шпиля, чтобы получить Каменное сердце. Съев его, ты получишь 4 единицы каменного здоровья, которые могут поглощать урон.
+sc.quest.stone_heart.body=Победи Остаток шпиля, чтобы получить Каменное сердце. Съев его, ты получишь 2 единицы каменного здоровья, которые могут поглощать урон.
 sc.quest.stone_heart.body1=§oТень бедствия нависла над шпилем. Король наконец осознал — он был так же глуп, как и его отец. Как могла эта величественная и прочная башня остановить наступление рока? Как и отец когда-то, он поднял клинок и искупил вину своей жизнью.§r
 sc.quest.sacrificial_blade.title=Жертвенный клинок
 sc.quest.sacrificial_blade.body=Найди жертвенный кинжал в древнем каменном алтаре.

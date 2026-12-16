@@ -42,6 +42,7 @@ const hit_prefix = "hit_progress_";
 //Boss 击杀记录：击杀后给玩家永久 tag，后续任务据此判定，避免新任务要求重复击杀
 const BOSS_KILL_TAGS = {
     "stonecraft:ancient_stone_totem": "totem_killed",
+    "stonecraft:pale_martyr": "pale_martyr_killed",
 };
 const bossKillTagOf = (entityType) => {
     const tag = BOSS_KILL_TAGS[entityType];
@@ -51,6 +52,13 @@ const bossKillTagOf = (entityType) => {
 const BOSS_KILL_QUEST_IDS = {
     "stonecraft:ancient_stone_totem": "ancient_stone_totem",
 };
+//殉道者新击杀 tag 上线前的旧记录：首杀 tag、图鉴/成就 tag、两条任务的击杀计数
+const PALE_MARTYR_LEGACY_TAGS = [
+    "stonecraft:septem_seal_claimed",
+    "stonecraft:pale_martyr",
+    "stonecraft:pale_martyr_ach",
+];
+const PALE_MARTYR_LEGACY_QUEST_IDS = ["pale_martyr", "pale_martyr_ach"];
 
 export function addHitCount(player, questId, increment = 1) {
     const key = `stonecraft:${hit_prefix}${questId}`;
@@ -866,6 +874,17 @@ world.afterEvents.playerSpawn.subscribe((event) => {
             }
         } catch {
         }
+    }
+
+    //迁移：旧记录里击杀过殉道者的玩家补发永久击杀 tag
+    try {
+        const martyrKillTag = bossKillTagOf("stonecraft:pale_martyr");
+        const killedMartyr = PALE_MARTYR_LEGACY_TAGS.some((tag) => player.hasTag(tag))
+            || PALE_MARTYR_LEGACY_QUEST_IDS.some((questId) => getKillCount(player, questId) >= 1);
+        if (killedMartyr && !player.hasTag(martyrKillTag)) {
+            player.addTag(martyrKillTag);
+        }
+    } catch {
     }
 
     if (!event.initialSpawn) return;
