@@ -2,6 +2,9 @@
   "resource_pack_name": "磐石之旅",
   "texture_name": "atlas.items",
   "texture_data": {
+    "stonecraft.totem_of_petrification_ward": {
+      "textures": "textures/items/treasures/totem_of_petrification_ward"
+    },
     "stonecraft.stone_star": {
       "textures": "textures/items/treasures/stone_star"
     },

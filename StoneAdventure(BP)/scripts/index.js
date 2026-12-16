@@ -54,6 +54,7 @@ import "./seven_curses/bless.js";
 import "./seven_curses/bind.js";
 import "./seven_curses/commands.js";
 import "./locator/index.js";
+import { initPetrification } from "./petrification/index.js";
 import "./entities/warden_ieb.js";
 import { world } from "@minecraft/server";
 //我嘞个超长导入啊
@@ -67,6 +68,7 @@ initDamageEffects();
 initChargeAbilities();
 initParryEffects();
 initItemLock();
+initPetrification();
 world.afterEvents.playerSpawn.subscribe((eventData) => {
     if (!eventData.initialSpawn) return;
     const player = eventData.player;

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:inlaid_essence_bead_petrification"
+    },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "stonecraft:inlaid_essence_bead" },
+      { "item": "stonecraft:stone_tear" }
+    ],
+    "unlock": [
+      { "item": "stonecraft:inlaid_essence_bead" },
+      { "item": "stonecraft:stone_tear" }
+    ],
+    "result": {
+      "item": "stonecraft:inlaid_essence_bead_petrification",
+      "count": 1
+    }
+  }
+}

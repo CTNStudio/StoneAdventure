@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:inlaid_essence_bead_unpetrified"
+    },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      { "item": "stonecraft:inlaid_essence_bead" },
+      { "item": "stonecraft:totem_of_petrification_ward" }
+    ],
+    "unlock": [
+      { "item": "stonecraft:inlaid_essence_bead" },
+      { "item": "stonecraft:totem_of_petrification_ward" }
+    ],
+    "result": {
+      "item": "stonecraft:inlaid_essence_bead_unpetrified",
+      "count": 1
+    }
+  }
+}

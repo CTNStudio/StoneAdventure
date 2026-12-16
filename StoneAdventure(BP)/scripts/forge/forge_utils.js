@@ -214,6 +214,24 @@ export const ATTRIBUTE_DEFS = [
         loreKey: "stonecraft.attribute.parry",
         beadTagPrefix: "inlaid_essence_bead",
         materialTagPrefix: "forge"
+    },
+    {
+        //不石：仅护甲，免疫石化；石化超过 50% 时只暂停增长并掉耐久
+        id: "unpetrified",
+        key: "stonecraft:unpetrified_level",
+        playerKey: "stonecraft:unpetrified",
+        loreKey: "stonecraft.attribute.unpetrified",
+        beadTagPrefix: "inlaid_essence_bead",
+        materialTagPrefix: "forge"
+    },
+    {
+        //石化：仅武器，命中把目标的石化值抬到下限
+        id: "petrification",
+        key: "stonecraft:petrification_level",
+        playerKey: "stonecraft:petrification",
+        loreKey: "stonecraft.attribute.petrification",
+        beadTagPrefix: "inlaid_essence_bead",
+        materialTagPrefix: "forge"
     }];
 
 export function extractTagSuffix(tag, prefix) {
