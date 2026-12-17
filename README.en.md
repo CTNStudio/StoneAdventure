@@ -306,7 +306,7 @@ Match the existing code style, and update all four language files (`zh_CN`, `zh_
 
 ## Packaging
 
-Clone or download this repository, compress `StoneAdventure(BP)` and `StoneAdventure(RP)` into a zip archive, then change the file extension to **.mcaddon**
+Clone or download this repository, compress `StoneAdventure(BP)` and `StoneAdventure(RP)` into a `.zip` archive, then change the file extension to `.mcaddon`
 
 ---
 

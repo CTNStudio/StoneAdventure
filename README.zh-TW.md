@@ -306,7 +306,7 @@
 
 ## 打包
 
-拉取該倉庫檔案，將`StoneAdventure(BP)`和`StoneAdventure(RP)`壓縮為zip格式，隨後將後綴改為**.mcaddon**
+拉取該倉庫檔案，將`StoneAdventure(BP)`和`StoneAdventure(RP)`壓縮為`.zip`格式，隨後將後綴改為`.mcaddon`
 
 ---
 
