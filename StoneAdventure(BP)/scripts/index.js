@@ -34,6 +34,7 @@ import './entities/spire_remnant.js';
 import './entities/pale_martyr.js';
 import './entities/stone_vagabond.js';
 import './entities/abyss_eye.js';
+import "./entities/stone_family_hurt.js";
 import "./stone_heart/stone_heart_eat.js";
 import "./stone_heart/stone_heart_feedback.js";
 import "./forge/forge_core.js";

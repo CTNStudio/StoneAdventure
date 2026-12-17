@@ -99,11 +99,19 @@ export function isHandPetrified(entity) {
   return percentOf(entity) >= HAND_PERCENT;
 }
 
-/** 直接按百分比写进度，命令、药水、石珠都走这里。 */
+/** 直接按百分比写进度，命令、药水、石珠都走这里；非玩家同步纳入石化效果循环。 */
 export function setPercent(entity, percent) {
   const clamped = Math.max(0, Math.min(FULL_PERCENT, Math.round(percent)));
   entity.setDynamicProperty(PROGRESS_KEY, Math.round((maxProgress(entity) * clamped) / FULL_PERCENT));
   if (clamped < FULL_PERCENT) entity.setDynamicProperty(DOOM_KEY, undefined);
+  if (entity.typeId === "minecraft:player") return;
+  //非玩家不走玩家主循环，石化效果靠 petrifiedMobs 每 20 tick 重挂
+  if (clamped > 0) {
+    petrifiedMobs.set(entity.id, entity);
+    applyMobStage(entity, percentOf(entity));
+  } else {
+    petrifiedMobs.delete(entity.id);
+  }
 }
 
 function addProgress(entity, amount) {
@@ -111,22 +119,25 @@ function addProgress(entity, amount) {
   entity.setDynamicProperty(PROGRESS_KEY, next);
 }
 
-// 兼容两种投递方式：参数逐个传入，或包成一个数组/对象
+// 兼容两种投递方式：参数逐个传入，或包成一个数组/对象；实体选择器给的是数组，未传目标时为 undefined
 export function readArgs(received) {
   let flat = received;
   if (flat.length === 1 && Array.isArray(flat[0])) flat = flat[0];
 
   const first = flat[0];
+  let value;
+  let target;
   if (first && typeof first === "object" && !Array.isArray(first) && "value" in first) {
-    return {
-      value: first.value,
-      target: Array.isArray(first.target) ? first.target[0] : first.target
-    };
+    value = first.value;
+    target = first.target;
+  } else {
+    value = flat[0];
+    target = flat[1];
   }
 
   return {
-    value: flat[0],
-    target: Array.isArray(flat[1]) ? flat[1][0] : flat[1]
+    value,
+    targets: target === undefined ? undefined : Array.isArray(target) ? target : [target]
   };
 }
 
@@ -392,6 +403,18 @@ function drainUnpetrifiedArmor(player, intervalTicks) {
   }
 }
 
+// JE 的 isStoneLike：实体路径带 stone / golem 的石类生物不吃镐子加成
+function isStoneLike(entity) {
+  const path = entity.typeId.split(":")[1] ?? entity.typeId;
+  return path.includes("stone") || path.includes("golem");
+}
+
+// 只认主手；副手拿镐不参与攻击，不该吃加成
+export function mainHandHasTag(player, tag) {
+  const equip = player.getComponent("minecraft:equippable");
+  return equip?.getEquipment(EquipmentSlot.Mainhand)?.hasTag(tag) === true;
+}
+
 export function initPetrify() {
   // 泡在石界的水里就开始石化，8 tick +1（Java 版泡石油的速率）；不石珠减速阶段按等级拉长间隔
   system.runInterval(() => {
@@ -537,9 +560,19 @@ export function initPetrify() {
       return;
     }
 
+    const target = event.hurtEntity;
+    // 完全石化的目标被主手镐子敲：×3（JE onLivingHurt；石类生物不吃）
+    if (
+      target &&
+      percentOf(target) >= FULL_PERCENT &&
+      !isStoneLike(target) &&
+      mainHandHasTag(attacker, "minecraft:is_pickaxe")
+    ) {
+      event.damage *= 3;
+    }
+
     // 石化珠：命中给目标叠一层石化。beforeEvents 里不能改实体状态，推到下一 tick
     const level = weaponPetrificationLevel(attacker);
-    const target = event.hurtEntity;
     if (level > 0 && target) {
       system.run(() => applyBeadPetrification(target, level));
     }

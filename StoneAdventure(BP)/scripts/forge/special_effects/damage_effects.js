@@ -1,12 +1,12 @@
 import { world } from "@minecraft/server";
 import { ATTRIBUTE_DEFS, getAttributeLevel, getMainHandItem } from "../forge_utils.js";
 import { recordLethalCredit } from "../damage_credit.js";
+import { stoneFamilies } from "../../entities/stone_family_hurt.js";
 
 const keenChances = [0.1, 0.2, 0.3]; //暴击概率
 const executeThresholds = [0.2, 0.3, 0.4]; //处决阈值
 const sunderDamages = [1, 2, 3]; //破甲伤害
 const stoneBaneMultipliers = [1.2, 1.5, 1.8]; //碎岩倍率
-const stoneFamilies = ["stone", "stone_boss"]; //碎岩生物family列表
 
 const DEFS = {};
 for (const def of ATTRIBUTE_DEFS) DEFS[def.id] = def;

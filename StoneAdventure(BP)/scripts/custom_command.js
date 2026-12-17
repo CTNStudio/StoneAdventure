@@ -115,20 +115,27 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
             name: "sa:petrify",
             description: "设置石化值",
             permissionLevel: CommandPermissionLevel.Any,
-            cheatsRequired: false,
+            cheatsRequired: true,
             mandatoryParameters: [{ name: "value", type: CustomCommandParamType.Integer }],
-            optionalParameters: [{ name: "target", type: CustomCommandParamType.PlayerSelector }]
+            optionalParameters: [{ name: "target", type: CustomCommandParamType.EntitySelector }]
         },
         // 指令参数可能是展开成多个实参传进来的
         (origin, ...received) => {
-            const { value: rawValue, target } = readArgs(received);
-            const player = origin.sourceEntity ?? origin.initiator ?? target;
-            if (!player) return { status: CustomCommandStatus.Failure, message: "找不到执行者" };
-    
+            const { value: rawValue, targets } = readArgs(received);
             const value = Number(rawValue);
             if (!Number.isFinite(value)) return { status: CustomCommandStatus.Failure, message: "数值无效" };
-    
-            system.run(() => setPercent(player, value));
+
+            const entities = targets ?? [origin.sourceEntity ?? origin.initiator];
+            if (entities.length === 0 || entities.some((entity) => !entity)) {
+                return { status: CustomCommandStatus.Failure, message: "找不到执行者" };
+            }
+
+            system.run(() => {
+                //延后一 tick 执行，选择器里的实体可能已失效，跳过失效项避免中断后续循环
+                for (const entity of entities) {
+                    if (entity.isValid) setPercent(entity, value);
+                }
+            });
         }
     );
     customCommandRegistry.registerCommand(
