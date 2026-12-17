@@ -15,7 +15,7 @@
 
 ## 提交 PR
 
-1. Fork 仓库，从 `main` 拉分支，分支名用 `feat/xxx` 或 `fix/xxx`。
+1. Fork 仓库，从 `master` 拉分支，分支名用 `feat/xxx` 或 `fix/xxx`。
 2. 改动尽量聚焦——一个 PR 只做一件事，方便 review。
 3. 按 [PR 模板](.github/pull_request_template.md) 填写说明，写清楚改了什么、怎么验证、有没有动美术资源。
 4. 提交前自查：
