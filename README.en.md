@@ -34,6 +34,7 @@ Icon designed by [@星零大队长](https://www.mcmod.cn/author/29211.html). A [
 - [Download](#download)
 - [Feedback and questions](#feedback-and-questions)
 - [Contributing](#contributing)
+- [Packaging](#packaging)
 - [Changelog](#changelog)
 - [License](#license)
 - [Credits](#credits)
@@ -300,6 +301,12 @@ Pull requests are welcome. To save back-and-forth, read the [PR template](.githu
 3. **Whether art assets are involved** — textures and models are vetted by the studio artists, so unapproved texture changes may not be merged.
 
 Match the existing code style, and update all four language files (`zh_CN`, `zh_TW`, `en_US`, `ru_RU`) together with any text change.
+
+---
+
+## Packaging
+
+Clone or download this repository, compress `StoneAdventure(BP)` and `StoneAdventure(RP)` into a zip archive, then change the file extension to **.mcaddon**
 
 ---
 
