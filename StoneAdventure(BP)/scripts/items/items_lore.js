@@ -147,6 +147,10 @@ const ITEM_LORE_CONFIG = {
     'stonecraft:inlaid_essence_bead_unpetrified': [
         { translate: 'stonecraft.armor_only' },
         { translate: 'stonecraft.unpetrified_lore' }
+    ],
+    'stonecraft:inlaid_essence_bead_stonebane': [
+        { translate: 'stonecraft.weapon_only' },
+        { translate: 'stonecraft.stonebane_lore' }
     ]
 };
 

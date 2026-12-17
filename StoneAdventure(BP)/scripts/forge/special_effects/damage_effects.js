@@ -6,6 +6,8 @@ const CRIT_MULTIPLIER = 1.5;
 const KEEN_CHANCES = [0.1, 0.2, 0.3];
 const EXECUTE_THRESHOLDS = [0.2, 0.3, 0.4];
 const SUNDER_DAMAGES = [1, 2, 3];
+const STONEBANE_MULTIPLIERS = [1.2, 1.5, 1.8];
+const STONE_FAMILIES = ["stone", "stone_boss"];
 
 const DEFS = {};
 for (const def of ATTRIBUTE_DEFS) DEFS[def.id] = def;
@@ -44,6 +46,11 @@ function rollModifiers(attacker, target, damage) {
         z: target.location.z,
       });
     } catch {}
+  }
+
+  const stonebaneLevel = weaponLevel(weapon, "stonebane");
+  if (stonebaneLevel > 0 && STONE_FAMILIES.some((family) => target.matches({ families: [family] }))) {
+    value *= STONEBANE_MULTIPLIERS[tier(stonebaneLevel)];
   }
 
   return value;

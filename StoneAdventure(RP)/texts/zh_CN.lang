@@ -64,6 +64,7 @@ stonecraft.item.stone_essence_crystal.veil=镶髓石珠·§3幽暗§r
 stonecraft.item.stone_essence_crystal.parry=镶髓石珠·§j盾反§r
 stonecraft.item.stone_essence_crystal.unpetrified=镶髓石珠·§7不石§r
 stonecraft.item.stone_essence_crystal.petrification=镶髓石珠·§8石化§r
+stonecraft.item.stone_essence_crystal.stonebane=镶髓石珠·§9碎岩§r
 
 tile.stonecraft:lv1stone.name=一级压缩圆石
 tile.stonecraft:lv2stone.name=二级压缩圆石
@@ -484,6 +485,7 @@ stonecraft.attribute.sonic=§3尖啸§r
 stonecraft.attribute.parry=§j盾反§r
 stonecraft.attribute.unpetrified=§7不石§r
 stonecraft.attribute.petrification=§8石化§r
+stonecraft.attribute.stonebane=§9碎岩§r
 
 stonecraft.attributes.none=无护甲属性
 stonecraft.stone_heart.info=: %s/%s
@@ -838,6 +840,7 @@ stonecraft.veil_lore=§r§f蓄能满后潜行三秒使周围生物陷入黑暗�
 stonecraft.parry_lore=§r§f格挡瞬间眩晕攻击者，并强化下一次攻击§r
 stonecraft.petrification_lore=§r§f命中附加§8石化§r
 stonecraft.unpetrified_lore=§r§f装备后减少石化影响§r
+stonecraft.stonebane_lore=§r§f对§9石头生物§f造成更高伤害§r
 
 stonecraft.sonic.ready=尖啸已蓄能
 stonecraft.sonic.not_ready=尖啸蓄能不足

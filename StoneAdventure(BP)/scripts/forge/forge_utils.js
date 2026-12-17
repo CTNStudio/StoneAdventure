@@ -232,6 +232,15 @@ export const ATTRIBUTE_DEFS = [
         loreKey: "stonecraft.attribute.petrification",
         beadTagPrefix: "inlaid_essence_bead",
         materialTagPrefix: "forge"
+    },
+    {
+        //碎岩：武器通用，对石头生物造成更高伤害
+        id: "stonebane",
+        key: "stonecraft:stonebane_level",
+        playerKey: "stonecraft:stonebane",
+        loreKey: "stonecraft.attribute.stonebane",
+        beadTagPrefix: "inlaid_essence_bead",
+        materialTagPrefix: "forge"
     }];
 
 export function extractTagSuffix(tag, prefix) {

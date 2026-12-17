@@ -62,6 +62,7 @@ stonecraft.item.stone_essence_crystal.sunder=Inlaid Essence Bead·§4Sunder§r
 stonecraft.item.stone_essence_crystal.sonic=Inlaid Essence Bead·§3Sonic§r
 stonecraft.item.stone_essence_crystal.veil=Inlaid Essence Bead·§5Veil§r
 stonecraft.item.stone_essence_crystal.parry=Inlaid Essence Bead·§3Parry§r
+stonecraft.item.stone_essence_crystal.stonebane=Inlaid Essence Bead·§9Stonebane§r
 
 tile.stonecraft:lv1stone.name=Compressed Cobblestone Level 1
 tile.stonecraft:lv2stone.name=Compressed Cobblestone Level 2
@@ -479,6 +480,7 @@ stonecraft.attribute.execute=§4Execute§r
 stonecraft.attribute.sunder=§4Sunder§r
 stonecraft.attribute.sonic=§3Sonic§r
 stonecraft.attribute.parry=§3Parry§r
+stonecraft.attribute.stonebane=§9Stonebane§r
 
 stonecraft.attributes.none=No Armor Attributes
 stonecraft.stone_heart.info=: %s/%s
@@ -831,6 +833,7 @@ stonecraft.sunder_lore=§r§fOn hit, deals extra §4true damage§r§f that ignor
 stonecraft.sonic_lore=§r§fRight-click to fire a Warden sonic boom when charged§r
 stonecraft.veil_lore=§r§fSneak for 3 seconds when charged to blind and slow nearby mobs§r
 stonecraft.parry_lore=§r§fParrying a hit stuns the attacker and empowers your next attack§r
+stonecraft.stonebane_lore=§r§fDeals increased damage to §9stone creatures§r
 
 stonecraft.sonic.ready=Sonic charge ready
 stonecraft.sonic.not_ready=Sonic charge insufficient
