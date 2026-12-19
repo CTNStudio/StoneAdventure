@@ -123,7 +123,7 @@ function useCoin(player, key, block, slot) {
         notify(player, "stonecraft.essence_crystal.no_xp");
         return;
     }
-    if (!InventoryUtil.consumeHandItem(player, slot, STONE_COIN, 1)) return;
+    if (!InventoryUtil.consumeHandItem(player, slot, STONE_COIN, 6)) return;
 
     player.addExperience(-XP_COST);
     s.stored += 1;
