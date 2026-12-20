@@ -48,7 +48,7 @@ export const SHOP_TRADES = [
             { itemId: "stonecraft:inlaid_essence_bead", amount: 1, name: { translate: "stonecraft.item.inlaid_essence_bead" } }
         ],
         iconPath: "textures/items/treasures/essences/inlaid_essence_bead",
-        limit: 2
+        limit: 3
     },
     {
         id: "stone_star",
