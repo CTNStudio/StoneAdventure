@@ -4,6 +4,7 @@ import { setStoneHeartMax, getStoneHeart, getStoneHeartMax } from "./stone_heart
 import { addStonePoint }  from "./stone_point.js";
 import { forceRefreshWeekly, getWeeklyQuests } from "./quests/weekly_routine.js";
 import { readArgs, setPercent, percentOf } from "./petrification/petrify.js";
+import { startStoneTide } from "./stone_tide/stone_tide.js";
 system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     customCommandRegistry.registerCommand(
         {
@@ -155,6 +156,21 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 });
             }
             executor.sendMessage({ translate: "stonecraft.command.show_petrify" });
+        }
+    );
+    customCommandRegistry.registerCommand(
+        {
+            name: "sa:tidetrigger",
+            description: "强制触发石潮",
+            permissionLevel: CommandPermissionLevel.Any,
+            cheatsRequired: true,
+        },
+        (origin) => {
+            system.run(() => {
+                world.setTimeOfDay(14000);   // 跳到入夜时段，石潮只在 13000~23000 维持
+                startStoneTide();
+            });
+            return { status: CustomCommandStatus.Success };
         }
     );
 });

@@ -991,3 +991,4 @@ stonecraft.essence_crystal.coin=Stored 1 Source (%1)
 stonecraft.essence_crystal.full=Crystal is full
 stonecraft.essence_crystal.no_xp=Not enough XP
 stonecraft.essence_crystal.amethyst=Accelerated 30s
+shop.weekly_limit_reached=Weekly purchase limit reached

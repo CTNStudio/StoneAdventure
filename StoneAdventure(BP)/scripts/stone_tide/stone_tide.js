@@ -1,18 +1,18 @@
 import { world, system } from "@minecraft/server";
 import { STONE_TIDE_CONFIG } from "./stone_tide_config.js";
 import { displayMessage, messageChannels } from "../messageManager.js";
+import { WorldDay } from "../lib/StoneAPI/worldDay.js";
 
 const BOSS_KILLED_KEY = `stonecraft:totem_defeated`;
 const TIDE_ACTIVE_KEY = `stonecraft:tide_active`;
 const FOG_ID = `stonecraft:fog_stone_tide`;
 
-const WEEKEND_DAYS = [0,6];
 const NIGHT_START = 13000;
 const NIGHT_END = 23000;
 
 let tideActive = false;
 let tideSpawnInterval = null;
-let lastCheckedNightKey = null;
+let lastRolledNight = null;
 
 const mobWeightTable = (() => {
     const list = STONE_TIDE_CONFIG.mobTypes;
@@ -36,11 +36,19 @@ function pickMobType() {
     return table[table.length - 1].typeId;
 }
 
-function shouldTriggerTide(day, timeOfDay) {
-    if (timeOfDay < NIGHT_START || timeOfDay >= NIGHT_END) return false;
-    const dayOfWeek = day % 7;
-    if (!WEEKEND_DAYS.includes(dayOfWeek)) return false;
-    return Math.random() < STONE_TIDE_CONFIG.triggerChance;
+function isNight() {
+    return WorldDay.isBetween(NIGHT_START, NIGHT_END);
+}
+
+// 每个可触发的夜晚只掷一次骰子
+function tryTriggerTide() {
+    if (tideActive || world.getDynamicProperty(TIDE_ACTIVE_KEY) === true) return;
+    if (!(world.getDynamicProperty(BOSS_KILLED_KEY) ?? false)) return;
+    if (!isNight() || !WorldDay.isWeekend()) return;
+    const nightKey = WorldDay.day;
+    if (lastRolledNight === nightKey) return;
+    lastRolledNight = nightKey;
+    if (Math.random() < STONE_TIDE_CONFIG.triggerChance) startStoneTide();
 }
 
 function getSurfaceHeight(dimension, x, z) {
@@ -142,6 +150,19 @@ function tideIsActive() {
     return tideActive || world.getDynamicProperty(TIDE_ACTIVE_KEY) === true;
 }
 
+function startSpawnLoop() {
+    if (tideSpawnInterval !== null) return;
+    tideSpawnInterval = system.runInterval(() => {
+        if (!tideActive) {
+            system.clearRun(tideSpawnInterval);
+            tideSpawnInterval = null;
+            return;
+        }
+        if (isNight()) spawnMobsAroundPlayers();
+        else stopStoneTide();
+    }, 100);
+}
+
 export function startStoneTide() {
     if (tideActive) return;
     tideActive = true;
@@ -151,21 +172,7 @@ export function startStoneTide() {
     for (const player of world.getAllPlayers()) {
         applyTideFog(player);
     }
-    if (tideSpawnInterval === null) {
-        tideSpawnInterval = system.runInterval(() => {
-            if (!tideActive) {
-                system.clearRun(tideSpawnInterval);
-                tideSpawnInterval = null;
-                return;
-            }
-            const timeOfDay = world.getTimeOfDay();
-            if (timeOfDay >= NIGHT_START && timeOfDay < NIGHT_END) {
-                spawnMobsAroundPlayers();
-            } else {
-                stopStoneTide();
-            }
-        }, 100);
-    }
+    startSpawnLoop();
 }
 
 export function stopStoneTide() {
@@ -173,7 +180,7 @@ export function stopStoneTide() {
     tideActive = false;
     world.setDynamicProperty(TIDE_ACTIVE_KEY, false);
     world.sendMessage({ translate: "sc.tide.tide_ends" });
-    if (tideSpawnInterval) {
+    if (tideSpawnInterval !== null) {
         system.clearRun(tideSpawnInterval);
         tideSpawnInterval = null;
     }
@@ -190,29 +197,14 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
         if (!alreadyKilled) {
             world.sendMessage({ translate: "sc.tide.totem_died" });
         }
+        tryTriggerTide();   // 击杀时正好是周末夜晚则当场判定
     }
 });
 
-system.runInterval(() => {
-    const bossKilled = world.getDynamicProperty(BOSS_KILLED_KEY) ?? false;
-    if (!bossKilled || tideActive) return;
-
-    const day = world.getDay();
-    const timeOfDay = world.getTimeOfDay();
-
-    // 白天：重置本夜晚判定标记
-    if (timeOfDay < NIGHT_START || timeOfDay >= NIGHT_END) {
-        lastCheckedNightKey = null;
-        return;
-    }
-    const nightKey = day;
-    if (lastCheckedNightKey === nightKey) return;
-    lastCheckedNightKey = nightKey;
-
-    if (shouldTriggerTide(day, timeOfDay)) {
-        startStoneTide();
-    }
-}, 20);
+// 每天入夜时刻判定一次，不再常驻轮询
+WorldDay.scheduleDaily(NIGHT_START, tryTriggerTide);
+// 中途读档时若已在夜晚窗口内，补一次判定
+system.run(tryTriggerTide);
 
 function getSpawnY(dimension, x, z, playerY) {
     const { avoidBlockTypes } = STONE_TIDE_CONFIG;
@@ -285,5 +277,7 @@ world.afterEvents.playerSpawn.subscribe(({ player }) => {
 
 system.run(() => {
     if (!tideIsActive()) return;
+    tideActive = true;   // 读档时世界标记还亮着，把生成循环一并接上
+    startSpawnLoop();
     for (const player of world.getAllPlayers()) applyTideFog(player);
 });

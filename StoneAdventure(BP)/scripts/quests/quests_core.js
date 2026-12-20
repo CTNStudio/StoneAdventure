@@ -549,9 +549,7 @@ export function giveQuestAward(player, quest) {
     }
 }
 
-// ===== 列表显示状态（只读，不参与任何奖励判定/提交/领取） =====
-// 条件已满足但还没提交。这里只调纯判据函数，绝不调用 checkAutoAchievement
-// （那个会真的提交）；并且先用完成态兜住，避免击杀计数被清零后倒退回「未完成」。
+// 列表显示状态（只读，不参与任何奖励判定/提交/领取）
 export function isQuestSubmittable(player, quest) {
     if (!player || !quest) return false;
     if (isQuestCompleted(player, quest)) return false;
@@ -559,7 +557,7 @@ export function isQuestSubmittable(player, quest) {
 }
 
 // 四态的列表皮肤：未完成 / 可提交 / 待领奖 / 已领奖
-// options.submitBadge=true 时才计算「可提交」（只有生物志需要，代价是逐条重算判据）
+// options.submitBadge=true 时计算可提交
 export function buildQuestListLabel(player, quest, options = {}) {
     if (!quest) return "";
     if (isQuestCompleted(player, quest)) {
@@ -577,7 +575,7 @@ export function buildQuestListLabel(player, quest, options = {}) {
     return quest.title;
 }
 
-// 章节按钮：有奖励待领 → 整名橙色；全部领完 → 末尾 ✔；其余保持原样
+// 章节按钮
 export function buildChapterListLabel(player, chapter) {
     const quests = chapter?.quests ?? [];
     let hasClaimable = false;
@@ -597,7 +595,7 @@ export function buildChapterListLabel(player, chapter) {
     return chapter.title;
 }
 
-//已完成的任务不再显示计数（完成时计数被重置为 0），改显示绿色对勾
+//已完成的任务显示绿色对勾
 function progressSuffix(player, quest, current, required) {
     if (player && player.hasTag(`stonecraft:${quest.id}`)) return " §a√";
     return ` §7(${current}/${required})`;
@@ -831,7 +829,6 @@ function notifyCompleted(player, quest) {
 //事件监听
 world.afterEvents.entityDie.subscribe((event) => {
     const { deadEntity, damageSource } = event;
-    //任务计数只认真实伤害来源与锻造归属，不做「附近玩家」兜底（与改动前口径一致）
     const player = resolveKiller(deadEntity, damageSource, { nearestFallback: false });
     if (!player) return;
     const entityType = deadEntity.typeId;

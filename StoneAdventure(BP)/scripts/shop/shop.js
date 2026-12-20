@@ -5,6 +5,32 @@ import { SHOP_TRADES } from "./shop_config.js";
 import { addStonePoint, getStonePoint, removeStonePoint } from "../stone_point.js";
 import { showMainMenu } from "../quests/quests_ui.js";
 import InventoryUtil from "../lib/StoneAPI/InventoryUtil.js";
+import { WorldDay } from "../lib/StoneAPI/worldDay.js";
+
+const shopWeekKey = "stonecraft:shop_week";
+const shopBoughtPrefix = "stonecraft:shop_bought_";
+
+function boughtThisWeek(player, tradeId) {
+    if (player.getDynamicProperty(shopWeekKey) !== WorldDay.getCurrentWeek()) return 0;
+    return player.getDynamicProperty(`${shopBoughtPrefix}${tradeId}`) ?? 0;
+}
+
+function addBought(player, tradeId) {
+    const week = WorldDay.getCurrentWeek();
+    if (player.getDynamicProperty(shopWeekKey) !== week) {
+        for (const trade of SHOP_TRADES) {
+            if (trade.limit === undefined) continue;
+            player.setDynamicProperty(`${shopBoughtPrefix}${trade.id}`, 0);
+        }
+        player.setDynamicProperty(shopWeekKey, week);
+    }
+    player.setDynamicProperty(`${shopBoughtPrefix}${tradeId}`, boughtThisWeek(player, tradeId) + 1);
+}
+
+function isWeeklySoldOut(player, trade) {
+    if (trade.limit === undefined) return false;
+    return boughtThisWeek(player, trade.id) >= trade.limit;
+}
 
 function hasEnoughItems(player, requirements) {
     for (const req of requirements) {
@@ -91,11 +117,15 @@ export function showShopMenu(player) {
 
         const trade = SHOP_TRADES[response.selection];
 
-        if (!hasEnoughItems(player, trade.requirements)) {
+        if (isWeeklySoldOut(player, trade)) {
+            player.sendMessage({ translate: "shop.weekly_limit_reached" });
+            player.playSound("game.player.attack.nodamage", { volume: 1, pitch: 1 });
+        } else if (!hasEnoughItems(player, trade.requirements)) {
             player.sendMessage({ translate: "shop.cannot_afford" });
             player.playSound("game.player.attack.nodamage", { volume: 1, pitch: 1 });
         } else if (takeItemsFromPlayer(player, trade.requirements)) {
             grantRewards(player, trade);
+            if (trade.limit !== undefined) addBought(player, trade.id);
             player.sendMessage({ translate: "shop.purchase_success" });
             player.playSound("random.levelup", { volume: 1, pitch: 1 });
         } else {

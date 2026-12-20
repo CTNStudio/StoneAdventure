@@ -8,6 +8,7 @@ import { showMainMenu } from "./quests_ui.js";
 import { addStonePoint } from "../stone_point.js";
 import { hasBless } from "../seven_curses/index.js";
 import { BLESS } from "../seven_curses/bless.js";
+import { WorldDay } from "../lib/StoneAPI/worldDay.js";
 const weekly_week_key = `stonecraft:weekly_week`;
 const weekly_quests_key = `stonecraft:weekly_quests`;
 const weekly_completed_prefix = `stonecraft:weekly_completed_`;
@@ -196,12 +197,6 @@ function notifyWeeklyComplete(player, quest) {
     displayMessage(player, message);
 }
 
-
-// 获取当前游戏周（从第0周开始，每7天算一周）
-function getCurrentWeek() {
-    return Math.floor(world.getDay() / 7);
-}
-
 // 洗牌算法（Fisher–Yates）
 function shuffleArray(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -219,7 +214,7 @@ function pickWeeklyQuests() {
 
 // 执行刷新的内部函数
 function doRefreshWeekly() {
-    const currentWeek = getCurrentWeek();
+    const currentWeek = WorldDay.getCurrentWeek();
     const newQuests = pickWeeklyQuests();
 
     world.setDynamicProperty(weekly_week_key, currentWeek);
@@ -255,7 +250,7 @@ function doRefreshWeekly() {
 
 // 按需刷新（周数变化时才刷新）
 export function refreshWeeklyIfNeeded() {
-    const currentWeek = getCurrentWeek();
+    const currentWeek = WorldDay.getCurrentWeek();
     const storedWeek = world.getDynamicProperty(weekly_week_key);
     if (storedWeek !== undefined && storedWeek === currentWeek) {
         return false;

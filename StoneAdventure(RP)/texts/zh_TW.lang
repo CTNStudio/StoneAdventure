@@ -988,3 +988,4 @@ stonecraft.essence_crystal.coin=已存入 1 點（目前 %1）
 stonecraft.essence_crystal.full=已積滿
 stonecraft.essence_crystal.no_xp=經驗不足
 stonecraft.essence_crystal.amethyst=已加速 30 秒
+shop.weekly_limit_reached=本週限購已達上限

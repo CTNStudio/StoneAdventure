@@ -96,3 +96,21 @@ export function getStripSound(strippedTypeId) {
 
 引擎决定是否播放挥臂动画，只取决于物品有没有 `onUseOn` 组件，不会判断当前方块是否可交互。
 因此无法做到"只在去皮时挥动" —— 要挥动就得接受"对任何方块都挥动"，本库选择不挥动。
+
+## WorldDay —— 世界日期与时刻
+
+```js
+import { WorldDay } from "../lib/StoneAPI/index.js";
+
+WorldDay.timeOfDay;            // 0~23999
+WorldDay.day;                  // 世界已过天数
+WorldDay.week;                 // 第几游戏周（每 7 天一周）
+WorldDay.getCurrentWeek();     // 同上，方法形式
+WorldDay.dayOfWeek;            // 0~6
+WorldDay.isWeekend();          // 周六、周日
+WorldDay.isBetween(13000, 23000);   // 左闭右开，支持跨午夜区间
+WorldDay.ticksUntil(13000);    // 距下次到达该时刻还有多少刻
+
+// 每天到点触发，返回取消函数；内部用 runTimeout 分段睡到目标时刻，不常驻轮询
+const cancel = WorldDay.scheduleDaily(13000, () => { /* 入夜 */ });
+```

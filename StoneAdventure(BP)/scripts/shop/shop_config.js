@@ -34,7 +34,8 @@ export const SHOP_TRADES = [
         rewards: [
             { itemId: "stonecraft:expansion_slab", amount: 1, name: { translate: "stonecraft.item.expansion_slab" } }
         ],
-        iconPath: "textures/items/treasures/essences/expansion_slab"
+        iconPath: "textures/items/treasures/essences/expansion_slab",
+        limit: 1
     },
     {
         id: "inlaid_essence_bead",
@@ -46,7 +47,8 @@ export const SHOP_TRADES = [
         rewards: [
             { itemId: "stonecraft:inlaid_essence_bead", amount: 1, name: { translate: "stonecraft.item.inlaid_essence_bead" } }
         ],
-        iconPath: "textures/items/treasures/essences/inlaid_essence_bead"
+        iconPath: "textures/items/treasures/essences/inlaid_essence_bead",
+        limit: 2
     },
     {
         id: "stone_star",
@@ -58,6 +60,7 @@ export const SHOP_TRADES = [
         rewards: [
             { itemId: "stonecraft:stone_star", amount: 1, name: { translate: "stonecraft.item.stone_star" } }
         ],
-        iconPath: "textures/items/treasures/stone_star"
+        iconPath: "textures/items/treasures/stone_star",
+        limit: 1
     }
 ];
