@@ -6,16 +6,16 @@ import { BLESS } from "./bless.js";
 export const TRUE_POWER_BLESS_ID = BLESS.truePower;
 
 export const TRUE_POWER = {
-    //寻迹罗盘：石源 50 → 10，冷却 6000 tick → 1200 tick（60 秒）
+    //寻迹罗盘：石源消耗与冷却时间均按基础值的 1/5 结算
     "stonecraft:trail_compass": {
-        stonePointCost: 10,
-        cooldownTicks: 1200
+        stonePointRatio: 1 / 5,
+        cooldownRatio: 1 / 5
     }
 };
 
 /**
- * 取某件物品对这名玩家的「真正力量」数值。
- * @returns {{ stonePointCost?: number, cooldownTicks?: number } | undefined}
+ * 取某件物品对这名玩家的「真正力量」倍率。
+ * @returns {{ stonePointRatio?: number, cooldownRatio?: number } | undefined}
  *          未配置该物品、或玩家没有第 7 祝福时返回 undefined。
  */
 export function truePowerOf(player, itemId) {

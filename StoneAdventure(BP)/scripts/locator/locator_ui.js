@@ -2,26 +2,22 @@ import { system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { getStonePoint, removeStonePoint } from "../stone_point.js";
 import { displayMessage, messageChannels } from "../messageManager.js";
-import { locatorEntries, locatorCost } from "./locator_config.js";
+import { locatorEntries } from "./locator_config.js";
 import { locateBiome, locateStructure, isInsideBiome } from "./locator_locate.js";
 import { truePowerOf } from "../seven_curses/true_power.js";
 
 const cooldownKey = "stonecraft:locator_cooldown";
 const LOCATOR_ITEM_ID = "stonecraft:trail_compass";
 
-//祝福 7 生效时走 true_power.js 配置的数值（取更划算的一边）
+//祝福 7 生效时按 true_power.js 配置的倍率折算
 function costOf(player, entry) {
-    const base = entry.cost ?? locatorCost.stonePoint;
     const power = truePowerOf(player, LOCATOR_ITEM_ID);
-    if (!power?.stonePointCost) return base;
-    return Math.min(base, power.stonePointCost);
+    return Math.round(entry.stonePoint * (power?.stonePointRatio ?? 1));
 }
 
 function cooldownOf(player, entry) {
-    const base = entry.cooldown ?? locatorCost.cooldownTicks;
     const power = truePowerOf(player, LOCATOR_ITEM_ID);
-    if (!power?.cooldownTicks) return base;
-    return Math.min(base, power.cooldownTicks);
+    return Math.round(entry.cooldownTicks * (power?.cooldownRatio ?? 1));
 }
 
 function cooldownLeft(player) {
