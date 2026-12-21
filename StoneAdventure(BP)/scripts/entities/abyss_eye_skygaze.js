@@ -1,8 +1,8 @@
-// 千目悬空：JE 0.7.9 AbyssEyeEntity 的凝视技能。客户端原版是自定义粒子场回放，这里用 8 只临时巨眼与光点粒子近似。
-const EYE_TYPE = "stonecraft:sky_gaze_eye";
+// 千目悬空：JE 0.7.9 AbyssEyeEntity 的凝视技能。客户端原版是自定义粒子场回放，这里用 8 张巨眼粒子与光点近似。
+const EYE_PARTICLE = "stonecraft:sky_gaze_eye";
 const GLOW_PARTICLE = "stonecraft:sky_gaze_glow";
 const SOUL_PARTICLE = "stonecraft:abyss_soul";
-const EXCLUDED_TYPES = new Set(["stonecraft:abyss_eye", "stonecraft:abyss_eye_pupil", EYE_TYPE]);
+const EXCLUDED_TYPES = new Set(["stonecraft:abyss_eye", "stonecraft:abyss_eye_pupil", EYE_PARTICLE]);
 
 const MIN_ELEVATION = 12 * Math.PI / 180;    // 净空刚够起手时，眼环抬升 12°
 const MAX_ELEVATION = 30 * Math.PI / 180;    // 露天净空拉满时 30°
@@ -49,18 +49,9 @@ function spawnEyes(dimension, center, elevation) {
             y: eyeCenterY,
             z: center.z + Math.sin(theta) * ringRadius
         };
-        const dx = center.x - eyeCenter.x;
-        const dy = center.y - eyeCenter.y;
-        const dz = center.z - eyeCenter.z;
-        // geometry.abyss_eye 的眼球中心在实体原点上方 1.5 格；sky_gaze_eye.json 里是 2 倍缩放
-        const eye = dimension.spawnEntity(EYE_TYPE, { x: eyeCenter.x, y: eyeCenter.y - 3, z: eyeCenter.z });
-        if (eye) {
-            eye.setRotation({
-                x: Math.atan2(-dy, Math.hypot(dx, dz)) * 180 / Math.PI,
-                y: Math.atan2(-dx, dz) * 180 / Math.PI
-            });
-        }
-        eyes.push({ entity: eye, center: eyeCenter });
+        // 用法线始终朝向镜头的粒子表现平面巨眼，贴图由 jar 的 VFX 图层定义渲染得到
+        dimension.spawnParticle(EYE_PARTICLE, eyeCenter);
+        eyes.push({ center: eyeCenter });
     }
     return eyes;
 }
@@ -220,12 +211,6 @@ export function tickSkyGaze(boss, state, now) {
 
 export function endSkyGaze(state) {
     if (!state) return;
-    const cast = state.cast;
-    if (cast) {
-        for (const eye of cast.eyes) {
-            if (eye.entity?.isValid) eye.entity.remove();
-        }
-    }
     state.active = false;
     state.cast = undefined;
 }

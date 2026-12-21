@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "stonecraft:sky_gaze_eye",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particles/sky_gaze_eye"
+      }
+    },
+    "components": {
+      "minecraft:emitter_shape_point": {
+        "offset": [0, 0, 0]
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 6.4
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "5.2",
+          "2.6 * math.clamp((variable.particle_age - 0.22) / 0.88, 0, 1) * (1 - math.clamp((variable.particle_age - 5.48) / 0.79, 0, 1))"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 1024,
+          "texture_height": 512,
+          "uv": [0, 0],
+          "uv_size": [1024, 512]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [1, 1, 1, 1]
+      }
+    }
+  }
+}
