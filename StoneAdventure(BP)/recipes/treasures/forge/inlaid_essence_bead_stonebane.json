@@ -6,24 +6,24 @@
       },
       "tags": ["crafting_table"],
       "pattern": [
-        "SIS", 
-        "IOI", 
-        "III"
+        "CHC", 
+        "COC", 
+        "CHC"
         ],
       "key": {
-        "S": {
-          "item": "stonecraft:lv3stone_sword"
+        "C": {
+          "item": "calcite"
         },
         "O": {
           "item": "stonecraft:inlaid_essence_bead"
         },
-        "I": {
-          "item": "minecraft:iron_ingot"
+        "H": {
+          "item": "stonecraft:lv3stone_hammer"
         }
       },
       "unlock": [
         {
-          "item": "stonecraft:lv3stone_sword"
+          "item": "calcite"
         },
         {
           "item": "stonecraft:inlaid_essence_bead"
@@ -32,7 +32,7 @@
           "item": "stonecraft:inlaid_essence_bead_stonebane"
         },
         {
-          "item": "minecraft:iron_ingot"
+          "item": "stonecraft:lv3stone_hammer"
         }
       ],
       "result": {
