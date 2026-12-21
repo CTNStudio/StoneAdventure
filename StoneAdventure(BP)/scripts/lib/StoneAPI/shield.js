@@ -6,6 +6,7 @@
 //物品侧声明（thorns 可省略，省略即不反伤）：
 //    "stonecraft:shield": { "thorns": 4 }
 import { world, system, EquipmentSlot, EntityComponentTypes } from "@minecraft/server";
+import { recoverPreMitigationDamage } from "./incomingDamage.js";
 //不填 thorns 时的反伤值
 const DEFAULT_THORNS = 0;
 //可被格挡的伤害类型
@@ -176,12 +177,13 @@ export function canBlock(player, event) {
 }
 function damageShield(player, shield, amount) {
 	try {
-		const durability = shield.item.getComponent("minecraft:durability");
-		if (!durability) return;
-		if (durability.damage >= durability.maxDurability) return;
-		durability.damage = Math.min(durability.maxDurability, durability.damage + amount);
 		const equippable = player.getComponent(EntityComponentTypes.Equippable);
-		equippable?.setEquipment(shield.slot, shield.item);
+		const live = equippable?.getEquipment(shield.slot);
+		if (live?.typeId !== shield.item?.typeId) return;
+		const durability = live.getComponent("minecraft:durability");
+		if (!durability || durability.damage >= durability.maxDurability) return;
+		durability.damage = Math.min(durability.maxDurability, durability.damage + amount);
+		equippable.setEquipment(shield.slot, live);
 	} catch {
 	}
 }
@@ -343,6 +345,8 @@ function subscribeOnce() {
 		const attacker = event.damageSource?.damagingEntity;
 		const cause = event.damageSource?.cause;
 		const damage = Number(event.damage) || 0;
+		//盾牌损耗按攻击来源的原始伤害算，不随护甲/韧性/抗性/保护变化
+		const rawDamage = recoverPreMitigationDamage(player, damage, cause);
 		const thorns = readThorns(shield);
 		const disable = shouldDisableShield(attacker, cause);
 		//投射物状态要在取消伤害前缓存：原箭随后会被引擎移除，读不到了
@@ -367,7 +371,7 @@ function subscribeOnce() {
 				}, 1);
 			}
 			//原版按取整后的伤害算（2.5 记作 3）：不足 3 点不消耗，3 点及以上消耗 伤害+1
-			const blocked = Math.round(damage);
+			const blocked = Math.round(rawDamage);
 			const durabilityCost = blocked < 3 ? 0 : blocked + 1;
 			if (durabilityCost > 0) damageShield(player, shield, durabilityCost);
 			if (shot) reflectArrow(player, shot);

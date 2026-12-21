@@ -1,4 +1,5 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
+import { createSkyGazeState, endSkyGaze, tickSkyGaze, tryStartSkyGaze } from "./abyss_eye_skygaze.js";
 
 const BOLT_TYPE = "stonecraft:abyss_bolt";
 
@@ -67,7 +68,8 @@ function stateOf(boss) {
         gazeOn: false,
         gazeRoarPhase: 0,
         gazeNext: 0,
-        healNext: 0
+        healNext: 0,
+        skyGaze: createSkyGazeState()
     };
 
     // 转换中途退出世界：阶段 tag 已加，但血量/血量池没结算。这里补一次。
@@ -100,6 +102,7 @@ function carriesLight(player) {
 }
 
 function beginTransform(boss, st, nextPhase) {
+    endSkyGaze(st.skyGaze);
     st.nextPhase = nextPhase;
     st.transformingUntil = Date.now() + TRANSFORM_TICKS * 50;
     boss.setDynamicProperty(NEXT_PHASE_KEY, nextPhase);
@@ -196,6 +199,8 @@ function tickBoss(boss) {
         return;
     }
 
+    if (tickSkyGaze(boss, st.skyGaze, now)) return;
+
     const players = boss.dimension.getPlayers({ location: boss.location, maxDistance: 32 });
     if (!players.length) return;
 
@@ -286,6 +291,7 @@ function tickBoss(boss) {
         x: 0,
         y: Math.atan2(-(nearest.location.x - boss.location.x), nearest.location.z - boss.location.z) * 180 / Math.PI
     });
+    tryStartSkyGaze(boss, st.skyGaze, nearest, now);
 }
 
 system.runInterval(() => {
@@ -329,8 +335,10 @@ system.runInterval(() => {
             }
         }
     }
-    for (const id of states.keys()) {
-        if (!seen.has(id)) states.delete(id);
+    for (const [id, st] of states) {
+        if (seen.has(id)) continue;
+        endSkyGaze(st.skyGaze);
+        states.delete(id);
     }
 }, 4);
 
@@ -460,6 +468,8 @@ world.afterEvents.entityDie.subscribe((event) => {
     const boss = dead;
     if (boss?.typeId !== "stonecraft:abyss_eye") return;
 
+    const st = states.get(boss.id);
+    if (st) endSkyGaze(st.skyGaze);
     states.delete(boss.id);
 
     const pupils = boss.dimension.getEntities({ location: boss.location, maxDistance: 32, type: "stonecraft:abyss_eye_pupil" });

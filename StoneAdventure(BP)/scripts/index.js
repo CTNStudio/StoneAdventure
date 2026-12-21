@@ -1,7 +1,8 @@
 
 //保证顺序正确以免伤害判定出错
-import "./lib/XueYuesArmorToughness/player.js";
+//盾牌的耐久损耗要按攻击来源的原始伤害算，必须先于护甲/韧性等修正伤害的监听注册
 import "./items/stone_shield.js";
+import "./lib/XueYuesArmorToughness/player.js";
 import "./stone_heart/stone_heart_core.js";
 
 import "./quests/quests_core.js";

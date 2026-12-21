@@ -1,7 +1,4 @@
 import {
-  CommandPermissionLevel,
-  CustomCommandParamType,
-  CustomCommandStatus,
   EquipmentSlot,
   InputPermissionCategory,
   system,
@@ -58,16 +55,12 @@ const petrifiedMobs = new Map();
 const STRUGGLE_TICKS = 100;
 const STRUGGLE_COOLDOWN = 600;
 const STRUGGLE_FIRST_CLEAR_CHANCE = 0.25;
-// 石心共鸣扣的是 stone_heartMax（上限），两点一次
-const STONE_HEART_COST = 2;
 
 // 不石护盾剩这么多 tick 时在聊天栏提一句
 const WARD_WARN_TICKS = 600;
 
 // 石化粒子：越重越多，但上限和间隔都压住，别糊屏
 const PARTICLE_ID = "minecraft:basic_smoke_particle";
-const PARTICLE_INTERVAL = 40;
-const PARTICLE_MAX = 4;
 
 const WARD_HUD_KEY = "stonecraft.petrify.ward";
 
@@ -241,9 +234,9 @@ function tickStruggle(player, percent) {
  * 否则按 Java 版挣扎：石化值 -50，第一次有 25% 直接打碎，裂过一次后下次必成。
  */
 function resolveStruggle(player, percent) {
-  if (percent >= FULL_PERCENT && getStoneHeartMax(player) >= STONE_HEART_COST) {
+  if (percent >= FULL_PERCENT && getStoneHeartMax(player) >= 2) {  // 石心共鸣扣2点石心上限
     // 扣上限而不是当前值：20 → 18，setStoneHeartMax 会把当前石心夹进新上限
-    setStoneHeartMax(player, getStoneHeartMax(player) - STONE_HEART_COST);
+    setStoneHeartMax(player, getStoneHeartMax(player) - 2);
     setPercent(player, 0);
     player.playSound("random.break");
     player.sendMessage({ translate: "stonecraft.petrify.struggle.resonance" });
@@ -350,10 +343,7 @@ function applyMobStage(entity, percent) {
   }
 }
 
-/**
- * 石化珠命中：1/2/3 级分别把石化值抬到 1%/20%/50% 的下限。
- * 与 Java 版一致——目标已有任何保护（不石图腾 / 不石珠 / 石类生物）就完全不生效。
- */
+//石化珠命中：1/2/3 级分别把石化值抬到 1%/20%/50% 的下限。
 function applyBeadPetrification(target, level) {
   let valid = false;
   try {
@@ -495,7 +485,7 @@ export function initPetrify() {
     for (const player of world.getAllPlayers()) {
       const percent = percentOf(player);
       if (percent <= 0) continue;
-      const count = Math.min(PARTICLE_MAX, Math.ceil(percent / 25));
+      const count = Math.min(4, Math.ceil(percent / 25));
       for (let i = 0; i < count; i++) {
         player.dimension.spawnParticle(PARTICLE_ID, {
           x: player.location.x + (Math.random() - 0.5) * 1.2,
@@ -504,7 +494,7 @@ export function initPetrify() {
         });
       }
     }
-  }, PARTICLE_INTERVAL);
+  }, 40);
 
   // 被石珠石化的生物：补效果 + 冒粒子，直到实体消失
   system.runInterval(() => {
