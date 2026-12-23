@@ -1,0 +1,41 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "stonecraft:compressed_tuff_lv2",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:sound": {
+        "sound": "stone"
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 37.8
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 5.4
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "compressed_tuff_lv2",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:tags": [
+        "stone",
+        "stone_pick_diggable",
+        "iron_pick_diggable",
+        "diamond_pick_diggable",
+        "not_feature_replaceable",
+        "stonecraft:compressed_stones",
+        "minecraft:stone_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible"
+      ],
+      "minecraft:map_color": "#6c6c60",
+      "minecraft:loot": "loot_tables/blocks/compressed_stones/variants/tuff/lv2.json",
+      "minecraft:geometry": "minecraft:geometry.full_block"
+    }
+  }
+}

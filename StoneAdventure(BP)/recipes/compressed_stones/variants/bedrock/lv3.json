@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_bedrock_lv3_packed"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_bedrock_lv2"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_bedrock_lv2"
+      },
+      {
+        "item": "stonecraft:compressed_bedrock_lv3"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_bedrock_lv3",
+      "count": 1
+    }
+  }
+}

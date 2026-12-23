@@ -1,0 +1,416 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.stonecraft_compressed_wall",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "post",
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                0,
+                -4
+              ],
+              "size": [
+                8,
+                16,
+                8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    4,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    4,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    4,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    4,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    4,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    4,
+                    4
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_north",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                0,
+                -8
+              ],
+              "size": [
+                6,
+                14,
+                8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    5,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    5,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_south",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                0,
+                0
+              ],
+              "size": [
+                6,
+                14,
+                8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    5,
+                    8
+                  ],
+                  "uv_size": [
+                    6,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    5,
+                    8
+                  ],
+                  "uv_size": [
+                    6,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_east",
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                14,
+                6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    8,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    5
+                  ],
+                  "uv_size": [
+                    8,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    5
+                  ],
+                  "uv_size": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_west",
+          "cubes": [
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                14,
+                6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    2
+                  ],
+                  "uv_size": [
+                    8,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    5,
+                    2
+                  ],
+                  "uv_size": [
+                    6,
+                    14
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    5
+                  ],
+                  "uv_size": [
+                    8,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    5
+                  ],
+                  "uv_size": [
+                    8,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

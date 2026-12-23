@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:glowingobsidian"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "BAB",
+      "A*A",
+      "BAB"
+    ],
+    "key": {
+      "*": {
+        "item": "minecraft:obsidian"
+      },
+      "A": {
+        "item": "minecraft:redstone"
+      },
+      "B": {
+        "item": "minecraft:glowstone_dust"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:obsidian"
+      },
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:glowingobsidian",
+      "count": 1
+    }
+  }
+}

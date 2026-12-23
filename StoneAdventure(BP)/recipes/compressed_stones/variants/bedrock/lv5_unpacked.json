@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:compressed_bedrock_lv5_unpacked"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:compressed_bedrock_lv5"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_bedrock_lv5"
+      },
+      {
+        "item": "stonecraft:compressed_bedrock_lv4"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_bedrock_lv4",
+      "count": 9
+    }
+  }
+}

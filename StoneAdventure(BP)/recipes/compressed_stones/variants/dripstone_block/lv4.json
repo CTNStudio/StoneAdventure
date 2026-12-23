@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_dripstone_block_lv4_packed"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_dripstone_block_lv3"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_dripstone_block_lv3"
+      },
+      {
+        "item": "stonecraft:compressed_dripstone_block_lv4"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_dripstone_block_lv4",
+      "count": 1
+    }
+  }
+}

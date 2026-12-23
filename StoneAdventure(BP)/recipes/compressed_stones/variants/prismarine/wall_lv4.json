@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_prismarine_wall_lv4"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_prismarine_lv4"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_prismarine_lv4"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_prismarine_wall_lv4",
+      "count": 6
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:compressed_prismarine_stairs_lv4_stonecutter"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:compressed_prismarine_lv4"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_prismarine_lv4"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_prismarine_stairs_lv4",
+      "count": 1
+    }
+  }
+}

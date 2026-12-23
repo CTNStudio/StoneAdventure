@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:compressed_granite_wall_lv5_stonecutter"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:compressed_granite_lv5"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_granite_lv5"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_granite_wall_lv5",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_end_stone_lv1_packed"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:end_stone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:end_stone"
+      },
+      {
+        "item": "stonecraft:compressed_end_stone_lv1"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_end_stone_lv1",
+      "count": 1
+    }
+  }
+}

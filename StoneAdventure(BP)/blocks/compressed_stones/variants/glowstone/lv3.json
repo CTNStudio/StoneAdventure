@@ -1,0 +1,42 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "stonecraft:compressed_glowstone_lv3",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:sound": {
+        "sound": "stone"
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 2.835
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.62
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "compressed_glowstone_lv3",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:tags": [
+        "stone",
+        "stone_pick_diggable",
+        "iron_pick_diggable",
+        "diamond_pick_diggable",
+        "not_feature_replaceable",
+        "stonecraft:compressed_stones",
+        "minecraft:stone_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible"
+      ],
+      "minecraft:map_color": "#c9a24a",
+      "minecraft:loot": "loot_tables/blocks/compressed_stones/variants/glowstone/lv3.json",
+      "minecraft:light_emission": 15,
+      "minecraft:geometry": "minecraft:geometry.full_block"
+    }
+  }
+}

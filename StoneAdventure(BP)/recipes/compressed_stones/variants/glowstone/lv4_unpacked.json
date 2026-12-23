@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:compressed_glowstone_lv4_unpacked"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:compressed_glowstone_lv4"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_glowstone_lv4"
+      },
+      {
+        "item": "stonecraft:compressed_glowstone_lv3"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_glowstone_lv3",
+      "count": 9
+    }
+  }
+}

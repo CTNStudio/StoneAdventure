@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_blackstone_wall_lv2"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_blackstone_lv2"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_blackstone_lv2"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_blackstone_wall_lv2",
+      "count": 6
+    }
+  }
+}

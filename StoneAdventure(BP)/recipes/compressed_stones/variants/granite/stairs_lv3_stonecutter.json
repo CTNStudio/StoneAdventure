@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:compressed_granite_stairs_lv3_stonecutter"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:compressed_granite_lv3"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_granite_lv3"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_granite_stairs_lv3",
+      "count": 1
+    }
+  }
+}

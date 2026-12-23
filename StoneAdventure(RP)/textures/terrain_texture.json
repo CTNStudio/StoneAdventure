@@ -67,6 +67,9 @@
     "stone_smithing_table": {
       "textures": "textures/blocks/stone_smithing_table"
     },
+    "stone_architectural_table": {
+      "textures": "textures/blocks/stone_architectural_table"
+    },
     "activated_stone_summoner": {
       "textures": "textures/blocks/stone_summoner/stone_summoner"
     },
@@ -114,6 +117,339 @@
     },
     "essence_crystal_side": {
       "textures": "textures/blocks/essence_crystal/essence_crystal_side"
+    },
+    "glowingobsidian": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian"
+    },
+    "compressed_cobblestone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/cobblestone/lv1"
+    },
+    "compressed_cobblestone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/cobblestone/lv2"
+    },
+    "compressed_cobblestone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/cobblestone/lv3"
+    },
+    "compressed_cobblestone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/cobblestone/lv4"
+    },
+    "compressed_cobblestone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/cobblestone/lv5"
+    },
+    "compressed_mossy_cobblestone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/mossy_cobblestone/lv1"
+    },
+    "compressed_mossy_cobblestone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/mossy_cobblestone/lv2"
+    },
+    "compressed_mossy_cobblestone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/mossy_cobblestone/lv3"
+    },
+    "compressed_mossy_cobblestone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/mossy_cobblestone/lv4"
+    },
+    "compressed_mossy_cobblestone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/mossy_cobblestone/lv5"
+    },
+    "compressed_stone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/stone/lv1"
+    },
+    "compressed_stone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/stone/lv2"
+    },
+    "compressed_stone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/stone/lv3"
+    },
+    "compressed_stone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/stone/lv4"
+    },
+    "compressed_stone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/stone/lv5"
+    },
+    "compressed_granite_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/granite/lv1"
+    },
+    "compressed_granite_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/granite/lv2"
+    },
+    "compressed_granite_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/granite/lv3"
+    },
+    "compressed_granite_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/granite/lv4"
+    },
+    "compressed_granite_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/granite/lv5"
+    },
+    "compressed_andesite_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/andesite/lv1"
+    },
+    "compressed_andesite_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/andesite/lv2"
+    },
+    "compressed_andesite_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/andesite/lv3"
+    },
+    "compressed_andesite_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/andesite/lv4"
+    },
+    "compressed_andesite_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/andesite/lv5"
+    },
+    "compressed_diorite_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/diorite/lv1"
+    },
+    "compressed_diorite_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/diorite/lv2"
+    },
+    "compressed_diorite_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/diorite/lv3"
+    },
+    "compressed_diorite_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/diorite/lv4"
+    },
+    "compressed_diorite_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/diorite/lv5"
+    },
+    "compressed_bedrock_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/bedrock/lv1"
+    },
+    "compressed_bedrock_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/bedrock/lv2"
+    },
+    "compressed_bedrock_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/bedrock/lv3"
+    },
+    "compressed_bedrock_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/bedrock/lv4"
+    },
+    "compressed_bedrock_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/bedrock/lv5"
+    },
+    "compressed_end_stone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/end_stone/lv1"
+    },
+    "compressed_end_stone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/end_stone/lv2"
+    },
+    "compressed_end_stone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/end_stone/lv3"
+    },
+    "compressed_end_stone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/end_stone/lv4"
+    },
+    "compressed_end_stone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/end_stone/lv5"
+    },
+    "compressed_obsidian_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/obsidian/lv1"
+    },
+    "compressed_obsidian_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/obsidian/lv2"
+    },
+    "compressed_obsidian_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/obsidian/lv3"
+    },
+    "compressed_obsidian_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/obsidian/lv4"
+    },
+    "compressed_obsidian_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/obsidian/lv5"
+    },
+    "compressed_glowingobsidian_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian/lv1"
+    },
+    "compressed_glowingobsidian_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian/lv2"
+    },
+    "compressed_glowingobsidian_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian/lv3"
+    },
+    "compressed_glowingobsidian_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian/lv4"
+    },
+    "compressed_glowingobsidian_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/glowingobsidian/lv5"
+    },
+    "compressed_crying_obsidian_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/crying_obsidian/lv1"
+    },
+    "compressed_crying_obsidian_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/crying_obsidian/lv2"
+    },
+    "compressed_crying_obsidian_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/crying_obsidian/lv3"
+    },
+    "compressed_crying_obsidian_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/crying_obsidian/lv4"
+    },
+    "compressed_crying_obsidian_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/crying_obsidian/lv5"
+    },
+    "compressed_prismarine_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/prismarine/lv1"
+    },
+    "compressed_prismarine_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/prismarine/lv2"
+    },
+    "compressed_prismarine_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/prismarine/lv3"
+    },
+    "compressed_prismarine_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/prismarine/lv4"
+    },
+    "compressed_prismarine_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/prismarine/lv5"
+    },
+    "compressed_dark_prismarine_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/dark_prismarine/lv1"
+    },
+    "compressed_dark_prismarine_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/dark_prismarine/lv2"
+    },
+    "compressed_dark_prismarine_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/dark_prismarine/lv3"
+    },
+    "compressed_dark_prismarine_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/dark_prismarine/lv4"
+    },
+    "compressed_dark_prismarine_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/dark_prismarine/lv5"
+    },
+    "compressed_netherrack_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/netherrack/lv1"
+    },
+    "compressed_netherrack_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/netherrack/lv2"
+    },
+    "compressed_netherrack_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/netherrack/lv3"
+    },
+    "compressed_netherrack_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/netherrack/lv4"
+    },
+    "compressed_netherrack_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/netherrack/lv5"
+    },
+    "compressed_glowstone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/glowstone/lv1"
+    },
+    "compressed_glowstone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/glowstone/lv2"
+    },
+    "compressed_glowstone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/glowstone/lv3"
+    },
+    "compressed_glowstone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/glowstone/lv4"
+    },
+    "compressed_glowstone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/glowstone/lv5"
+    },
+    "compressed_blackstone_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/blackstone/lv1"
+    },
+    "compressed_blackstone_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/blackstone/lv2"
+    },
+    "compressed_blackstone_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/blackstone/lv3"
+    },
+    "compressed_blackstone_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/blackstone/lv4"
+    },
+    "compressed_blackstone_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/blackstone/lv5"
+    },
+    "compressed_calcite_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/calcite/lv1"
+    },
+    "compressed_calcite_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/calcite/lv2"
+    },
+    "compressed_calcite_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/calcite/lv3"
+    },
+    "compressed_calcite_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/calcite/lv4"
+    },
+    "compressed_calcite_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/calcite/lv5"
+    },
+    "compressed_deepslate_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/deepslate/lv1"
+    },
+    "compressed_deepslate_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/deepslate/lv2"
+    },
+    "compressed_deepslate_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/deepslate/lv3"
+    },
+    "compressed_deepslate_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/deepslate/lv4"
+    },
+    "compressed_deepslate_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/deepslate/lv5"
+    },
+    "compressed_cobbled_deepslate_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/cobbled_deepslate/lv1"
+    },
+    "compressed_cobbled_deepslate_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/cobbled_deepslate/lv2"
+    },
+    "compressed_cobbled_deepslate_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/cobbled_deepslate/lv3"
+    },
+    "compressed_cobbled_deepslate_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/cobbled_deepslate/lv4"
+    },
+    "compressed_cobbled_deepslate_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/cobbled_deepslate/lv5"
+    },
+    "compressed_basalt_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/basalt/lv1"
+    },
+    "compressed_basalt_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/basalt/lv2"
+    },
+    "compressed_basalt_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/basalt/lv3"
+    },
+    "compressed_basalt_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/basalt/lv4"
+    },
+    "compressed_basalt_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/basalt/lv5"
+    },
+    "compressed_tuff_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/tuff/lv1"
+    },
+    "compressed_tuff_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/tuff/lv2"
+    },
+    "compressed_tuff_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/tuff/lv3"
+    },
+    "compressed_tuff_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/tuff/lv4"
+    },
+    "compressed_tuff_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/tuff/lv5"
+    },
+    "compressed_dripstone_block_lv1": {
+      "textures": "textures/blocks/compressed_stones/variants/dripstone_block/lv1"
+    },
+    "compressed_dripstone_block_lv2": {
+      "textures": "textures/blocks/compressed_stones/variants/dripstone_block/lv2"
+    },
+    "compressed_dripstone_block_lv3": {
+      "textures": "textures/blocks/compressed_stones/variants/dripstone_block/lv3"
+    },
+    "compressed_dripstone_block_lv4": {
+      "textures": "textures/blocks/compressed_stones/variants/dripstone_block/lv4"
+    },
+    "compressed_dripstone_block_lv5": {
+      "textures": "textures/blocks/compressed_stones/variants/dripstone_block/lv5"
     }
   }
 }

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_mossy_cobblestone_stairs_lv4"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "A  ",
+      "AA ",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_mossy_cobblestone_lv4"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_mossy_cobblestone_lv4"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_mossy_cobblestone_stairs_lv4",
+      "count": 4
+    }
+  }
+}

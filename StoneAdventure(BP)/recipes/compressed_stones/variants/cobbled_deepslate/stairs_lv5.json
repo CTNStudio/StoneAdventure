@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_cobbled_deepslate_stairs_lv5"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "A  ",
+      "AA ",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:compressed_cobbled_deepslate_lv5"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:compressed_cobbled_deepslate_lv5"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_cobbled_deepslate_stairs_lv5",
+      "count": 4
+    }
+  }
+}

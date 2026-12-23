@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "stonecraft:compressed_glowingobsidian_lv1_packed"
+    },
+    "tags": [
+      "stone_architectural_table"
+    ],
+    "pattern": [
+      "AAA",
+      "AAA",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "stonecraft:glowingobsidian"
+      }
+    },
+    "unlock": [
+      {
+        "item": "stonecraft:glowingobsidian"
+      },
+      {
+        "item": "stonecraft:compressed_glowingobsidian_lv1"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:compressed_glowingobsidian_lv1",
+      "count": 1
+    }
+  }
+}
