@@ -422,6 +422,7 @@ stonecraft.item.stone_heart=石心
 stonecraft.item.septem_seal_stone=七兆印石
 stonecraft.item.sculk_veined_cross=幽纹血十字
 stonecraft.item.abyss_eye=深渊之眼
+stonecraft.item.sky_gaze_test=千目悬空测试之眼
 stonecraft.item.trail_compass=寻迹罗盘
 
 item.spawn_egg.entity.stonecraft:stone_guard.name=石头守卫刷怪蛋

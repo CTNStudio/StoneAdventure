@@ -1,10 +1,11 @@
 import { world, system } from "@minecraft/server";
 import { percentOf, protectionOf, setPercent } from "../petrification/petrify.js";
-import { drawSonicLine, gazeRingCenters, spawnGazeFinish, spawnGazeVolley } from "./abyss_eye_skygaze.js";
+import { drawSonicLine, spawnGazeFinish } from "./abyss_eye_skygaze.js";
+import { clearSkyGaze, startFinaleEyes, startSkyGaze, tickFinaleEyes } from "./sky_gaze_controller.js";
 
 const bossType = "stonecraft:abyss_eye";
 const addTypes = new Set(["stonecraft:abyss_beast", "stonecraft:abyss_worm"]);
-const excludedTypes = new Set([bossType, "stonecraft:sky_gaze_beam", "stonecraft:sky_gaze_eye_plane", ...addTypes]);
+const excludedTypes = new Set([bossType, "stonecraft:sky_gaze_controller", "stonecraft:sky_gaze_beam", "stonecraft:sky_gaze_eye_plane", ...addTypes]);
 const phaseKey = "stonecraft:abyss_phase2";
 
 const sound = {
@@ -19,6 +20,7 @@ const sound = {
 
 const soul = "minecraft:sculk_soul";
 const sonic = "minecraft:sonic_explosion";
+const explosionManual = "minecraft:explosion_manual";
 const abyssSoul = "stonecraft:abyss_soul";
 const darkSoul = "stonecraft:abyss_soul_dark";
 const passableBlocks = new Set([
@@ -364,95 +366,9 @@ function startSkill(st, id) {
   setAnchor(st);
 }
 
-function spawnVolleyBeams(st, volley) {
-  const dimension = st.boss.dimension;
-  volley.beams = [];
-  volley.beamRots = [];
-  for (const eye of gazeRingCenters({ x: volley.x, y: volley.y, z: volley.z }, volley.elevation, volley.offset)) {
-    const dx = volley.x - eye.x;
-    const dy = volley.y - eye.y;
-    const dz = volley.z - eye.z;
-    let entity;
-    try {
-      entity = dimension.spawnEntity("stonecraft:sky_gaze_beam", { x: eye.x + dx * 0.5, y: eye.y + dy * 0.5, z: eye.z + dz * 0.5 });
-    } catch (error) {
-      if (!isUnloadedError(error)) throw error;
-      continue;
-    }
-    const rotation = {
-      x: (-Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI,
-      y: (Math.atan2(-dx, dz) * 180) / Math.PI,
-    };
-    const rootRotation = { x: 0, y: rotation.y }; // 根节点俯仰在生成后数秒会回正；只留 yaw，俯仰全交给属性动画
-    entity.setRotation(rootRotation);
-    entity.teleport(entity.location, { rotation: rootRotation });
-    entity.setProperty("stonecraft:gaze_pitch", rotation.x);
-    volley.beams.push(entity);
-    volley.beamRots.push(rootRotation);
-  }
-}
-
-function spawnGazeEyeEntities(st, volley) {
-  const dimension = st.boss.dimension;
-  volley.eyes = [];
-  volley.eyeRots = [];
-  for (const eye of gazeRingCenters({ x: volley.x, y: volley.y, z: volley.z }, volley.elevation, volley.offset)) {
-    const dx = volley.x - eye.x;
-    const dy = volley.y - eye.y;
-    const dz = volley.z - eye.z;
-    let entity;
-    try {
-      entity = dimension.spawnEntity("stonecraft:sky_gaze_eye_plane", eye);
-    } catch (error) {
-      if (!isUnloadedError(error)) throw error;
-      continue;
-    }
-    const rotation = {
-      x: (-Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI,
-      y: (Math.atan2(-dx, dz) * 180) / Math.PI,
-    };
-    const rootRotation = { x: 0, y: rotation.y };
-    entity.setRotation(rootRotation);
-    entity.teleport(eye, { rotation: rootRotation });
-    entity.setProperty("stonecraft:gaze_pitch", rotation.x);
-    volley.eyes.push(entity);
-    volley.eyeRots.push(rootRotation);
-  }
-}
-
-function applyVolleyRotations(volley) {
-  for (let i = 0; i < (volley.eyes?.length ?? 0); i++) {
-    const entity = volley.eyes[i];
-    if (entity.isValid !== false) entity.setRotation(volley.eyeRots[i]);
-  }
-  for (let i = 0; i < (volley.beams?.length ?? 0); i++) {
-    const entity = volley.beams[i];
-    if (entity.isValid !== false) entity.setRotation(volley.beamRots[i]);
-  }
-}
-
-function clearVolleyEyes(volley) {
-  if (!volley?.eyes) return;
-  for (const entity of volley.eyes) {
-    if (entity.isValid !== false) entity.remove();
-  }
-  volley.eyes = [];
-}
-
-function clearVolleyBeams(volley) {
-  if (!volley?.beams) return;
-  for (const entity of volley.beams) {
-    if (entity.isValid !== false) entity.remove();
-  }
-  volley.beams = [];
-}
-
 function clearAllBeams(st) {
-  if (!st?.gaze) return;
-  for (const volley of st.gaze) {
-    clearVolleyBeams(volley);
-    clearVolleyEyes(volley);
-  }
+  if (st?.boss?.id) clearSkyGaze(st.boss.id);
+  if (st) st.gaze = [];
 }
 
 function endSkill(st) {
@@ -507,7 +423,7 @@ function damageInCylinder(st, cx, cy, cz, radius, halfHeight, amount, effectId, 
 
 // ---------- 千目悬空 / 千目轮转 ----------
 
-function lockGazeVolley(st, target, wave, offsetRad) {
+function startGazeWave(st, target, wave, offsetRad, phaseTwo) {
   const boss = st.boss;
   const dimension = boss.dimension;
   let x;
@@ -519,7 +435,7 @@ function lockGazeVolley(st, target, wave, offsetRad) {
     y = target.location.y + heightOf(target) * 0.55;
     z = target.location.z;
     elevation = gazeElevation(gazeClearance(boss, target));
-  } else if (wave > 0) {
+  } else if (wave > 0 && st.gaze[wave - 1]) {
     const previous = st.gaze[wave - 1];
     x = previous.x;
     y = previous.y;
@@ -534,17 +450,13 @@ function lockGazeVolley(st, target, wave, offsetRad) {
   const volley = { x, y, z, elevation, offset: offsetRad };
   st.gaze[wave] = volley;
   play(dimension, sound.charge, boss.location, 2.2, 0.55);
-  volley.eyes = [];
-  volley.beams = [];
-  spawnGazeEyeEntities(st, volley);
-  spawnGazeVolley(dimension, { x, y, z }, elevation, offsetRad);
+  startSkyGaze(dimension, { x, y, z }, elevation, offsetRad, phaseTwo, `${boss.id}#${wave}`);
 }
 
 function tickGazeVolley(st, local, volley, phaseTwo) {
   const boss = st.boss;
   const dimension = boss.dimension;
   const { x, y, z } = volley;
-  applyVolleyRotations(volley);
   if (local === 47) play(dimension, sound.boom, boss.location, 2.4, 0.65);
   if (local >= 54 && local < 109 && (local - 54) % 12 === 0) {
     damageInCylinder(st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5, 4, "darkness", 100, 0);
@@ -558,9 +470,6 @@ function tickGazeVolley(st, local, volley, phaseTwo) {
     if (phaseTwo) particle(dimension, sonic, x, y, z);
     play(dimension, sound.boom, { x, y, z }, phaseTwo ? 2.2 : 2.0, 0.5);
   }
-  if (local === 47) spawnVolleyBeams(st, volley);
-  if (local === 109) clearVolleyBeams(volley);
-  if (local === 127) clearVolleyEyes(volley);
   if (local >= 109 && local < 128) {
     spawnGazeFinish(dimension, { x, y, z }, local - 109);
   }
@@ -570,13 +479,13 @@ function startGaze(st, target) {
   startSkill(st, skill.gaze);
   st.cooldown.gaze = 240;
   st.gaze = [];
-  lockGazeVolley(st, target, 0, 0);
+  startGazeWave(st, target, 0, 0, false);
 }
 
 function tickGaze(st, elapsed) {
   if (elapsed === 28) {
     const target = findTarget(st);
-    lockGazeVolley(st, target, 1, (22.5 * Math.PI) / 180);
+    startGazeWave(st, target, 1, (22.5 * Math.PI) / 180, false);
   }
   if (elapsed < 128) tickGazeVolley(st, elapsed, st.gaze[0], false);
   const secondLocal = elapsed - 28;
@@ -588,14 +497,14 @@ function startP2Gaze(st, target) {
   startSkill(st, skill.p2Gaze);
   st.cooldown.p2Gaze = 260;
   st.gaze = [];
-  lockGazeVolley(st, target, 0, 0);
+  startGazeWave(st, target, 0, 0, true);
 }
 
 function tickP2Gaze(st, elapsed) {
   for (let w = 1; w < 3; w++) {
     if (elapsed === w * 20) {
       const target = findTarget(st);
-      lockGazeVolley(st, target, w, (w * 22.5 * Math.PI) / 180);
+      startGazeWave(st, target, w, (w * 22.5 * Math.PI) / 180, true);
     }
   }
   for (let w = 0; w < 3; w++) {
@@ -741,8 +650,7 @@ function tickVolley(st, elapsed) {
   const dimension = boss.dimension;
   if (elapsed % 2 === 0) burst(dimension, soul, boss.location.x, boss.location.y + 1.2, boss.location.z, 6, 0.6, 0.4, 0.6);
   if (elapsed + 1 < 16) return;
-  const volleyGround = groundBelow(dimension, boss.location.x, boss.location.z, boss.location.y + 1, 10);
-  const originY = (Number.isFinite(volleyGround) ? volleyGround : boss.location.y) + 1.2;
+  const originY = boss.location.y + 1.2;
   for (let k = 0; k < 12; k++) {
     const theta = (2 * Math.PI * k) / 12;
     const dx = Math.cos(theta);
@@ -873,14 +781,14 @@ function tickDecoy(st) {
     addEffect(victim, "darkness", 80, 0);
   }
   burst(dimension, soul, decoy.x, decoy.y + 1.0, decoy.z, 50, 1.8, 1.0, 1.8);
-  burst(dimension, sonic, decoy.x, decoy.y + 0.8, decoy.z, 2, 1.0, 0.2, 1.0);
+  burst(dimension, explosionManual, decoy.x, decoy.y + 0.8, decoy.z, 2, 1.0, 0.2, 1.0);
   play(dimension, sound.boom, decoy, 1.8, 0.55);
 }
 
 // ---------- 幽匿呼唤 / 深渊兽潮 ----------
 
 function spawnAdd(st, typeId, location, target) {
-  const entity = st.boss.dimension.spawnEntity(typeId, location);
+  const entity = st.boss.dimension.spawnEntity(typeId, location, { initialPersistence: true });
   if (target && target.isValid !== false) entity.setDynamicProperty("stonecraft:abyss_target", target.id);
   entity.setRotation({ x: 0, y: Math.random() * 360 });
   return entity;
@@ -948,6 +856,7 @@ function startFinale(st) {
   startSkill(st, skill.finale);
   st.cooldown.finale = 900;
   st.finale = { baseY: st.anchor.y, eyeAngle: 0, strikes: [], serial: 0 };
+  startFinaleEyes(st.boss.dimension, st.anchor, st.boss.id);
   play(st.boss.dimension, sound.roar, st.boss.location, 2.0, 0.6);
 }
 
@@ -966,6 +875,7 @@ function tickFinale(st, elapsed) {
   const finale = st.finale;
   st.lift = Math.min(1.5, (elapsed + 1) * 0.04);
   finale.eyeAngle = elapsed * 0.012;
+  tickFinaleEyes(elapsed, boss.id);
   for (let k = 0; k < 8; k++) {
     const pos = finaleEyePos(st, k);
     burst(dimension, soul, pos.x, pos.y, pos.z, 3, 0.25, 0.25, 0.25);
@@ -1088,7 +998,7 @@ function triggerRift(st, wave) {
     addEffect(victim, "slowness", 80, 1);
   }
   particle(dimension, sonic, cx, cy + 1, cz);
-  particle(dimension, sonic, cx, cy + 0.5, cz);
+  particle(dimension, explosionManual, cx, cy + 0.5, cz);
   play(dimension, sound.boom, { x: cx, y: cy, z: cz }, 2.4, 0.7);
 }
 
@@ -1175,7 +1085,7 @@ function tickP2Singularity(st, elapsed) {
     burst(dimension, soul, sing.x, sing.y + 1, sing.z, 90, 2.2, 1.2, 2.2);
     burst(dimension, darkSoul, sing.x, sing.y + 1, sing.z, 60, 2.0, 1.0, 2.0);
     burst(dimension, "stonecraft:sky_gaze_laser_shell", sing.x, sing.y + 1, sing.z, 40, 2.0, 1.0, 2.0);
-    burst(dimension, sonic, sing.x, sing.y + 0.8, sing.z, 4, 1.2, 0.4, 1.2);
+    burst(dimension, explosionManual, sing.x, sing.y + 0.8, sing.z, 4, 1.2, 0.4, 1.2);
     play(dimension, sound.boom, { x: sing.x, y: sing.y, z: sing.z }, 2.6, 0.45);
     drawGroundRing(st, sing.x, sing.z, sing.y, 6.5, darkSoul, 48);
   }
@@ -1308,8 +1218,7 @@ function spawnStormWave(st, wave) {
   const storm = st.storm;
   const originX = st.anchor.x;
   const originZ = st.anchor.z;
-  const stormGround = groundBelow(boss.dimension, originX, originZ, storm.baseY + 1, 12);
-  const originY = (Number.isFinite(stormGround) ? stormGround : storm.baseY) + 1.2;
+  const originY = storm.baseY + 1.2;
   const base = storm.angle + wave * 0.31;
   for (let k = 0; k < 10; k++) {
     const theta = base + (2 * Math.PI * k) / 10;
@@ -1443,7 +1352,7 @@ function enterPhaseTwo(st) {
   play(dimension, sound.roar, boss.location, 3.0, 0.55);
   burst(dimension, soul, boss.location.x, boss.location.y + 1.2, boss.location.z, 120, 3.2, 2.0, 3.2);
   burst(dimension, sonic, boss.location.x, boss.location.y + 1.0, boss.location.z, 3, 1.5, 0.8, 1.5);
-  burst(dimension, sonic, boss.location.x, boss.location.y + 1.0, boss.location.z, 6, 1.6, 1.0, 1.6);
+  burst(dimension, explosionManual, boss.location.x, boss.location.y + 1.0, boss.location.z, 6, 1.6, 1.0, 1.6);
 }
 
 function restorePhaseTwo(st) {
@@ -1498,7 +1407,7 @@ function tickBoss(st) {
   const distSqr = dx * dx + dy * dy + dz * dz;
   if (distSqr > 100) st.kiteTicks++;
   else st.kiteTicks = 0;
-  if (st.meleeCooldown <= 0 && distSqr <= 36.6) {
+  if (st.meleeCooldown <= 0 && distSqr <= 36.6 && hasLineOfSight(boss, target)) {
     target.applyDamage(16, { cause: "entityAttack", damagingEntity: boss });
     st.meleeCooldown = 20;
   }

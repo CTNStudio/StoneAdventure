@@ -408,6 +408,9 @@
     "stonecraft.abyss_eye": {
       "textures": "textures/items/treasures/abyss_eye"
     },
+    "stonecraft.sky_gaze_test": {
+      "textures": "textures/items/treasures/abyss_eye"
+    },
     "stonecraft.stone_encyclopedia": {
       "textures": "textures/items/stone_encyclopedia"
     },

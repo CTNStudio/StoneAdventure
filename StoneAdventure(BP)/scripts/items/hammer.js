@@ -44,22 +44,6 @@ const SKIPPED_BLOCKS = new Set([
     "stonecraft:stone_smithing_table"
 ]);
 
-// 模组镐类方块（231 个）里只有这三种矿石不是掉自身；按战利品表规则：需钻石/下界合金级，且吃时运
-const ESSENCE_ORE_DROP = "stonecraft:raw_stone_essence";
-const ESSENCE_ORE_IDS = new Set([
-    "stonecraft:stone_essence_ore",
-    "stonecraft:cobblestone_essence_ore",
-    "stonecraft:deepslate_stone_essence_ore"
-]);
-const ESSENCE_ORE_TIER_TAGS = ["minecraft:diamond_tier", "minecraft:netherite_tier"];
-
-// 矿石战利品表里的时运池：时运等级 -> [额外数量, 权重]
-const FORTUNE_POOLS = {
-    1: [[1, 33], [0, 67]],
-    2: [[1, 25], [2, 25], [0, 50]],
-    3: [[1, 20], [2, 20], [3, 20], [0, 40]]
-};
-
 function isHammer(item) {
     if (!item) return false;
     try {
@@ -75,23 +59,6 @@ function getMainhand(player) {
         return equippable?.getEquipment(EquipmentSlot.Mainhand);
     } catch {
         return undefined;
-    }
-}
-
-function getItemTags(item) {
-    try {
-        return item.getTags();
-    } catch {
-        return [];
-    }
-}
-
-function getFortuneLevel(item) {
-    try {
-        const enchantable = item.getComponent("minecraft:enchantable");
-        return enchantable?.getEnchantment("fortune")?.level ?? 0;
-    } catch {
-        return 0;
     }
 }
 
@@ -120,27 +87,7 @@ function spawnDrop(dimension, block, itemStack) {
     });
 }
 
-function rollFortuneBonus(level) {
-    const pool = FORTUNE_POOLS[level];
-    if (!pool) return 0;
-    const total = pool.reduce((sum, [, weight]) => sum + weight, 0);
-    let roll = Math.random() * total;
-    for (const [amount, weight] of pool) {
-        roll -= weight;
-        if (roll < 0) return amount;
-    }
-    return 0;
-}
-
-function getModdedDrop(block, hammer) {
-    if (ESSENCE_ORE_IDS.has(block.typeId)) {
-        const tags = getItemTags(hammer);
-        if (!ESSENCE_ORE_TIER_TAGS.some((tag) => tags.includes(tag))) return undefined;
-        const count = 1 + rollFortuneBonus(getFortuneLevel(hammer));
-        return new ItemStack(ESSENCE_ORE_DROP, count);
-    }
-
-    // 其余模组镐类方块均掉自身（与原版战利品表一致）
+function getSelfDrop(block) {
     try {
         return block.getItemStack(1, true) ?? new ItemStack(block.typeId, 1);
     } catch {
@@ -148,23 +95,47 @@ function getModdedDrop(block, hammer) {
     }
 }
 
-function breakBlock(dimension, block, player, hammer, creative) {
-    if (!canBreak(block)) return false;
-
-    if (block.typeId.startsWith("stonecraft:")) {
-        // 模组方块战利品表带 match_tool 条件，setblock destroy 没有工具上下文触发不了，这里按表结算
-        if (!creative) spawnDrop(dimension, block, getModdedDrop(block, hammer));
-        block.setType("minecraft:air");
-        return true;
-    }
-
-    // 原版方块交给 destroy 模式按战利品表掉落（石头掉圆石）
+// 用原版 /loot 的 mine 来源结算方块自己的战利品表：以玩家主手锤子为工具上下文，
+// 模组方块战利品表里的 match_tool 条件、附魔加成都由原版处理；方块没有战利品表时命令会失败
+function spawnLootFromTable(dimension, block, player) {
     const { x, y, z } = block.location;
     try {
-        dimension.runCommand(`setblock ${x} ${y} ${z} minecraft:air ${creative ? "replace" : "destroy"}`);
+        dimension.runCommand(
+            `execute as "${player.name}" run loot spawn ${x} ${y} ${z} mine ${x} ${y} ${z} mainhand`
+        );
+        return true;
     } catch {
-        block.setType("minecraft:air");
+        return false;
     }
+}
+
+function destroyVanillaBlock(dimension, block) {
+    const { x, y, z } = block.location;
+    try {
+        dimension.runCommand(`setblock ${x} ${y} ${z} minecraft:air destroy`);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function breakBlock(dimension, block, player, creative) {
+    if (!canBreak(block)) return false;
+
+    if (!creative) {
+        if (spawnLootFromTable(dimension, block, player)) {
+            block.setType("minecraft:air");
+            return true;
+        }
+
+        // 战利品表结算失败：原版方块退回 destroy，模组方块（无战利品表）退回掉自身
+        if (block.typeId.startsWith("minecraft:") && destroyVanillaBlock(dimension, block)) {
+            return true;
+        }
+        spawnDrop(dimension, block, getSelfDrop(block));
+    }
+
+    block.setType("minecraft:air");
     return true;
 }
 
@@ -196,7 +167,7 @@ world.beforeEvents.playerBreakBlock.subscribe((event) => {
                         y: origin.y + dy,
                         z: origin.z + dz
                     });
-                    if (target && breakBlock(dimension, target, player, hammer, creative)) extraBroken++;
+                    if (target && breakBlock(dimension, target, player, creative)) extraBroken++;
                 }
             }
         }
