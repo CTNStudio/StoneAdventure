@@ -383,11 +383,12 @@ function spawnVolleyBeams(st, volley) {
       x: (-Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI,
       y: (Math.atan2(-dx, dz) * 180) / Math.PI,
     };
-    entity.setRotation(rotation);
-    entity.teleport(entity.location, { rotation });
-    entity.setProperty("stonecraft:gaze_pitch", rotation.x); // 非 actor 的 query.body_x_rotation 恒为 0，俯仰改由同步属性驱动骨骼
+    const rootRotation = { x: 0, y: rotation.y }; // 根节点俯仰在生成后数秒会回正；只留 yaw，俯仰全交给属性动画
+    entity.setRotation(rootRotation);
+    entity.teleport(entity.location, { rotation: rootRotation });
+    entity.setProperty("stonecraft:gaze_pitch", rotation.x);
     volley.beams.push(entity);
-    volley.beamRots.push(rotation);
+    volley.beamRots.push(rootRotation);
   }
 }
 
@@ -410,11 +411,12 @@ function spawnGazeEyeEntities(st, volley) {
       x: (-Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI,
       y: (Math.atan2(-dx, dz) * 180) / Math.PI,
     };
-    entity.setRotation(rotation);
-    entity.teleport(eye, { rotation });
-    entity.setProperty("stonecraft:gaze_pitch", rotation.x); // 同上：眼球前脸必须真正俯向圈心
+    const rootRotation = { x: 0, y: rotation.y };
+    entity.setRotation(rootRotation);
+    entity.teleport(eye, { rotation: rootRotation });
+    entity.setProperty("stonecraft:gaze_pitch", rotation.x);
     volley.eyes.push(entity);
-    volley.eyeRots.push(rotation);
+    volley.eyeRots.push(rootRotation);
   }
 }
 

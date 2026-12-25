@@ -1,5 +1,6 @@
 ﻿import { world } from "@minecraft/server";
 import { displayMessage, messageChannels } from "../messageManager.js";
+import { setPercent, percentOf } from "../petrification/petrify.js";
 //食物效果
 const NEGATIVE_EFFECTS = [
     "slowness", "mining_fatigue", "instant_damage", "nausea", "blindness",
@@ -28,7 +29,10 @@ world.afterEvents.itemCompleteUse.subscribe((event) => {
     const itemId = event.itemStack.typeId;
 
     switch (itemId) {
-        case "stonecraft:stone_apple": clearEffect(player, 'bad'); break;
+        case "stonecraft:stone_apple": 
+            clearEffect(player, 'bad');
+            setPercent(player, percentOf(player) - 10);
+            break;
         case "stonecraft:stone_bread": player.addEffect("resistance", 1000); break;
         case "stonecraft:stone_potato": player.addEffect("speed", 300, { amplifier: 0 }); break;
         case "stonecraft:stone_carrot": player.addEffect("night_vision", 300, { amplifier: 0 }); break;
