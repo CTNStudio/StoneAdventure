@@ -372,7 +372,6 @@ function spawnVolleyBeams(st, volley) {
     const dx = volley.x - eye.x;
     const dy = volley.y - eye.y;
     const dz = volley.z - eye.z;
-    const len = Math.hypot(dx, dy, dz) || 1;
     let entity;
     try {
       entity = dimension.spawnEntity("stonecraft:sky_gaze_beam", { x: eye.x + dx * 0.5, y: eye.y + dy * 0.5, z: eye.z + dz * 0.5 });
@@ -386,8 +385,7 @@ function spawnVolleyBeams(st, volley) {
     };
     entity.setRotation(rotation);
     entity.teleport(entity.location, { rotation });
-    const bucket = Math.max(0, Math.min(10, Math.round((len / 8 - 0.5) / 0.05)));
-    entity.triggerEvent("stonecraft:beam_scale_" + bucket);
+    entity.setProperty("stonecraft:gaze_pitch", rotation.x); // 非 actor 的 query.body_x_rotation 恒为 0，俯仰改由同步属性驱动骨骼
     volley.beams.push(entity);
     volley.beamRots.push(rotation);
   }
@@ -414,6 +412,7 @@ function spawnGazeEyeEntities(st, volley) {
     };
     entity.setRotation(rotation);
     entity.teleport(eye, { rotation });
+    entity.setProperty("stonecraft:gaze_pitch", rotation.x); // 同上：眼球前脸必须真正俯向圈心
     volley.eyes.push(entity);
     volley.eyeRots.push(rotation);
   }

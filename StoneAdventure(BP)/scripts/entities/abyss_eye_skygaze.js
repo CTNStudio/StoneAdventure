@@ -16,12 +16,12 @@ function safeParticle(dimension, id, location, molang) {
   }
 }
 
-/** 一圈巨眼的实际眼球中心：由 JE SaFxSkyGaze 的摆放公式换算而来，偏移角对应「双瞳 / 三叠」错开的那一圈。 */
+/** 一圈巨眼的眼球前脸中心：JE SaFxSkyGaze 以命中点为原点、朝眼方向排布；前脸到命中点固定 7.96 格（IMPACT_Z=-6 → 前脸 z≈1.96）。 */
 export function gazeRingCenters(center, elevationRad, angleOffsetRad) {
   const cosE = Math.cos(elevationRad);
   const sinE = Math.sin(elevationRad);
-  const ringRadius = 2.6 * cosE + 6.5 * sinE; // 水平环半径，12°~30° 时约 3.9~5.5 格
-  const height = 9.4 * sinE; // 眼球高出圈心，随净空仰角抬升
+  const ringRadius = 7.96 * cosE; // 12°~30° 时约 6.9~7.8 格
+  const height = 7.96 * sinE; // 眼高随净空仰角抬升，约 1.65~3.98 格
   const centers = [];
   for (let k = 0; k < 8; k++) {
     const theta = (k + 0.5) * Math.PI * 0.25 + angleOffsetRad;

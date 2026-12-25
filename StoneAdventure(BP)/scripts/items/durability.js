@@ -33,7 +33,7 @@ function getBreakCost(item) {
     }
 }
 
-function damageItem(player, item, amount) {
+export function damageItem(player, item, amount) {
     if (!item) return;
 
     if (player.getGameMode() === GameMode.Creative) return;

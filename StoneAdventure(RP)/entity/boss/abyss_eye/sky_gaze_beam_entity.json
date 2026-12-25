@@ -17,14 +17,15 @@
       ],
       "animations": {
         "rings": "animation.sky_gaze_beam.rings",
-        "spiral": "animation.sky_gaze_beam.spiral",
-        "tilt": "animation.sky_gaze_beam.tilt"
+        "orient": "animation.sky_gaze_beam.orient"
       },
       "scripts": {
+        "pre_animation": [
+          "variable.gaze_pitch = query.property('stonecraft:gaze_pitch');"
+        ],
         "animate": [
           "rings",
-          "spiral",
-          "tilt"
+          "orient"
         ]
       }
     }

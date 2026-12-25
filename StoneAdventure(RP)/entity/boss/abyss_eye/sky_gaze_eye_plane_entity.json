@@ -17,12 +17,15 @@
       ],
       "animations": {
         "life": "animation.sky_gaze_eye.life",
-        "tilt": "animation.sky_gaze_eye.tilt"
+        "orient": "animation.sky_gaze_eye.orient"
       },
       "scripts": {
+        "pre_animation": [
+          "variable.gaze_pitch = query.property('stonecraft:gaze_pitch');"
+        ],
         "animate": [
           "life",
-          "tilt"
+          "orient"
         ]
       }
     }

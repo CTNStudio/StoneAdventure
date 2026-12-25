@@ -4,7 +4,18 @@
     "description": {
       "identifier": "stonecraft:sky_gaze_eye_plane",
       "is_spawnable": false,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "stonecraft:gaze_pitch": {
+          "type": "float",
+          "range": [
+            -90.0,
+            90.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:type_family": {
@@ -38,6 +49,9 @@
       },
       "minecraft:knockback_resistance": {
         "value": 1.0
+      },
+      "minecraft:scale": {
+        "value": 1.25
       }
     }
   }
