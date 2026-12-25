@@ -76,6 +76,7 @@
           "minecraft:is_tool",
           "minecraft:netherite_tier",
           "stonecraft:custom_tool",
+          "stonecraft:is_hammer",
           "forge_hammer"
         ]
       }

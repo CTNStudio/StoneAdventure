@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "stonecraft:sky_gaze_beam",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sky_gaze_beam"
+      },
+      "geometry": {
+        "default": "geometry.sky_gaze_beam"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "rings": "animation.sky_gaze_beam.rings",
+        "spiral": "animation.sky_gaze_beam.spiral",
+        "tilt": "animation.sky_gaze_beam.tilt"
+      },
+      "scripts": {
+        "animate": [
+          "rings",
+          "spiral",
+          "tilt"
+        ]
+      }
+    }
+  }
+}

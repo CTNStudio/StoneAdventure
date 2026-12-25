@@ -6,12 +6,31 @@
       "menu_category": {
         "category": "construction"
       },
-      "traits": {
-        "minecraft:connection": {
-          "enabled_states": [
-            "minecraft:cardinal_connections"
-          ]
-        }
+      "states": {
+        "stonecraft:wall_post": [
+          true,
+          false
+        ],
+        "stonecraft:wall_north": [
+          "none",
+          "short",
+          "tall"
+        ],
+        "stonecraft:wall_south": [
+          "none",
+          "short",
+          "tall"
+        ],
+        "stonecraft:wall_east": [
+          "none",
+          "short",
+          "tall"
+        ],
+        "stonecraft:wall_west": [
+          "none",
+          "short",
+          "tall"
+        ]
       }
     },
     "components": {
@@ -45,11 +64,19 @@
       "minecraft:geometry": {
         "identifier": "geometry.stonecraft_compressed_wall",
         "bone_visibility": {
-          "post": "true",
-          "arm_north": "q.block_state('minecraft:connection_north')",
-          "arm_south": "q.block_state('minecraft:connection_south')",
-          "arm_east": "q.block_state('minecraft:connection_east')",
-          "arm_west": "q.block_state('minecraft:connection_west')"
+          "post": "q.block_state('stonecraft:wall_post')",
+          "short_east": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_east') == 'short'",
+          "tall_east": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_east') == 'tall'",
+          "short_west": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_west') == 'short'",
+          "tall_west": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_west') == 'tall'",
+          "short_north": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'short'",
+          "tall_north": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'tall'",
+          "short_south": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_south') == 'short'",
+          "tall_south": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_south') == 'tall'",
+          "short_ew": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_east') == 'short' && q.block_state('stonecraft:wall_west') == 'short'",
+          "tall_ew": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_east') == 'tall' && q.block_state('stonecraft:wall_west') == 'tall'",
+          "short_ns": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'short' && q.block_state('stonecraft:wall_south') == 'short'",
+          "tall_ns": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'tall' && q.block_state('stonecraft:wall_south') == 'tall'"
         }
       },
       "minecraft:collision_box": [
@@ -86,11 +113,19 @@
             "render_method": "opaque"
           }
         }
+      },
+      "stonecraft:wall_connections": {},
+      "minecraft:tick": {
+        "looping": true,
+        "interval_range": [
+          8,
+          8
+        ]
       }
     },
     "permutations": [
       {
-        "condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -109,69 +144,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
-        "components": {
-          "minecraft:collision_box": [
-            {
-              "origin": [
-                -4,
-                0,
-                -4
-              ],
-              "size": [
-                8,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
-                -3,
-                0,
-                -8
-              ],
-              "size": [
-                6,
-                24,
-                8
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
-        "components": {
-          "minecraft:collision_box": [
-            {
-              "origin": [
-                -4,
-                0,
-                -4
-              ],
-              "size": [
-                8,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
-                0,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -197,24 +170,12 @@
                 24,
                 8
               ]
-            },
-            {
-              "origin": [
-                0,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
             }
           ]
         }
       },
       {
-        "condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -245,7 +206,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -288,7 +249,7 @@
         }
       },
       {
-        "condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -313,6 +274,68 @@
                 8,
                 24,
                 6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') == 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -4,
+                0,
+                -4
+              ],
+              "size": [
+                8,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                -8
+              ],
+              "size": [
+                6,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') == 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -4,
+                0,
+                -4
+              ],
+              "size": [
+                8,
+                24,
+                8
               ]
             },
             {
@@ -326,12 +349,24 @@
                 24,
                 8
               ]
+            },
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
             }
           ]
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') == 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -356,18 +391,6 @@
                 6,
                 24,
                 8
-              ]
-            },
-            {
-              "origin": [
-                0,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
               ]
             },
             {
@@ -381,12 +404,24 @@
                 24,
                 8
               ]
+            },
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
             }
           ]
         }
       },
       {
-        "condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -417,93 +452,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
-        "components": {
-          "minecraft:collision_box": [
-            {
-              "origin": [
-                -4,
-                0,
-                -4
-              ],
-              "size": [
-                8,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
-                -3,
-                0,
-                -8
-              ],
-              "size": [
-                6,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
-                -8,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
-        "components": {
-          "minecraft:collision_box": [
-            {
-              "origin": [
-                -4,
-                0,
-                -4
-              ],
-              "size": [
-                8,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
-                0,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
-            },
-            {
-              "origin": [
-                -8,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -532,18 +481,6 @@
             },
             {
               "origin": [
-                0,
-                0,
-                -3
-              ],
-              "size": [
-                8,
-                24,
-                6
-              ]
-            },
-            {
-              "origin": [
                 -8,
                 0,
                 -3
@@ -558,7 +495,7 @@
         }
       },
       {
-        "condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -601,7 +538,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') == 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -656,7 +593,7 @@
         }
       },
       {
-        "condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -685,18 +622,6 @@
             },
             {
               "origin": [
-                -3,
-                0,
-                0
-              ],
-              "size": [
-                6,
-                24,
-                8
-              ]
-            },
-            {
-              "origin": [
                 -8,
                 0,
                 -3
@@ -711,7 +636,7 @@
         }
       },
       {
-        "condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') == 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
         "components": {
           "minecraft:collision_box": [
             {
@@ -752,6 +677,37 @@
             },
             {
               "origin": [
+                -8,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') == 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -4,
+                0,
+                -4
+              ],
+              "size": [
+                8,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
                 -3,
                 0,
                 0
@@ -760,6 +716,18 @@
                 6,
                 24,
                 8
+              ]
+            },
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
               ]
             },
             {
@@ -775,6 +743,400 @@
               ]
             }
           ]
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -4,
+                0,
+                -4
+              ],
+              "size": [
+                8,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                -8
+              ],
+              "size": [
+                6,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                0,
+                0
+              ],
+              "size": [
+                6,
+                24,
+                8
+              ]
+            },
+            {
+              "origin": [
+                0,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                0,
+                -3
+              ],
+              "size": [
+                8,
+                24,
+                6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -3,
+                0,
+                -8
+              ],
+              "size": [
+                6,
+                24,
+                16
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "!q.block_state('stonecraft:wall_post') && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -8,
+                0,
+                -3
+              ],
+              "size": [
+                16,
+                24,
+                6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -8
+            ],
+            "size": [
+              8,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_south') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -4
+            ],
+            "size": [
+              8,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -4
+            ],
+            "size": [
+              12,
+              16,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_east') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -4
+            ],
+            "size": [
+              12,
+              16,
+              8
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') == 'short' && q.block_state('stonecraft:wall_south') == 'short'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_east') == 'short' && q.block_state('stonecraft:wall_west') == 'short'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -3
+            ],
+            "size": [
+              16,
+              14,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') == 'tall' && q.block_state('stonecraft:wall_south') == 'tall'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -3,
+              0,
+              -8
+            ],
+            "size": [
+              6,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_east') == 'tall' && q.block_state('stonecraft:wall_west') == 'tall'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -3
+            ],
+            "size": [
+              16,
+              16,
+              6
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_east') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -8
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -4
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -4
+            ],
+            "size": [
+              12,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -4,
+              0,
+              -8
+            ],
+            "size": [
+              12,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              12,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_south') != 'none' && q.block_state('stonecraft:wall_east') != 'none' && q.block_state('stonecraft:wall_west') != 'none'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -4
+            ],
+            "size": [
+              16,
+              16,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('stonecraft:wall_north') == 'short' && q.block_state('stonecraft:wall_south') == 'short' && q.block_state('stonecraft:wall_east') == 'short' && q.block_state('stonecraft:wall_west') == 'short'",
+        "components": {
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
         }
       }
     ]

@@ -7,19 +7,35 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/abyss_eye"
+        "default": "textures/entity/abyss_eye",
+        "phase2": "textures/entity/abyss_eye_phase2"
       },
       "geometry": {
-        "default": "geometry.abyss_eye"
+        "default": "geometry.abyss_eye",
+        "phase2": "geometry.abyss_eye_phase2"
       },
       "animations": {
-        "idle_anim": "animation.abyss_eye.idle",
-        "idle": "controller.animation.abyss_eye.idle"
+        "idle": "animation.abyss_eye.idle",
+        "idle_phase2": "animation.abyss_eye_phase2.idle"
       },
       "scripts": {
-        "animate": ["idle"]
+        "animate": [
+          {
+            "idle": "query.variant == 0"
+          },
+          {
+            "idle_phase2": "query.variant == 1"
+          }
+        ]
       },
-      "render_controllers": ["controller.render.default"],
+      "render_controllers": [
+        {
+          "controller.render.abyss_eye.phase1": "query.variant == 0"
+        },
+        {
+          "controller.render.abyss_eye.phase2": "query.variant == 1"
+        }
+      ],
       "spawn_egg": {
         "texture": "stonecraft.spawn_eggs",
         "texture_index": 24

@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "stonecraft:sky_gaze_eye_plane",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/sky_gaze_eye"
+      },
+      "geometry": {
+        "default": "geometry.sky_gaze_eye_plane"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "life": "animation.sky_gaze_eye.life",
+        "tilt": "animation.sky_gaze_eye.tilt"
+      },
+      "scripts": {
+        "animate": [
+          "life",
+          "tilt"
+        ]
+      }
+    }
+  }
+}

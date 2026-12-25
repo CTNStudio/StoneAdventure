@@ -109,7 +109,28 @@
             "render_method": "opaque"
           }
         }
-      }
+      },
+      "minecraft:support": {
+        "shape": "stair"
+      },
+      "minecraft:movable": {
+        "movement_type": "push_pull",
+        "sticky": "none"
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "obstruct_rain_accumulate_snow"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction",
+            "use_liquid_clipping": true
+          }
+        ]
+      },
+      "minecraft:light_dampening": 0
     },
     "permutations": [
       {

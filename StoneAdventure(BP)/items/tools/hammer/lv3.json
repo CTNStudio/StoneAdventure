@@ -73,6 +73,7 @@
           "minecraft:is_pickaxe",
           "minecraft:is_tool",
           "minecraft:netherite_tier",
+          "stonecraft:is_hammer",
           "stonecraft:custom_tool"
         ]
       }
