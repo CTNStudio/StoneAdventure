@@ -6,7 +6,6 @@ const eyeType = "stonecraft:sky_gaze_eye_plane";
 const beamType = "stonecraft:sky_gaze_beam";
 const dimensionIds = ["overworld", "nether", "the_end"];
 const instances = new Map();
-const finaleEffects = new Map();
 const testTimers = new Map();
 let testSerial = 0;
 
@@ -22,15 +21,6 @@ function removeEntities(instance) {
     if (beam.entity.isValid) beam.entity.remove();
   }
   if (instance.controller.isValid) instance.controller.remove();
-}
-
-function removeFinale(key) {
-  const finale = finaleEffects.get(key);
-  if (!finale) return;
-  finaleEffects.delete(key);
-  for (const eye of finale.eyes) {
-    if (eye.isValid) eye.remove();
-  }
 }
 
 function removeInstance(owner) {
@@ -50,12 +40,6 @@ function clearAll() {
   testTimers.clear();
   for (const instance of instances.values()) removeEntities(instance);
   instances.clear();
-  for (const finale of finaleEffects.values()) {
-    for (const eye of finale.eyes) {
-      if (eye.isValid) eye.remove();
-    }
-  }
-  finaleEffects.clear();
   for (const dimensionId of dimensionIds) {
     const dimension = world.getDimension(dimensionId);
     for (const type of [controllerType, eyeType, beamType]) {
@@ -132,46 +116,6 @@ export function startSkyGaze(dimension, center, elevation, offset, phaseTwo, own
   }, 1);
 }
 
-export function startFinaleEyes(dimension, anchor, owner) {
-  const key = `${owner}#finale`;
-  removeFinale(key);
-  const eyes = [];
-  for (let k = 0; k < 8; k++) {
-    const angle = (k * Math.PI) / 4;
-    const point = {
-      x: anchor.x + Math.cos(angle) * 10,
-      y: anchor.y + 5,
-      z: anchor.z + Math.sin(angle) * 10,
-    };
-    const rotation = aimRotation({ x: anchor.x, y: anchor.y + 1.2, z: anchor.z }, point);
-    const entity = dimension.spawnEntity(eyeType, point);
-    entity.setProperty("stonecraft:gaze_pitch", rotation.x);
-    entity.setRotation({ x: 0, y: rotation.y });
-    entity.teleport(point, { rotation: { x: 0, y: rotation.y } });
-    eyes.push(entity);
-  }
-  finaleEffects.set(key, { eyes, anchor, dimension });
-}
-
-export function tickFinaleEyes(elapsed, owner) {
-  const finale = finaleEffects.get(`${owner}#finale`);
-  if (!finale) return;
-  const angle0 = elapsed * 0.012;
-  for (let k = 0; k < finale.eyes.length; k++) {
-    const entity = finale.eyes[k];
-    if (!entity.isValid) continue;
-    const angle = angle0 + (k * Math.PI) / 4;
-    const point = {
-      x: finale.anchor.x + Math.cos(angle) * 10,
-      y: finale.anchor.y + 5,
-      z: finale.anchor.z + Math.sin(angle) * 10,
-    };
-    const rotation = aimRotation({ x: finale.anchor.x, y: finale.anchor.y + 1.2, z: finale.anchor.z }, point);
-    entity.teleport(point);
-    entity.setRotation({ x: 0, y: rotation.y });
-  }
-}
-
 export function clearSkyGaze(owner) {
   if (owner === undefined) {
     clearAll();
@@ -181,10 +125,6 @@ export function clearSkyGaze(owner) {
   const prefix = `${owner}#`;
   for (const key of [...instances.keys()]) {
     if (key.startsWith(prefix)) removeInstance(key);
-  }
-  removeFinale(`${owner}#finale`);
-  for (const key of [...finaleEffects.keys()]) {
-    if (key.startsWith(prefix)) removeFinale(key);
   }
 }
 
@@ -209,12 +149,12 @@ function castTestGaze(player) {
   const center = { x: player.location.x, y: player.location.y + 1.0, z: player.location.z };
   const elevation = gazeElevation(clearanceAbove(dimension, center));
   const owner = `item:${player.id}:${++testSerial}`;
-  dimension.playSound("mob.warden.sonic_charge", center, { volume: 2.2, pitch: 0.55 });
+  dimension.playSound("entity.abyss_eye.gaze_charge", center, { volume: 2.2, pitch: 1.0 });
   startSkyGaze(dimension, center, elevation, 0, false, owner);
   let local = 0;
   const timerId = system.runInterval(() => {
-    if (local === 47) dimension.playSound("mob.warden.sonic_boom", center, { volume: 2.4, pitch: 0.65 });
-    if (local === 109) dimension.playSound("mob.warden.sonic_boom", center, { volume: 2.0, pitch: 0.5 });
+    if (local === 47) dimension.playSound("entity.abyss_eye.gaze_fire", center, { volume: 2.4, pitch: 1.0 });
+    if (local === 109) dimension.playSound("entity.abyss_eye.gaze_burst", center, { volume: 2.0, pitch: 1.0 });
     if (local >= 109 && local < 128) spawnGazeFinish(dimension, center, local - 109);
     local++;
     if (local >= 128) {

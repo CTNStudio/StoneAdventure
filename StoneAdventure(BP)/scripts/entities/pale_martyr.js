@@ -29,10 +29,10 @@ const MIN_HP = 10;
 const MERGE_TICKS = 100;
 const MERGE_STEP = 2;
 const MERGE_PARTICLES = [
-  "minecraft:sculk_soul",
+  "stonecraft:sculk_soul",
   "minecraft:portal_directional",
   "minecraft:sculk_charge_particle",
-  "sculk_charge_pop_particle"
+  "minecraft:sculk_charge_pop_particle"
 ];
 
 const VIBRATION_RADIUS = 14;// 感知半径
@@ -349,7 +349,7 @@ function castPincer(boss) {
     for (const pos of points) {
       spawnMergeParticle(
         dimension,
-        "minecraft:sculk_soul",
+        "stonecraft:sculk_soul",
         { x: pos.x, y: pos.y + 0.6, z: pos.z },
         { x: 0, y: 1, z: 0 }
       );

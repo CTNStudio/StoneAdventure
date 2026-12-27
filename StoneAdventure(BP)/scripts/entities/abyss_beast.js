@@ -1,7 +1,10 @@
-import { world, system } from "@minecraft/server";
+import { world, system, MolangVariableMap } from "@minecraft/server";
 import { drawSonicLine } from "./abyss_eye_skygaze.js";
 
 const beastType = "stonecraft:abyss_beast";
+const soul = "stonecraft:sculk_soul";
+const sculkChargePop = "minecraft:sculk_charge_pop_particle";
+const explosionManual = "minecraft:explosion_manual";
 const states = new Map();
 const armorCauses = new Set(["entityAttack", "projectile", "entityExplosion", "blockExplosion", "contact", "fallingBlock", "thorns", "ramAttack", "piston"]);
 const abyssGround = new Set([
@@ -95,9 +98,38 @@ function burst(dimension, id, x, y, z, count, spreadX, spreadY, spreadZ) {
   }
 }
 
-function safeParticle(dimension, id, location) {
+let soulMolang;
+
+function soulVariables() {
+  if (!soulMolang) {
+    soulMolang = new MolangVariableMap();
+    soulMolang.setVector3("variable.direction", { x: 0, y: 1, z: 0 });
+  }
+  return soulMolang;
+}
+
+function randomDirectionMolang() {
+  const molang = new MolangVariableMap();
+  const y = Math.random() * 2 - 1;
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.sqrt(Math.max(0, 1 - y * y));
+  molang.setVector3("variable.direction", {
+    x: Math.cos(angle) * radius,
+    y,
+    z: Math.sin(angle) * radius,
+  });
+  return molang;
+}
+
+function safeParticle(dimension, id, location, molang) {
   try {
-    dimension.spawnParticle(id, location);
+    let variables = molang;
+    if (!variables) {
+      if (id === soul) variables = soulVariables();
+      else if (id === sculkChargePop) variables = randomDirectionMolang();
+    }
+    if (variables) dimension.spawnParticle(id, location, variables);
+    else dimension.spawnParticle(id, location);
   } catch (error) {
     if (error?.name !== "LocationInUnloadedChunkError" && !String(error?.message ?? error).includes("LocationInUnloadedChunkError")) throw error;
   }
@@ -134,12 +166,12 @@ function slamImpact(st) {
     if (victim.location.y + heightOf(victim) < oy - 6 || victim.location.y > oy + 9.5) continue;
     if (!hasLineOfSight(beast, victim)) continue;
     victim.applyDamage(9, { cause: "entityAttack", damagingEntity: beast });
-    if (isAlive(victim)) victim.addEffect("slowness", 120, { amplifier: 2, showParticles: false });
+    if (isAlive(victim)) victim.addEffect("slowness", 120, { amplifier: 2, showParticles: true });
     const length = Math.max(0.01, Math.hypot(dx, dz));
     victim.applyKnockback({ x: (dx / length) * 1.3, z: (dz / length) * 1.3 }, 0.6);
   }
-  burst(dimension, "minecraft:sculk_soul", ox, oy + 0.4, oz, 70, 3.4, 0.25, 3.4);
-  burst(dimension, "minecraft:sonic_explosion", ox, oy + 0.6, oz, 3, 1.6, 0.1, 1.6);
+  burst(dimension, soul, ox, oy + 0.4, oz, 70, 3.4, 0.25, 3.4);
+  burst(dimension, explosionManual, ox, oy + 0.6, oz, 3, 1.6, 0.1, 1.6);
   play(dimension, "mob.warden.attack_impact", beast.location, 2.0, 0.7);
   play(dimension, "block.sculk_catalyst.bloom", beast.location, 1.4, 0.6);
 }
@@ -158,8 +190,8 @@ function shriekBurst(st) {
     if (victim.location.y + heightOf(victim) < oy - 16 || victim.location.y > oy + 19.5) continue;
     victim.applyDamage(5, { cause: "magic" });
     if (isAlive(victim)) {
-      victim.addEffect("darkness", 220, { amplifier: 0, showParticles: false });
-      victim.addEffect("slowness", 100, { amplifier: 1, showParticles: false });
+      victim.addEffect("darkness", 220, { amplifier: 0, showParticles: true });
+      victim.addEffect("slowness", 100, { amplifier: 1, showParticles: true });
     }
     const ey = oy + 2.4;
     drawSonicLine(dimension, { x: ox, y: ey, z: oz }, { x: victim.location.x, y: centerY(victim), z: victim.location.z });
@@ -179,7 +211,7 @@ function sculkRegen(st) {
   });
   if (!block || !abyssGround.has(block.typeId)) return;
   health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + 4));
-  burst(beast.dimension, "minecraft:sculk_soul", beast.location.x, beast.location.y + 1.2, beast.location.z, 8, 0.5, 0.8, 0.5);
+  burst(beast.dimension, soul, beast.location.x, beast.location.y + 1.2, beast.location.z, 8, 0.5, 0.8, 0.5);
 }
 
 function beginSlam(st) {
@@ -188,7 +220,7 @@ function beginSlam(st) {
   st.slamCooldown = 160;
   st.skillFired = false;
   play(beast.dimension, "mob.warden.roar", beast.location, 1.6, 0.75);
-  burst(beast.dimension, "minecraft:sculk_soul", beast.location.x, beast.location.y + 2.6, beast.location.z, 18, 0.6, 0.4, 0.6);
+  burst(beast.dimension, sculkChargePop, beast.location.x, beast.location.y + 2.6, beast.location.z, 18, 0.6, 0.4, 0.6);
 }
 
 function beginShriek(st) {

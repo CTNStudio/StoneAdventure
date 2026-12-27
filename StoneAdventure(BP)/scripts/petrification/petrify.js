@@ -1,5 +1,6 @@
 import {
   EquipmentSlot,
+  GameMode,
   InputPermissionCategory,
   system,
   world
@@ -50,6 +51,8 @@ const UNPETRIFIED_SLOW_LIMIT = 50;
 
 // 被石珠石化的生物：id -> 实体，每 20 tick 补一次效果
 const petrifiedMobs = new Map();
+// 非玩家实体当前所处的石化阶段（0 无 / 1 手 / 2 腿 / 3 全身），只在阶段变化时做一次性清理
+const mobStages = new Map();
 
 // 长按 5 秒挣扎：石化值 -50，裂过一次后下次必成，30 秒冷却
 const STRUGGLE_TICKS = 100;
@@ -62,16 +65,13 @@ const WARD_WARN_TICKS = 600;
 // 石化粒子：越重越多，但上限和间隔都压住，别糊屏
 const PARTICLE_ID = "minecraft:basic_smoke_particle";
 
-const WARD_HUD_KEY = "stonecraft.petrify.ward";
-
 // 每个玩家上一次套上的效果，清空时只撤我们自己的
 const applied = new Map();
-const wardHud = new Set();
 const wardWarned = new Set();
 const holds = new Map();
 const doomBites = new Map();
-//减速阶段已经等过的 8 tick 轮数，按玩家 id
-const slowedTicks = new Map();
+// 自然累积计时（每 4 tick 推进一次），键为玩家 id
+const naturalTicks = new Map();
 
 export function maxProgress(entity) {
   const maxHealth = entity.getComponent("minecraft:health")?.effectiveMax ?? 20;
@@ -96,14 +96,25 @@ export function isHandPetrified(entity) {
 export function setPercent(entity, percent) {
   const clamped = Math.max(0, Math.min(FULL_PERCENT, Math.round(percent)));
   entity.setDynamicProperty(PROGRESS_KEY, Math.round((maxProgress(entity) * clamped) / FULL_PERCENT));
-  if (clamped < FULL_PERCENT) entity.setDynamicProperty(DOOM_KEY, undefined);
+  if (clamped <= 0) {
+    // 治愈时清掉终局计时、挣扎冷却和削弱标记；否则重新附身会继承旧状态
+    entity.setDynamicProperty(DOOM_KEY, undefined);
+    entity.setDynamicProperty(COOLDOWN_KEY, undefined);
+    entity.setDynamicProperty(WEAKENED_KEY, undefined);
+    holds.delete(entity.id);
+    doomBites.delete(entity.id);
+  } else if (clamped < FULL_PERCENT) {
+    entity.setDynamicProperty(DOOM_KEY, undefined);
+  }
   if (entity.typeId === "minecraft:player") return;
   //非玩家不走玩家主循环，石化效果靠 petrifiedMobs 每 20 tick 重挂
   if (clamped > 0) {
     petrifiedMobs.set(entity.id, entity);
     applyMobStage(entity, percentOf(entity));
   } else {
+    const tracked = petrifiedMobs.has(entity.id) || mobStages.has(entity.id);
     petrifiedMobs.delete(entity.id);
+    if (tracked) clearMobStage(entity);
   }
 }
 
@@ -180,6 +191,11 @@ function inWater(entity) {
   return head?.typeId === "minecraft:water";
 }
 
+function isDoomExempt(player) {
+  const mode = player.getGameMode();
+  return mode === GameMode.Creative || mode === GameMode.Spectator;
+}
+
 function tickDoom(player, percent) {
   if (percent < FULL_PERCENT) {
     if (player.getDynamicProperty(DOOM_KEY) !== undefined) player.setDynamicProperty(DOOM_KEY, undefined);
@@ -187,16 +203,27 @@ function tickDoom(player, percent) {
     return;
   }
 
-  let startAt = player.getDynamicProperty(DOOM_KEY);
-  if (typeof startAt !== "number") {
-    // 3~7 分钟后开始每 3 秒掉 1 点。用真实时间而不是 system.currentTick，
-    // 否则退出重进后 tick 归零，完全石化的玩家会永远等不到第一口。
-    startAt = Date.now() + 180000 + Math.floor(Math.random() * 240000);
-    player.setDynamicProperty(DOOM_KEY, startAt);
-    doomBites.set(player.id, 0);
+  // 创造/旁观不结算终局伤害；把已到的口数记为已处理，切回生存后不会一次性补算
+  if (isDoomExempt(player)) {
+    const startAt = player.getDynamicProperty(DOOM_KEY);
+    if (typeof startAt === "number" && startAt <= system.currentTick) {
+      doomBites.set(player.id, Math.floor((system.currentTick - startAt) / 60));
+    }
+    return;
   }
 
-  const bites = Math.floor((Date.now() - startAt) / 3000);
+  const now = system.currentTick;
+  let startAt = player.getDynamicProperty(DOOM_KEY);
+  if (typeof startAt !== "number" || startAt > now) {
+    // 3~7 分钟后开始每 3 秒（60 tick）掉 1 点。
+    // 重进世界后 system.currentTick 会归零，此时重新起算，避免永远等不到第一口。
+    startAt = now + 3600 + Math.floor(Math.random() * 4801);
+    player.setDynamicProperty(DOOM_KEY, startAt);
+    doomBites.set(player.id, 0);
+    return;
+  }
+
+  const bites = Math.floor((now - startAt) / 60);
   if (bites <= 0) return;
   // 重连的玩家不补算离线期间那几口
   if (!doomBites.has(player.id)) doomBites.set(player.id, bites);
@@ -263,17 +290,6 @@ function resolveStruggle(player, percent) {
   player.sendMessage({ rawtext: [{ translate: "stonecraft.petrify.struggle.half" }, { text: ` ${left}%` }] });
 }
 
-function showWardHud(player) {
-  wardHud.add(player.id);
-  const seconds = Math.ceil(wardTicks(player) / 20);
-  const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-  player.onScreenDisplay.setActionBar({ rawtext: [{ translate: WARD_HUD_KEY }, { text: ` §f${text}` }] });
-}
-
-function clearWardHud(player) {
-  if (wardHud.delete(player.id)) player.onScreenDisplay.setActionBar("");
-}
-
 // 枚举在不同版本里不一定齐全，取不到就跳过，别让一次调用炸掉整轮 tick
 function setInputLock(player, category, allowed) {
   if (category === undefined) return;
@@ -284,6 +300,8 @@ function setInputLock(player, category, allowed) {
 }
 
 function applyStage(player, percent) {
+  // 前几级继续用原版效果做减速/禁止挖掘；到对应阶段再用输入权限直接锁操作。
+  // 效果本身保留：BE 没有自定义效果图标，靠缓慢/挖掘疲劳让玩家知道为什么动不了。
   // 50% 定身；之前按 6 档减速
   const slow = percent >= LEG_PERCENT ? 255 : Math.min(5, Math.floor((percent / LEG_PERCENT) * 6));
   setEffect(player, "slowness", slow, 30);
@@ -297,6 +315,8 @@ function applyStage(player, percent) {
 
   const moveLocked = percent >= LEG_PERCENT;
   const cameraLocked = percent >= FULL_PERCENT;
+  // 注意不要用 InputPermissionCategory.Movement：它会连同潜行一起禁掉，
+  // 而潜行是挣扎脱困的按键，所以这里只锁横向移动和跳跃，保留 Sneak。
   setInputLock(player, InputPermissionCategory.LateralMovement, !moveLocked);
   setInputLock(player, InputPermissionCategory.Jump, !moveLocked);
   setInputLock(player, InputPermissionCategory.Camera, !cameraLocked);
@@ -320,6 +340,24 @@ function resetStage(player) {
   setInputLock(player, InputPermissionCategory.Inventory, true);
 }
 
+/** 死亡、重生或治疗时彻底清掉玩家身上的石化状态与显示。 */
+function clearPlayerPetrification(player) {
+  try {
+    setPercent(player, 0);
+  } catch {
+  }
+  try {
+    player.setDynamicProperty(WARD_KEY, undefined);
+  } catch {
+  }
+  wardWarned.delete(player.id);
+  naturalTicks.delete(player.id);
+  try {
+    resetStage(player);
+  } catch {
+  }
+}
+
 const ARMOR_SLOTS = [
   EquipmentSlot.Head,
   EquipmentSlot.Chest,
@@ -327,17 +365,84 @@ const ARMOR_SLOTS = [
   EquipmentSlot.Feet
 ];
 
-/** 生物没有属性和 AI 锁，只能用效果近似：虚弱压伤害，缓慢到 255 等于定身。 */
+function setMobEffect(entity, effect, amplifier, ticks) {
+  const current = entity.getEffect(effect);
+  if (current?.amplifier === amplifier && current.duration > 20) return;
+  if (current) entity.removeEffect(effect);
+  entity.addEffect(effect, ticks, { amplifier, showParticles: false });
+}
+
+function projectileOwnerOf(projectile) {
+  try {
+    return projectile.getComponent("minecraft:projectile")?.owner;
+  } catch {
+    return undefined;
+  }
+}
+
+/** 生物没有输入权限接口：攻击靠 entityHurt 取消，弹射物靠 owner 清理，效果只做保守兜底。 */
+function removeOwnedProjectiles(owner) {
+  try {
+    for (const candidate of owner.dimension.getEntities({ location: owner.location, maxDistance: 64 })) {
+      if (candidate.id === owner.id) continue;
+      const projectileOwner = projectileOwnerOf(candidate);
+      if (projectileOwner?.id === owner.id) {
+        try {
+          candidate.remove();
+        } catch {
+        }
+      }
+    }
+  } catch {
+  }
+}
+
+function clearMobStage(entity) {
+  mobStages.delete(entity.id);
+  try {
+    entity.removeEffect("weakness");
+    entity.removeEffect("slowness");
+  } catch {
+  }
+}
+
+/** 20% 起虚弱+缓慢并取消攻击，50% 缓慢 255 定身，100% 虚弱 255；阶段变化时才清理弹射物/速度。 */
 function applyMobStage(entity, percent) {
   try {
+    if (percent <= 0) {
+      clearMobStage(entity);
+      return;
+    }
+
     if (percent >= HAND_PERCENT) {
-      entity.addEffect("weakness", 60, { amplifier: 1, showParticles: false });
+      setMobEffect(entity, "weakness", percent >= FULL_PERCENT ? 255 : 1, 60);
+      setMobEffect(entity, "slowness", percent >= LEG_PERCENT ? 255 : 1, 60);
     }
-    if (percent >= LEG_PERCENT) {
-      entity.addEffect("slowness", 60, { amplifier: 255, showParticles: false });
+
+    const stage = percent >= FULL_PERCENT ? 3 : percent >= LEG_PERCENT ? 2 : percent >= HAND_PERCENT ? 1 : 0;
+    const prev = mobStages.get(entity.id) ?? 0;
+    if (stage === prev) return;
+
+    if (stage === 0) {
+      mobStages.delete(entity.id);
+      if (prev > 0) {
+        try {
+          entity.removeEffect("weakness");
+          entity.removeEffect("slowness");
+        } catch {
+        }
+      }
+      return;
     }
-    if (percent >= FULL_PERCENT) {
-      entity.addEffect("weakness", 60, { amplifier: 255, showParticles: false });
+
+    mobStages.set(entity.id, stage);
+    // 刚被石化到手部及以上：删掉已经射出的弹射物，并让贴身目标无法继续冲撞
+    removeOwnedProjectiles(entity);
+    if (stage >= 2) {
+      try {
+        entity.clearVelocity();
+      } catch {
+      }
     }
   } catch {
   }
@@ -406,43 +511,54 @@ export function mainHandHasTag(player, tag) {
 }
 
 export function initPetrify() {
-  // 泡在石界的水里就开始石化，8 tick +1（Java 版泡石油的速率）；不石珠减速阶段按等级拉长间隔
+  // 自然累积：和 Java 版一致，只要已经有石化值，离开危险环境后也会每 20 tick +1。
+  // 泡在石界的水里按石油速率 8 tick +1；不石珠 SLOW 阶段按等级拉长间隔，PAUSE 暂停，FULL 清空。
+  // 每 4 tick 推进一次计时，以兼容 20 / 8 以及加倍后的间隔。
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
-      if (player.dimension.id !== STONEHAVEN_ID || !inWater(player)) {
-        slowedTicks.delete(player.id);
+      const percent = percentOf(player);
+      const inOil = player.dimension.id === STONEHAVEN_ID && inWater(player);
+      if (percent <= 0 && !inOil) {
+        naturalTicks.delete(player.id);
+        continue;
+      }
+      if (percent >= FULL_PERCENT) {
+        naturalTicks.delete(player.id);
         continue;
       }
 
       const protection = protectionOf(player);
       if (protection === Protection.FULL) {
         // 完全免疫时接触即清空，等价于 Java 版 onOilContact
-        if (percentOf(player) > 0) setPercent(player, 0);
-        slowedTicks.delete(player.id);
+        if (percent > 0) setPercent(player, 0);
+        naturalTicks.delete(player.id);
         continue;
       }
       if (protection === Protection.PAUSE) {
-        slowedTicks.delete(player.id);
+        naturalTicks.delete(player.id);
         continue;
       }
+
+      let interval = inOil ? 8 : 20;
       if (protection === Protection.SLOW) {
-        const waited = (slowedTicks.get(player.id) ?? 0) + 1;
-        if (waited < unpetrifiedSlowFactor(unpetrifiedLevel(player))) {
-          slowedTicks.set(player.id, waited);
-          continue;
-        }
-        slowedTicks.delete(player.id);
+        interval *= unpetrifiedSlowFactor(unpetrifiedLevel(player));
       }
+
+      const waited = (naturalTicks.get(player.id) ?? 0) + 4;
+      if (waited < interval) {
+        naturalTicks.set(player.id, waited);
+        continue;
+      }
+      naturalTicks.delete(player.id);
       addProgress(player, 1);
     }
-  }, 8);
+  }, 4);
 
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
       const ward = wardTicks(player);
       if (ward > 0) player.setDynamicProperty(WARD_KEY, Math.max(0, ward - 10));
       if (ward - 10 <= 0) {
-        clearWardHud(player);
         wardWarned.delete(player.id);
       } else if (ward > WARD_WARN_TICKS && ward - 10 <= WARD_WARN_TICKS && !wardWarned.has(player.id)) {
         wardWarned.add(player.id);
@@ -452,7 +568,6 @@ export function initPetrify() {
       const percent = percentOf(player);
       if (percent <= 0) {
         resetStage(player);
-        if (ward > 0) showWardHud(player);
         continue;
       }
 
@@ -461,7 +576,6 @@ export function initPetrify() {
       if (protection === Protection.FULL) {
         setPercent(player, 0);
         resetStage(player);
-        if (ward > 0) showWardHud(player);
         continue;
       }
 
@@ -470,13 +584,14 @@ export function initPetrify() {
         drainUnpetrifiedArmor(player, protection === Protection.SLOW ? 20 : 60);
         applyStage(player, percent);
         tickStruggle(player, percent);
-        tickDoom(player, percent);
+        // 挣扎成功可能已经把石化清零，重新读取后再决定是否推进终局计时
+        tickDoom(player, percentOf(player));
         continue;
       }
 
       applyStage(player, percent);
       tickStruggle(player, percent);
-      tickDoom(player, percent);
+      tickDoom(player, percentOf(player));
     }
   }, 10);
 
@@ -507,16 +622,22 @@ export function initPetrify() {
       }
       if (!valid) {
         petrifiedMobs.delete(id);
+        mobStages.delete(id);
         continue;
       }
 
       const percent = percentOf(entity);
       if (percent <= 0) {
         petrifiedMobs.delete(id);
+        clearMobStage(entity);
         continue;
       }
 
-      applyMobStage(entity, percent);
+      // 非玩家实体同样自然累积：每 20 tick +1（已满或免疫时不再增加）
+      if (percent < FULL_PERCENT && protectionOf(entity) === Protection.NONE) {
+        addProgress(entity, 1);
+      }
+      applyMobStage(entity, percentOf(entity));
       try {
         entity.dimension.spawnParticle(PARTICLE_ID, {
           x: entity.location.x,
@@ -538,17 +659,45 @@ export function initPetrify() {
   world.beforeEvents.playerInteractWithEntity.subscribe(cancelHand);
   world.beforeEvents.itemUse.subscribe(cancelHand);
 
+  // 刚被石化到手部及以上的远程实体：新生成的弹射物立即移除
+  if (world.afterEvents.entitySpawn?.subscribe) {
+    world.afterEvents.entitySpawn.subscribe(({ entity }) => {
+      if (!entity || entity.typeId === "minecraft:player") return;
+      try {
+        const owner = projectileOwnerOf(entity);
+        if (owner && percentOf(owner) >= HAND_PERCENT) entity.remove();
+      } catch {
+      }
+    });
+  }
+
   world.beforeEvents.entityHurt.subscribe((event) => {
     // 受击会打断挣扎
     if (event.hurtEntity?.typeId === "minecraft:player" && percentOf(event.hurtEntity) >= LEG_PERCENT) {
       holds.delete(event.hurtEntity.id);
     }
     const attacker = event.damageSource.damagingEntity;
-    if (attacker?.typeId !== "minecraft:player") return;
-    if (percentOf(attacker) >= HAND_PERCENT) {
+    // 玩家和非玩家实体一样：手部石化后不能造成伤害
+    if (attacker && percentOf(attacker) >= HAND_PERCENT) {
       event.cancel = true;
       return;
     }
+    // 已经射出的弹射物：按 owner 判断石化程度，取消伤害并删掉弹射物
+    const projectile = event.damageSource.damagingProjectile;
+    if (projectile) {
+      const owner = projectileOwnerOf(projectile);
+      if (owner && percentOf(owner) >= HAND_PERCENT) {
+        event.cancel = true;
+        system.run(() => {
+          try {
+            if (projectile.isValid) projectile.remove();
+          } catch {
+          }
+        });
+        return;
+      }
+    }
+    if (attacker?.typeId !== "minecraft:player") return;
 
     const target = event.hurtEntity;
     // 完全石化的目标被主手镐子敲：×3（JE onLivingHurt；石类生物不吃）
@@ -566,5 +715,15 @@ export function initPetrify() {
     if (level > 0 && target) {
       system.run(() => applyBeadPetrification(target, level));
     }
+  });
+
+  // 死亡和重生都清理石化；重生时还要恢复输入锁和显示效果
+  world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+    if (deadEntity?.typeId !== "minecraft:player") return;
+    clearPlayerPetrification(deadEntity);
+  });
+  world.afterEvents.playerSpawn.subscribe((event) => {
+    if (event.initialSpawn) return;
+    clearPlayerPetrification(event.player);
   });
 }

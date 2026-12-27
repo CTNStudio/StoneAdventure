@@ -52,6 +52,11 @@
         "on_death": "query.last_hit_by_player ? 40 : 0"
       },
       "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:ambient_sound_interval": {
+        "value": 8.0,
+        "range": 16.0,
+        "event_name": "ambient"
+      },
       "minecraft:behavior.float": {
         "priority": 0
       },
@@ -77,6 +82,7 @@
         "priority": 2,
         "within_radius": 40,
         "must_reach": false,
+        "must_see": true,
         "reselect_targets": true,
         "must_see_forget_duration": 20,
         "entity_types": [

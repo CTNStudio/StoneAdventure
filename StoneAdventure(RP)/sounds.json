@@ -3,15 +3,49 @@
     "entities": {
       "stonecraft:abyss_eye": {
         "events": {
-          "ambient": "mob.warden.ambient",
-          "death": "mob.warden.death",
-          "hurt": "mob.warden.hurt"
+          "ambient": "entity.abyss_eye.ambient",
+          "death": "entity.abyss_eye.death",
+          "hurt": "entity.abyss_eye.hurt"
         },
         "pitch": [
           0.7,
           1.0
         ],
         "volume": 1.8
+      },
+      "stonecraft:abyss_beast": {
+        "events": {
+          "ambient": "mob.warden.ambient",
+          "death": "mob.warden.death",
+          "hurt": "mob.warden.hurt",
+          "step": {
+            "sound": "mob.warden.step",
+            "volume": 1.0,
+            "pitch": 1.0
+          }
+        },
+        "pitch": [
+          0.7,
+          1.0
+        ],
+        "volume": 1.6
+      },
+      "stonecraft:abyss_worm": {
+        "events": {
+          "ambient": "mob.silverfish.say",
+          "death": "mob.silverfish.kill",
+          "hurt": "mob.silverfish.hit",
+          "step": {
+            "sound": "mob.silverfish.step",
+            "volume": 0.45,
+            "pitch": 1.4
+          }
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 0.7
       },
       "stonecraft:stone_guard": {
         "events": {

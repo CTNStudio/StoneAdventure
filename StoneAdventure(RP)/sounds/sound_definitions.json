@@ -254,6 +254,456 @@
           "pitch": 1.45
         }
       ]
+    },
+    "entity.abyss_eye.ambient": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/ambient_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/entity/abyss_eye/ambient_2",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.ambient"
+    },
+    "entity.abyss_eye.beams_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/beams_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.beams_charge"
+    },
+    "entity.abyss_eye.beams_open": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/beams_open",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.beams_open"
+    },
+    "entity.abyss_eye.beams_sweep": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/beams_sweep",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.beams_sweep"
+    },
+    "entity.abyss_eye.call": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/call",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.call"
+    },
+    "entity.abyss_eye.call_spawn": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/call_spawn",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.call_spawn"
+    },
+    "entity.abyss_eye.death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/death",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.death"
+    },
+    "entity.abyss_eye.decoy": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/decoy",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.decoy"
+    },
+    "entity.abyss_eye.finale_lock": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/finale_lock",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.finale_lock"
+    },
+    "entity.abyss_eye.finale_strike": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/finale_strike",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.finale_strike"
+    },
+    "entity.abyss_eye.gaze_burst": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/gaze_burst",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.gaze_burst"
+    },
+    "entity.abyss_eye.gaze_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/gaze_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.gaze_charge"
+    },
+    "entity.abyss_eye.gaze_fire": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/gaze_fire",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.gaze_fire"
+    },
+    "entity.abyss_eye.gaze_hit": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/gaze_hit",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.gaze_hit"
+    },
+    "entity.abyss_eye.gaze_pulse": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/gaze_pulse",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.gaze_pulse"
+    },
+    "entity.abyss_eye.hurt": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/hurt_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/entity/abyss_eye/hurt_2",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.hurt"
+    },
+    "entity.abyss_eye.orb_pop": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/orb_pop_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/entity/abyss_eye/orb_pop_2",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.orb_pop"
+    },
+    "entity.abyss_eye.petrify_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/petrify_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.petrify_charge"
+    },
+    "entity.abyss_eye.petrify_scan": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/petrify_scan_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/entity/abyss_eye/petrify_scan_2",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.petrify_scan"
+    },
+    "entity.abyss_eye.phase_transition": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/phase_transition",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.phase_transition"
+    },
+    "entity.abyss_eye.rift_cut": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/rift_cut",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.rift_cut"
+    },
+    "entity.abyss_eye.rift_lock": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/rift_lock",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.rift_lock"
+    },
+    "entity.abyss_eye.roar": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/roar",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.roar"
+    },
+    "entity.abyss_eye.shift": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/shift",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.shift"
+    },
+    "entity.abyss_eye.shift_arrive": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/shift_arrive",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.shift_arrive"
+    },
+    "entity.abyss_eye.singularity": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/singularity",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.singularity"
+    },
+    "entity.abyss_eye.singularity_beat": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/singularity_beat",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.singularity_beat"
+    },
+    "entity.abyss_eye.singularity_pull": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/singularity_pull",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.singularity_pull"
+    },
+    "entity.abyss_eye.storm_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/storm_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.storm_charge"
+    },
+    "entity.abyss_eye.storm_last": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/storm_last",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.storm_last"
+    },
+    "entity.abyss_eye.storm_open": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/storm_open",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.storm_open"
+    },
+    "entity.abyss_eye.storm_wave": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/storm_wave_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/entity/abyss_eye/storm_wave_2",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.storm_wave"
+    },
+    "entity.abyss_eye.swarm": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/swarm",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.swarm"
+    },
+    "entity.abyss_eye.swarm_spawn": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/swarm_spawn",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.swarm_spawn"
+    },
+    "entity.abyss_eye.tide": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/tide",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.tide"
+    },
+    "entity.abyss_eye.tide_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/tide_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.tide_charge"
+    },
+    "entity.abyss_eye.triple_burst": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/triple_burst",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.triple_burst"
+    },
+    "entity.abyss_eye.triple_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/triple_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.triple_charge"
+    },
+    "entity.abyss_eye.triple_fire": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/triple_fire",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.triple_fire"
+    },
+    "entity.abyss_eye.triple_hit": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/triple_hit",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.triple_hit"
+    },
+    "entity.abyss_eye.triple_pulse": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/triple_pulse",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.triple_pulse"
+    },
+    "entity.abyss_eye.volley": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/volley",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.volley"
+    },
+    "entity.abyss_eye.volley_charge": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/entity/abyss_eye/volley_charge",
+          "volume": 1
+        }
+      ],
+      "subtitle": "subtitles.stoneadventure.entity.abyss_eye.volley_charge"
     }
   }
 }

@@ -4,7 +4,7 @@
     "description": {
       "identifier": "stonecraft:sky_gaze_beam",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "laserblend"
       },
       "textures": {
         "default": "textures/entity/sky_gaze_beam"

@@ -1,1 +1,43 @@
-{"format_version":"1.8.0","animations":{"animation.sky_gaze_beam.rings":{"loop":true,"animation_length":1.2,"bones":{"waveRig":{"position":{"0.0":[0,0,-2],"0.6":[0,0,2],"1.2":[0,0,-2]}}}},"animation.sky_gaze_beam.orient":{"loop":true,"bones":{"beam":{"rotation":["variable.gaze_pitch",0,0]}}}}}
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sky_gaze_beam.rings": {
+      "loop": true,
+      "animation_length": 1.6,
+      "bones": {
+        "ring_0": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 8, 128)"]
+        },
+        "ring_1": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 24, 128)"]
+        },
+        "ring_2": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 40, 128)"]
+        },
+        "ring_3": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 56, 128)"]
+        },
+        "ring_4": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 72, 128)"]
+        },
+        "ring_5": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 88, 128)"]
+        },
+        "ring_6": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 104, 128)"]
+        },
+        "ring_7": {
+          "position": ["0", "0", "64 - math.mod(query.anim_time * 80 + 120, 128)"]
+        }
+      }
+    },
+    "animation.sky_gaze_beam.orient": {
+      "loop": true,
+      "bones": {
+        "beam": {
+          "rotation": ["variable.gaze_pitch", 0, 0]
+        }
+      }
+    }
+  }
+}

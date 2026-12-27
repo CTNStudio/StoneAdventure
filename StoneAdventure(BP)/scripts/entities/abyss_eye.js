@@ -1,28 +1,74 @@
-import { world, system } from "@minecraft/server";
+import { world, system, MolangVariableMap } from "@minecraft/server";
 import { percentOf, protectionOf, setPercent } from "../petrification/petrify.js";
 import { drawSonicLine, spawnGazeFinish } from "./abyss_eye_skygaze.js";
-import { clearSkyGaze, startFinaleEyes, startSkyGaze, tickFinaleEyes } from "./sky_gaze_controller.js";
+import { clearSkyGaze, startSkyGaze } from "./sky_gaze_controller.js";
+import { displayMessage, messageChannels } from "../messageManager.js";
 
 const bossType = "stonecraft:abyss_eye";
 const addTypes = new Set(["stonecraft:abyss_beast", "stonecraft:abyss_worm"]);
 const excludedTypes = new Set([bossType, "stonecraft:sky_gaze_controller", "stonecraft:sky_gaze_beam", "stonecraft:sky_gaze_eye_plane", ...addTypes]);
 const phaseKey = "stonecraft:abyss_phase2";
+const phaseIntroKey = "stonecraft:abyss_intro_left";
+const PHASE_TWO_INTRO_TICKS = 72;
+const SKILL_DEBUFF_CHANCE = 0.35;
 
 const sound = {
-  roar: "mob.warden.roar",
-  charge: "mob.warden.sonic_charge",
-  boom: "mob.warden.sonic_boom",
-  impact: "mob.warden.attack_impact",
-  shriek: "block.sculk_shrieker.shriek",
-  bloom: "block.sculk_catalyst.bloom",
-  click: "block.sculk_sensor.clicking",
+  ambient: "entity.abyss_eye.ambient",
+  hurt: "entity.abyss_eye.hurt",
+  death: "entity.abyss_eye.death",
+  roar: "entity.abyss_eye.roar",
+  phaseTransition: "entity.abyss_eye.phase_transition",
+  gazeCharge: "entity.abyss_eye.gaze_charge",
+  gazeFire: "entity.abyss_eye.gaze_fire",
+  gazeHit: "entity.abyss_eye.gaze_hit",
+  gazePulse: "entity.abyss_eye.gaze_pulse",
+  gazeBurst: "entity.abyss_eye.gaze_burst",
+  petrifyCharge: "entity.abyss_eye.petrify_charge",
+  petrifyScan: "entity.abyss_eye.petrify_scan",
+  volleyCharge: "entity.abyss_eye.volley_charge",
+  volley: "entity.abyss_eye.volley",
+  orbPop: "entity.abyss_eye.orb_pop",
+  tideCharge: "entity.abyss_eye.tide_charge",
+  tide: "entity.abyss_eye.tide",
+  shift: "entity.abyss_eye.shift",
+  shiftArrive: "entity.abyss_eye.shift_arrive",
+  decoy: "entity.abyss_eye.decoy",
+  call: "entity.abyss_eye.call",
+  callSpawn: "entity.abyss_eye.call_spawn",
+  finaleLock: "entity.abyss_eye.finale_lock",
+  finaleStrike: "entity.abyss_eye.finale_strike",
+  tripleCharge: "entity.abyss_eye.triple_charge",
+  tripleFire: "entity.abyss_eye.triple_fire",
+  tripleHit: "entity.abyss_eye.triple_hit",
+  triplePulse: "entity.abyss_eye.triple_pulse",
+  tripleBurst: "entity.abyss_eye.triple_burst",
+  riftLock: "entity.abyss_eye.rift_lock",
+  riftCut: "entity.abyss_eye.rift_cut",
+  singularityPull: "entity.abyss_eye.singularity_pull",
+  singularityBeat: "entity.abyss_eye.singularity_beat",
+  singularity: "entity.abyss_eye.singularity",
+  beamsCharge: "entity.abyss_eye.beams_charge",
+  beamsOpen: "entity.abyss_eye.beams_open",
+  beamsSweep: "entity.abyss_eye.beams_sweep",
+  swarm: "entity.abyss_eye.swarm",
+  swarmSpawn: "entity.abyss_eye.swarm_spawn",
+  stormCharge: "entity.abyss_eye.storm_charge",
+  stormOpen: "entity.abyss_eye.storm_open",
+  stormWave: "entity.abyss_eye.storm_wave",
+  stormLast: "entity.abyss_eye.storm_last",
 };
 
-const soul = "minecraft:sculk_soul";
+const soul = "stonecraft:sculk_soul";
+const soulFireFlame = "minecraft:blue_flame_particle";
+const sculkChargePop = "minecraft:sculk_charge_pop_particle";
+const portalDirectional = "minecraft:portal_directional";
 const sonic = "minecraft:sonic_explosion";
 const explosionManual = "minecraft:explosion_manual";
-const abyssSoul = "stonecraft:abyss_soul";
-const darkSoul = "stonecraft:abyss_soul_dark";
+const warnDust = "stonecraft:dust_warn";
+const safeDust = "stonecraft:dust_safe";
+const abyssDust = "stonecraft:dust_abyss";
+const voidDust = "stonecraft:dust_void";
+const petrifyDust = "stonecraft:dust_petrify";
 const passableBlocks = new Set([
   "minecraft:short_grass", "minecraft:tall_grass", "minecraft:tallgrass", "minecraft:fern", "minecraft:large_fern",
   "minecraft:deadbush", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:kelp", "minecraft:vine",
@@ -83,6 +129,8 @@ function newState(boss) {
     pitch: 0,
     lift: 0,
     groundCheck: 0,
+    ambientTicks: 0,
+    introLeft: 0,
     gaze: [],
     orbs: [],
     tideRadius: 2.5,
@@ -101,9 +149,38 @@ function play(dimension, id, location, volume = 1, pitch = 1) {
   dimension.playSound(id, location, { volume, pitch });
 }
 
-function particle(dimension, id, x, y, z) {
+let soulMolang;
+
+function soulVariables() {
+  if (!soulMolang) {
+    soulMolang = new MolangVariableMap();
+    soulMolang.setVector3("variable.direction", { x: 0, y: 1, z: 0 });
+  }
+  return soulMolang;
+}
+
+function randomDirectionMolang() {
+  const molang = new MolangVariableMap();
+  const y = Math.random() * 2 - 1;
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.sqrt(Math.max(0, 1 - y * y));
+  molang.setVector3("variable.direction", {
+    x: Math.cos(angle) * radius,
+    y,
+    z: Math.sin(angle) * radius,
+  });
+  return molang;
+}
+
+function particle(dimension, id, x, y, z, molang) {
   try {
-    dimension.spawnParticle(id, { x, y, z });
+    let variables = molang;
+    if (!variables) {
+      if (id === soul) variables = soulVariables();
+      else if (id === sculkChargePop || id === portalDirectional) variables = randomDirectionMolang();
+    }
+    if (variables) dimension.spawnParticle(id, { x, y, z }, variables);
+    else dimension.spawnParticle(id, { x, y, z });
   } catch (error) {
     if (!isUnloadedError(error)) throw error;
   }
@@ -176,9 +253,9 @@ function isHostile(entity, boss) {
   return isAlive(entity);
 }
 
-function addEffect(entity, id, durationTicks, amplifier) {
+function addEffect(entity, id, durationTicks, amplifier, showParticles = true) {
   if (!isAlive(entity)) return;
-  entity.addEffect(id, durationTicks, { amplifier, showParticles: false });
+  entity.addEffect(id, durationTicks, { amplifier, showParticles });
 }
 
 function harm(entity, amount) {
@@ -338,12 +415,12 @@ function groundBelow(dimension, x, z, refY, maxDrop) {
   return NaN;
 }
 
-/** 终幕/风暴的抬升只靠脚本传送模拟，技能结束时必须落回地面，否则飞行 AI 会一直停在半空。 */
+/** 风暴抬升和阶段切换时把 Boss 收回地面。 */
 function restoreLift(st) {
   if (st.lift <= 0) return;
   const boss = st.boss;
   const ground = groundBelow(boss.dimension, st.anchor.x, st.anchor.z, st.anchor.y, 48);
-  const landY = Number.isFinite(ground) ? Math.min(st.anchor.y, ground + 1.0) : st.anchor.y;
+  const landY = Number.isFinite(ground) ? Math.min(st.anchor.y, ground) : st.anchor.y;
   boss.clearVelocity();
   boss.teleport({ x: st.anchor.x, y: landY, z: st.anchor.z }, { rotation: { x: st.pitch, y: st.yaw } });
   st.lift = 0;
@@ -355,7 +432,7 @@ function keepNearGround(st) {
   if (!Number.isFinite(ground)) return;
   if (boss.location.y - ground > 2.5) {
     boss.clearVelocity();
-    boss.teleport({ x: boss.location.x, y: ground + 1.0, z: boss.location.z }, { rotation: { x: st.pitch, y: st.yaw } });
+    boss.teleport({ x: boss.location.x, y: ground, z: boss.location.z }, { rotation: { x: st.pitch, y: st.yaw } });
   }
 }
 
@@ -414,10 +491,10 @@ function victimsInCylinder(st, cx, cy, cz, radius, halfHeight) {
   return found;
 }
 
-function damageInCylinder(st, cx, cy, cz, radius, halfHeight, amount, effectId, effectTicks, amplifier) {
+function damageInCylinder(st, cx, cy, cz, radius, halfHeight, amount, effectId, effectTicks, amplifier, effectChance = 1) {
   for (const victim of victimsInCylinder(st, cx, cy, cz, radius, halfHeight)) {
     harm(victim, amount);
-    if (effectId) addEffect(victim, effectId, effectTicks, amplifier);
+    if (effectId && Math.random() < effectChance) addEffect(victim, effectId, effectTicks, amplifier);
   }
 }
 
@@ -449,7 +526,7 @@ function startGazeWave(st, target, wave, offsetRad, phaseTwo) {
   }
   const volley = { x, y, z, elevation, offset: offsetRad };
   st.gaze[wave] = volley;
-  play(dimension, sound.charge, boss.location, 2.2, 0.55);
+  play(dimension, phaseTwo ? sound.tripleCharge : sound.gazeCharge, boss.location, 2.2, 1.0);
   startSkyGaze(dimension, { x, y, z }, elevation, offsetRad, phaseTwo, `${boss.id}#${wave}`);
 }
 
@@ -457,18 +534,26 @@ function tickGazeVolley(st, local, volley, phaseTwo) {
   const boss = st.boss;
   const dimension = boss.dimension;
   const { x, y, z } = volley;
-  if (local === 47) play(dimension, sound.boom, boss.location, 2.4, 0.65);
+  if (local === 47) play(dimension, phaseTwo ? sound.tripleFire : sound.gazeFire, boss.location, 2.4, 1.0);
   if (local >= 54 && local < 109 && (local - 54) % 12 === 0) {
-    damageInCylinder(st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5, 4, "darkness", 100, 0);
+    const impact = local === 54;
+    play(
+      dimension,
+      phaseTwo ? (impact ? sound.tripleHit : sound.triplePulse) : (impact ? sound.gazeHit : sound.gazePulse),
+      { x, y, z },
+      impact ? 1.65 : 0.78,
+      1.0
+    );
+    damageInCylinder(st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5, 4, "darkness", 100, 0, SKILL_DEBUFF_CHANCE);
   }
   if (local === 109) {
     damageInCylinder(
       st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5,
-      phaseTwo ? 6 : 5, "slowness", phaseTwo ? 100 : 80, 2
+      phaseTwo ? 6 : 5, "slowness", phaseTwo ? 100 : 80, 2, SKILL_DEBUFF_CHANCE
     );
     burst(dimension, soul, x, y, z, phaseTwo ? 48 : 40, phaseTwo ? 2.4 : 2.2, phaseTwo ? 1.4 : 1.2, phaseTwo ? 2.4 : 2.2);
     if (phaseTwo) particle(dimension, sonic, x, y, z);
-    play(dimension, sound.boom, { x, y, z }, phaseTwo ? 2.2 : 2.0, 0.5);
+    play(dimension, phaseTwo ? sound.tripleBurst : sound.gazeBurst, { x, y, z }, phaseTwo ? 2.2 : 2.0, 1.0);
   }
   if (local >= 109 && local < 128) {
     spawnGazeFinish(dimension, { x, y, z }, local - 109);
@@ -520,7 +605,7 @@ function tickP2Gaze(st, elapsed) {
 function startPetrify(st) {
   startSkill(st, skill.petrify);
   st.cooldown.petrify = 360;
-  play(st.boss.dimension, sound.charge, st.boss.location, 1.8, 0.7);
+  play(st.boss.dimension, sound.petrifyCharge, st.boss.location, 1.8, 1.0);
 }
 
 function tickPetrify(st, elapsed, target) {
@@ -528,7 +613,7 @@ function tickPetrify(st, elapsed, target) {
   const dimension = boss.dimension;
   if (elapsed < 12) {
     if (target) faceToward(st, target, 3.0);
-    if (elapsed % 2 === 0) burst(dimension, soul, boss.location.x, boss.location.y + 1.3, boss.location.z, 4, 0.5, 0.2, 0.5);
+    if (elapsed % 2 === 0) burst(dimension, sculkChargePop, boss.location.x, boss.location.y + 1.3, boss.location.z, 4, 0.5, 0.2, 0.5);
     return;
   }
   const scan = elapsed - 12;
@@ -564,10 +649,10 @@ function tickPetrify(st, elapsed, target) {
         const cur = percentOf(victim);
         if (cur < 100) setPercent(victim, Math.min(100, cur + 3));
       }
-      burst(dimension, abyssSoul, victim.location.x, victim.location.y + 1.0, victim.location.z, 6, 0.3, 0.4, 0.3);
+      burst(dimension, petrifyDust, victim.location.x, victim.location.y + 1.0, victim.location.z, 6, 0.3, 0.4, 0.3);
     }
   }
-  if (apply) play(dimension, sound.click, boss.location, 1.4, 0.55);
+  if (apply) play(dimension, sound.petrifyScan, boss.location, 1.45, 1.0);
 }
 
 // ---------- 碎瞳弹幕 / 终焉风暴的瞳弹 ----------
@@ -584,11 +669,11 @@ function explodeOrb(st, x, y, z) {
     const dz = victim.location.z - z;
     if (dx * dx + dy * dy + dz * dz > 9) continue;
     harm(victim, damage);
-    addEffect(victim, "darkness", darkness, 0);
+    if (Math.random() < SKILL_DEBUFF_CHANCE) addEffect(victim, "darkness", darkness, 0);
   }
   burst(dimension, soul, x, y, z, 18, 0.5, 0.5, 0.5);
-  burst(dimension, abyssSoul, x, y, z, 8, 0.3, 0.3, 0.3);
-  play(dimension, sound.click, { x, y, z }, 1.4, 0.6);
+  burst(dimension, soulFireFlame, x, y, z, 8, 0.3, 0.3, 0.3);
+  play(dimension, sound.orbPop, { x, y, z }, 0.62, 1.0);
 }
 
 function spawnOrb(st, x, y, z, dx, dz, speed) {
@@ -605,7 +690,7 @@ function tickOrbs(st) {
     orb.age++;
     const from = { x: orb.x, y: orb.y, z: orb.z };
     const to = { x: orb.x + orb.vx, y: orb.y + orb.vy, z: orb.z + orb.vz };
-    particle(dimension, soul, from.x, from.y, from.z);
+    particle(dimension, soulFireFlame, from.x, from.y, from.z);
     if (orb.age % 2 === 0) burst(dimension, soul, orb.x, orb.y, orb.z, 1, 0.05, 0.05, 0.05);
     const dist = Math.hypot(orb.vx, orb.vy, orb.vz);
     const hit = dimension.getBlockFromRay(
@@ -642,7 +727,7 @@ function tickOrbs(st) {
 function startVolley(st) {
   startSkill(st, skill.volley);
   st.cooldown.volley = 280;
-  play(st.boss.dimension, sound.charge, st.boss.location, 1.8, 0.9);
+  play(st.boss.dimension, sound.volleyCharge, st.boss.location, 1.8, 1.0);
 }
 
 function tickVolley(st, elapsed) {
@@ -657,7 +742,7 @@ function tickVolley(st, elapsed) {
     const dz = Math.sin(theta);
     spawnOrb(st, boss.location.x + dx * 1.6, originY, boss.location.z + dz * 1.6, dx, dz, 0.5);
   }
-  play(dimension, sound.impact, boss.location, 1.6, 0.9);
+  play(dimension, sound.volley, boss.location, 1.8, 1.0);
   endSkill(st);
 }
 
@@ -668,21 +753,23 @@ function startTide(st) {
   st.cooldown.tide = 400;
   st.tideRadius = 2.5;
   st.tideHit = new Set();
-  play(st.boss.dimension, sound.roar, st.boss.location, 1.8, 0.7);
+  play(st.boss.dimension, sound.tideCharge, st.boss.location, 1.8, 1.0);
 }
 
 function tickTide(st, elapsed) {
   const boss = st.boss;
   const dimension = boss.dimension;
   if (elapsed < 40) {
-    if (elapsed % 2 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 14, darkSoul, 56);
-    if (elapsed % 4 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 2.5, abyssSoul, 20);
+    if (elapsed % 5 === 0) {
+      drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 14, warnDust, 56);
+      drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 2.5, safeDust, 20);
+    }
     return;
   }
   const prev = st.tideRadius;
   const next = Math.min(14, prev + 1.5);
   st.tideRadius = next;
-  if (prev <= 2.5) play(dimension, sound.boom, boss.location, 2.0, 0.5);
+  if (prev <= 2.5) play(dimension, sound.tide, boss.location, 2.0, 1.0);
   for (let k = 0; k < 44; k++) {
     const a = (k * Math.PI * 2) / 44;
     const px = boss.location.x + Math.cos(a) * next;
@@ -699,7 +786,7 @@ function tickTide(st, elapsed) {
     if (st.tideHit.has(victim.id)) continue;
     st.tideHit.add(victim.id);
     harm(victim, 7);
-    addEffect(victim, "darkness", 100, 0);
+    if (Math.random() < SKILL_DEBUFF_CHANCE) addEffect(victim, "darkness", 100, 0);
     victim.applyKnockback({ x: (dx / dist) * 1.2, z: (dz / dist) * 1.2 }, 0.35);
   }
   if (next >= 14) endSkill(st);
@@ -733,7 +820,7 @@ function startShift(st, target) {
     destZ = target.location.z;
   }
   st.shiftDest = { x: destX, y: destY, z: destZ };
-  play(dimension, sound.bloom, boss.location, 1.6, 0.7);
+  play(dimension, sound.shift, boss.location, 1.8, 1.0);
 }
 
 function tickShift(st, elapsed, target) {
@@ -748,6 +835,7 @@ function tickShift(st, elapsed, target) {
   st.decoy = { x: boss.location.x, y: boss.location.y, z: boss.location.z, ticks: 20 };
   const teleported = boss.teleport({ x: dest.x, y: dest.y, z: dest.z }, { rotation: { x: st.pitch, y: st.yaw } });
   if (!teleported) boss.teleport(dest, { rotation: { x: st.pitch, y: st.yaw } });
+  play(dimension, sound.shiftArrive, dest, 1.55, 1.0);
   burst(dimension, soul, dest.x, dest.y + 1.0, dest.z, 24, 0.6, 0.6, 0.6);
   burst(dimension, soul, st.decoy.x, st.decoy.y + 1.0, st.decoy.z, 24, 0.6, 0.6, 0.6);
   boss.clearVelocity();
@@ -767,7 +855,7 @@ function tickDecoy(st) {
   if (decoy.ticks > 0) {
     if (decoy.ticks % 2 === 0) {
       burst(dimension, soul, decoy.x, decoy.y + 1.0, decoy.z, 2, 0.3, 0.4, 0.3);
-      drawGroundRing(st, decoy.x, decoy.z, decoy.y, 4, darkSoul, 32);
+      drawGroundRing(st, decoy.x, decoy.z, decoy.y, 4, warnDust, 32);
     }
     return;
   }
@@ -778,11 +866,11 @@ function tickDecoy(st) {
     if (dx * dx + dz * dz > 16) continue;
     if (victim.location.y + heightOf(victim) < decoy.y - 3 || victim.location.y > decoy.y + 4) continue;
     harm(victim, 6);
-    addEffect(victim, "darkness", 80, 0);
+    if (Math.random() < SKILL_DEBUFF_CHANCE) addEffect(victim, "darkness", 80, 0);
   }
   burst(dimension, soul, decoy.x, decoy.y + 1.0, decoy.z, 50, 1.8, 1.0, 1.8);
   burst(dimension, explosionManual, decoy.x, decoy.y + 0.8, decoy.z, 2, 1.0, 0.2, 1.0);
-  play(dimension, sound.boom, decoy, 1.8, 0.55);
+  play(dimension, sound.decoy, decoy, 1.8, 1.0);
 }
 
 // ---------- 幽匿呼唤 / 深渊兽潮 ----------
@@ -797,14 +885,14 @@ function spawnAdd(st, typeId, location, target) {
 function startCall(st) {
   startSkill(st, skill.call);
   st.cooldown.call = 700;
-  play(st.boss.dimension, sound.shriek, st.boss.location, 1.8, 0.7);
+  play(st.boss.dimension, sound.call, st.boss.location, 1.8, 1.0);
 }
 
 function tickCall(st, elapsed, target) {
   const boss = st.boss;
   const dimension = boss.dimension;
-  if (elapsed % 2 === 0) {
-    drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 3.5, abyssSoul, 24);
+  if (elapsed % 5 === 0 || elapsed === 19) {
+    drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 3.5, safeDust, 24);
     burst(dimension, soul, boss.location.x, boss.location.y + 1.2, boss.location.z, 8, 1.4, 0.8, 1.4);
   }
   if (elapsed + 1 < 20) return;
@@ -818,21 +906,21 @@ function tickCall(st, elapsed, target) {
     spawnAdd(st, k === 2 ? "stonecraft:abyss_beast" : "stonecraft:abyss_worm", { x: px, y: py, z: pz }, target);
     burst(dimension, soul, px, py + 0.8, pz, 24, 0.5, 0.6, 0.5);
   }
-  play(dimension, sound.roar, boss.location, 1.6, 0.8);
+  play(dimension, sound.callSpawn, boss.location, 1.6, 1.0);
   endSkill(st);
 }
 
 function startP2Swarm(st) {
   startSkill(st, skill.p2Swarm);
   st.cooldown.p2Swarm = 600;
-  play(st.boss.dimension, sound.shriek, st.boss.location, 2.4, 0.55);
+  play(st.boss.dimension, sound.swarm, st.boss.location, 2.4, 1.0);
 }
 
 function tickP2Swarm(st, elapsed, target) {
   const boss = st.boss;
   const dimension = boss.dimension;
   if (elapsed < 24) {
-    if (elapsed % 2 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 4.8, darkSoul, 32);
+    if (elapsed % 5 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 4.8, abyssDust, 32);
     return;
   }
   const base = Math.random() * Math.PI * 2;
@@ -846,7 +934,7 @@ function tickP2Swarm(st, elapsed, target) {
     burst(dimension, soul, px, py + 0.8, pz, 24, 0.5, 0.6, 0.5);
   }
   burst(dimension, soul, boss.location.x, boss.location.y + 1, boss.location.z, 60, 3.0, 1.0, 3.0);
-  play(dimension, sound.roar, boss.location, 2.4, 0.6);
+  play(dimension, sound.swarmSpawn, boss.location, 2.4, 1.0);
   endSkill(st);
 }
 
@@ -856,16 +944,17 @@ function startFinale(st) {
   startSkill(st, skill.finale);
   st.cooldown.finale = 900;
   st.finale = { baseY: st.anchor.y, eyeAngle: 0, strikes: [], serial: 0 };
-  startFinaleEyes(st.boss.dimension, st.anchor, st.boss.id);
-  play(st.boss.dimension, sound.roar, st.boss.location, 2.0, 0.6);
+  play(st.boss.dimension, sound.roar, st.boss.location, 2.2, 1.0);
+  applyRoot(st);
 }
 
 function finaleEyePos(st, index) {
   const angle = st.finale.eyeAngle + (index * Math.PI) / 4;
+  const boss = st.boss;
   return {
-    x: st.anchor.x + Math.cos(angle) * 10,
+    x: boss.location.x + Math.cos(angle) * 10,
     y: st.finale.baseY + 5,
-    z: st.anchor.z + Math.sin(angle) * 10,
+    z: boss.location.z + Math.sin(angle) * 10,
   };
 }
 
@@ -875,11 +964,10 @@ function tickFinale(st, elapsed) {
   const finale = st.finale;
   st.lift = Math.min(1.5, (elapsed + 1) * 0.04);
   finale.eyeAngle = elapsed * 0.012;
-  tickFinaleEyes(elapsed, boss.id);
   for (let k = 0; k < 8; k++) {
     const pos = finaleEyePos(st, k);
-    burst(dimension, soul, pos.x, pos.y, pos.z, 3, 0.25, 0.25, 0.25);
-    if (elapsed % 10 === k) burst(dimension, soul, pos.x, pos.y, pos.z, 3, 0.15, 0.15, 0.15);
+    particle(dimension, soul, pos.x, pos.y, pos.z);
+    if (elapsed % 10 === k) burst(dimension, soulFireFlame, pos.x, pos.y, pos.z, 3, 0.15, 0.15, 0.15);
   }
   if (elapsed >= 20 && (elapsed - 20) % 30 === 0) {
     for (const player of dimension.getPlayers({ location: boss.location, maxDistance: 32 })) {
@@ -894,10 +982,13 @@ function tickFinale(st, elapsed) {
         eye: finale.serial % 8,
       });
       finale.serial++;
+      try {
+        player.playSound(sound.finaleLock, { volume: 0.8, pitch: 1.0 });
+      } catch {
+      }
     }
   }
   if (elapsed + 1 >= 240) {
-    restoreLift(st);
     endSkill(st);
   }
 }
@@ -911,7 +1002,7 @@ function tickStrikes(st) {
     const strike = finale.strikes[i];
     strike.timer--;
     if (strike.timer > 0) {
-      if (strike.timer % 2 === 0) drawGroundRing(st, strike.x, strike.z, strike.y, 1.5, darkSoul, 16);
+      if (strike.timer % 4 === 0 || strike.timer <= 3) drawGroundRing(st, strike.x, strike.z, strike.y, 1.5, warnDust, 16);
       continue;
     }
     for (const victim of dimension.getEntities({ location: strike, maxDistance: 6 })) {
@@ -921,12 +1012,12 @@ function tickStrikes(st) {
       if (dx * dx + dz * dz > 2.25) continue;
       if (victim.location.y + heightOf(victim) < strike.y - 2 || victim.location.y > strike.y + 3.5) continue;
       harm(victim, 6);
-      addEffect(victim, "darkness", 60, 0);
+      if (Math.random() < SKILL_DEBUFF_CHANCE) addEffect(victim, "darkness", 60, 0);
     }
     burst(dimension, soul, strike.x, strike.y + 0.8, strike.z, 26, 0.25, 2.6, 0.25);
     particle(dimension, sonic, strike.x, strike.y + 0.6, strike.z);
     drawSonicLine(dimension, finaleEyePos(st, strike.eye), { x: strike.x, y: strike.y + 0.5, z: strike.z });
-    play(dimension, sound.boom, { x: strike.x, y: strike.y, z: strike.z }, 1.4, 0.9);
+    play(dimension, sound.finaleStrike, { x: strike.x, y: strike.y, z: strike.z }, 1.1, 1.0);
     finale.strikes.splice(i, 1);
   }
 }
@@ -948,8 +1039,9 @@ function lockRiftWave(st, target, wave) {
     z = boss.location.z;
     refY = boss.location.y;
   }
-  st.rift[wave] = { x, y: surfaceY(dimension, x, z, refY), z, timer: 26, armed: true };
-  play(dimension, sound.shriek, boss.location, 2.0, 0.65);
+  const wy = surfaceY(dimension, x, z, refY);
+  st.rift[wave] = { x, y: wy, z, timer: 26, armed: true };
+  play(dimension, sound.riftLock, { x, y: wy + 0.5, z }, 1.8, 1.0);
 }
 
 function startP2Rift(st, target) {
@@ -966,10 +1058,10 @@ function drawRiftTelegraph(st, wave, finalWarn) {
     const d = -11 + i;
     const yx = surfaceY(dimension, cx + d, cz, cy);
     const yz = surfaceY(dimension, cx, cz + d, cy);
-    particle(dimension, finalWarn ? abyssSoul : darkSoul, cx + d, yx + 0.05, cz);
-    particle(dimension, finalWarn ? abyssSoul : darkSoul, cx, yz + 0.05, cz + d);
+    particle(dimension, finalWarn ? voidDust : warnDust, cx + d, yx + 0.05, cz);
+    particle(dimension, finalWarn ? voidDust : warnDust, cx, yz + 0.05, cz + d);
   }
-  burst(dimension, abyssSoul, cx, cy + 0.2, cz, 3, 0.15, 0.1, 0.15);
+  burst(dimension, safeDust, cx, cy + 0.2, cz, 3, 0.15, 0.1, 0.15);
 }
 
 function triggerRift(st, wave) {
@@ -981,9 +1073,9 @@ function triggerRift(st, wave) {
     const yx = surfaceY(dimension, cx + d, cz, cy);
     const yz = surfaceY(dimension, cx, cz + d, cy);
     particle(dimension, soul, cx + d, yx + 0.4, cz);
-    particle(dimension, abyssSoul, cx + d, yx + 0.2, cz);
+    particle(dimension, soulFireFlame, cx + d, yx + 0.2, cz);
     particle(dimension, soul, cx, yz + 0.4, cz + d);
-    particle(dimension, abyssSoul, cx, yz + 0.2, cz + d);
+    particle(dimension, soulFireFlame, cx, yz + 0.2, cz + d);
   }
   for (const victim of dimension.getEntities({ location: { x: cx, y: cy, z: cz }, maxDistance: 14 })) {
     if (!isHostile(victim, boss)) continue;
@@ -994,12 +1086,14 @@ function triggerRift(st, wave) {
     const onZ = Math.abs(dx) <= 1.35 && Math.abs(dz) <= 11;
     if (!onX && !onZ) continue;
     harm(victim, 10);
-    addEffect(victim, "darkness", 100, 0);
-    addEffect(victim, "slowness", 80, 1);
+    if (Math.random() < SKILL_DEBUFF_CHANCE) {
+      addEffect(victim, "darkness", 100, 0);
+      addEffect(victim, "slowness", 80, 1);
+    }
   }
   particle(dimension, sonic, cx, cy + 1, cz);
   particle(dimension, explosionManual, cx, cy + 0.5, cz);
-  play(dimension, sound.boom, { x: cx, y: cy, z: cz }, 2.4, 0.7);
+  play(dimension, sound.riftCut, { x: cx, y: cy, z: cz }, 2.4, 1.0);
 }
 
 function tickP2Rift(st, elapsed) {
@@ -1012,7 +1106,7 @@ function tickP2Rift(st, elapsed) {
     if (!wave.armed) continue;
     wave.timer--;
     if (wave.timer > 0) {
-      if (wave.timer % 2 === 0 || wave.timer <= 4) drawRiftTelegraph(st, wave, wave.timer <= 4);
+      if (wave.timer % 4 === 0 || wave.timer <= 4) drawRiftTelegraph(st, wave, wave.timer <= 4);
       continue;
     }
     triggerRift(st, wave);
@@ -1033,7 +1127,7 @@ function startP2Singularity(st, target) {
   const sz = hasTarget ? target.location.z : boss.location.z;
   const refY = hasTarget ? target.location.y : boss.location.y;
   st.sing = { x: sx, y: surfaceY(dimension, sx, sz, refY), z: sz, imploded: false };
-  play(dimension, sound.shriek, boss.location, 2.4, 0.5);
+  play(dimension, sound.singularityPull, { x: st.sing.x, y: st.sing.y + 1.0, z: st.sing.z }, 2.4, 1.0);
 }
 
 function tickP2Singularity(st, elapsed) {
@@ -1041,21 +1135,22 @@ function tickP2Singularity(st, elapsed) {
   const dimension = boss.dimension;
   const sing = st.sing;
   if (elapsed < 74) {
-    if (elapsed % 2 === 0) {
+    if (elapsed % 3 === 0) {
+      const cy = sing.y + 1;
       for (let arm = 0; arm < 4; arm++) {
         for (let j = 0; j < 3; j++) {
           const r = 2 + ((elapsed * 0.18 + j * 3 + arm * 1.3) % 9);
           const a = elapsed * 0.22 + (arm * Math.PI) / 2 + r * 0.35;
-          const y = sing.y + 1 + Math.sin(elapsed * 0.2 + arm) * 0.4;
+          const y = cy + Math.sin(elapsed * 0.2 + arm) * 0.4;
           const px = sing.x + Math.cos(a) * r;
           const pz = sing.z + Math.sin(a) * r;
-          particle(dimension, j === 0 ? "stonecraft:sky_gaze_laser_shell" : darkSoul, px, y, pz);
-          if (j === 1) particle(dimension, "stonecraft:sky_gaze_laser_core", px, y, pz);
+          particle(dimension, voidDust, px, y, pz);
+          if (j === 0) particle(dimension, portalDirectional, px, cy, pz);
         }
       }
       burst(dimension, soul, sing.x, sing.y + 1, sing.z, 2, 0.25, 0.35, 0.25);
-      drawGroundRing(st, sing.x, sing.z, sing.y, 11, darkSoul, 48);
     }
+    if (elapsed % 5 === 0) drawGroundRing(st, sing.x, sing.z, sing.y, 11, abyssDust, 48);
     for (const victim of dimension.getEntities({ location: { x: sing.x, y: sing.y, z: sing.z }, maxDistance: 21 })) {
       if (!isHostile(victim, boss)) continue;
       if (victim.location.y + heightOf(victim) < sing.y - 8 || victim.location.y > sing.y + 10) continue;
@@ -1065,9 +1160,11 @@ function tickP2Singularity(st, elapsed) {
       if (dist > 11 || dist < 0.3) continue;
       const pull = 0.13 * (0.5 + (1 - dist / 11));
       victim.applyKnockback({ x: (dx / dist) * pull, z: (dz / dist) * pull }, 0);
-      if (elapsed % 10 === 0) addEffect(victim, "darkness", 50, 0);
+      if (elapsed % 10 === 0 && Math.random() < SKILL_DEBUFF_CHANCE) addEffect(victim, "darkness", 50, 0, false);
     }
-    if (elapsed % 20 === 0) play(dimension, sound.click, { x: sing.x, y: sing.y, z: sing.z }, 2.0, 0.4);
+    if (elapsed % 20 === 0) {
+      play(dimension, sound.singularityBeat, { x: sing.x, y: sing.y, z: sing.z }, 1.5, 0.9 + elapsed * 0.004);
+    }
     return;
   }
   if (!sing.imploded) {
@@ -1079,15 +1176,16 @@ function tickP2Singularity(st, elapsed) {
       if (dx * dx + dz * dz > 6.5 * 6.5) continue;
       if (victim.location.y + heightOf(victim) < sing.y - 4 || victim.location.y > sing.y + 5) continue;
       harm(victim, 12);
-      addEffect(victim, "darkness", 120, 0);
-      addEffect(victim, "slowness", 100, 1);
+      if (Math.random() < SKILL_DEBUFF_CHANCE) {
+        addEffect(victim, "darkness", 120, 0);
+        addEffect(victim, "slowness", 100, 1);
+      }
     }
     burst(dimension, soul, sing.x, sing.y + 1, sing.z, 90, 2.2, 1.2, 2.2);
-    burst(dimension, darkSoul, sing.x, sing.y + 1, sing.z, 60, 2.0, 1.0, 2.0);
-    burst(dimension, "stonecraft:sky_gaze_laser_shell", sing.x, sing.y + 1, sing.z, 40, 2.0, 1.0, 2.0);
+    burst(dimension, portalDirectional, sing.x, sing.y + 1, sing.z, 60, 2.0, 1.0, 2.0);
     burst(dimension, explosionManual, sing.x, sing.y + 0.8, sing.z, 4, 1.2, 0.4, 1.2);
-    play(dimension, sound.boom, { x: sing.x, y: sing.y, z: sing.z }, 2.6, 0.45);
-    drawGroundRing(st, sing.x, sing.z, sing.y, 6.5, darkSoul, 48);
+    play(dimension, sound.singularity, { x: sing.x, y: sing.y, z: sing.z }, 2.6, 1.0);
+    drawGroundRing(st, sing.x, sing.z, sing.y, 6.5, voidDust, 48);
   }
   if (elapsed + 1 >= 86) endSkill(st);
 }
@@ -1100,7 +1198,7 @@ function startP2Beams(st, target) {
   const boss = st.boss;
   const aim = Math.atan2(target.location.z - boss.location.z, target.location.x - boss.location.x);
   st.beams = { angle: aim + Math.PI * 0.25 };
-  play(boss.dimension, sound.charge, boss.location, 2.4, 0.6);
+  play(boss.dimension, sound.beamsCharge, boss.location, 2.4, 1.0);
 }
 
 function beamReach(st, angle) {
@@ -1139,7 +1237,7 @@ function drawP2Beams(st, active) {
       const d = (reach * i) / steps;
       const px = ox + Math.cos(angle) * d;
       const pz = oz + Math.sin(angle) * d;
-      particle(dimension, darkSoul, px, oy, pz);
+      particle(dimension, active ? abyssDust : warnDust, px, oy, pz);
       if (active && i % 3 === 0) particle(dimension, soul, px, oy, pz);
     }
   }
@@ -1169,8 +1267,10 @@ function pulseP2Beams(st) {
     }
     if (!hit) continue;
     harm(victim, 3);
-    addEffect(victim, "darkness", 60, 0);
-    addEffect(victim, "slowness", 30, 0);
+    if (Math.random() < SKILL_DEBUFF_CHANCE) {
+      addEffect(victim, "darkness", 60, 0);
+      addEffect(victim, "slowness", 30, 0);
+    }
   }
 }
 
@@ -1179,10 +1279,13 @@ function tickP2Beams(st, elapsed) {
   const dimension = boss.dimension;
   const active = elapsed >= 28;
   if (active && elapsed > 28) st.beams.angle += 0.048;
-  if (elapsed === 28) play(dimension, sound.boom, boss.location, 2.2, 0.85);
-  if (elapsed % 2 === 0 || elapsed === 28) drawP2Beams(st, active);
-  if (!active && elapsed % 8 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 15, darkSoul, 56);
-  if (active && (elapsed - 28) % 8 === 0) pulseP2Beams(st);
+  if (elapsed === 28) play(dimension, sound.beamsOpen, boss.location, 2.2, 1.0);
+  if (elapsed % 3 === 0 || elapsed === 28) drawP2Beams(st, active);
+  if (!active && elapsed % 8 === 0) drawGroundRing(st, boss.location.x, boss.location.z, boss.location.y, 15, warnDust, 56);
+  if (active && (elapsed - 28) % 8 === 0) {
+    play(dimension, sound.beamsSweep, boss.location, 1.55, 1.0);
+    pulseP2Beams(st);
+  }
   if (elapsed + 1 >= 100) endSkill(st);
 }
 
@@ -1192,7 +1295,7 @@ function startP2Storm(st) {
   startSkill(st, skill.p2Storm);
   st.cooldown.p2Storm = 900;
   st.storm = { baseY: st.anchor.y, angle: Math.random() * Math.PI * 2 };
-  play(st.boss.dimension, sound.roar, st.boss.location, 2.6, 0.55);
+  play(st.boss.dimension, sound.stormCharge, st.boss.location, 2.6, 1.0);
 }
 
 function drawStormCharge(st, elapsed) {
@@ -1202,12 +1305,12 @@ function drawStormCharge(st, elapsed) {
   const cy = st.anchor.y + Math.min(3, elapsed * 0.055) + 0.9;
   const cz = st.anchor.z;
   const rOuter = 8.0 - (elapsed % 40) * 0.16;
-  for (let k = 0; k < 24; k++) {
-    const a = (k * Math.PI * 2) / 24 + elapsed * 0.18;
-    particle(dimension, darkSoul, cx + Math.cos(a) * rOuter, cy, cz + Math.sin(a) * rOuter);
+  for (let k = 0; k < 16; k++) {
+    const a = (k * Math.PI * 2) / 16 + elapsed * 0.18;
+    particle(dimension, voidDust, cx + Math.cos(a) * rOuter, cy, cz + Math.sin(a) * rOuter);
   }
-  for (let k = 0; k < 6; k++) {
-    const a = elapsed * 0.25 + (k * Math.PI) / 3;
+  for (let k = 0; k < 4; k++) {
+    const a = elapsed * 0.25 + (k * Math.PI) / 2;
     const r = 4.0 + Math.sin(elapsed * 0.3 + k) * 1.2;
     particle(dimension, soul, cx + Math.cos(a) * r, cy + 0.6, cz + Math.sin(a) * r);
   }
@@ -1226,7 +1329,13 @@ function spawnStormWave(st, wave) {
     const dz = Math.sin(theta);
     spawnOrb(st, originX + dx * 1.6, originY, originZ + dz * 1.6, dx, dz, 0.42);
   }
-  play(boss.dimension, sound.impact, boss.location, 2.0, 0.7);
+  play(
+    boss.dimension,
+    wave === 4 ? sound.stormLast : sound.stormWave,
+    { x: originX, y: originY, z: originZ },
+    2.4,
+    1.0
+  );
   burst(boss.dimension, soul, originX, originY, originZ, 16, 0.5, 0.5, 0.5);
 }
 
@@ -1237,7 +1346,7 @@ function tickP2Storm(st, elapsed) {
   if (elapsed < 40) {
     st.lift = Math.min(3, (elapsed + 1) * 0.055);
     if (elapsed % 2 === 0) drawStormCharge(st, elapsed);
-    if (elapsed + 1 === 40) play(dimension, sound.charge, boss.location, 2.6, 0.5);
+    if (elapsed + 1 === 40) play(dimension, sound.stormOpen, boss.location, 1.7, 1.0);
     return;
   }
   st.lift = Math.min(3, 40 * 0.055);
@@ -1265,6 +1374,7 @@ function tryStartSkill(st, target, distSqr) {
     if (cd.p2Gaze <= 0 && distSqr <= 30 * 30 && hasLineOfSight(boss, target) && gazeClearance(boss, target) >= 1.5 + 9.544 * Math.sin((12 * Math.PI) / 180)) {
       return startP2Gaze(st, target);
     }
+    if (cd.petrify <= 0 && distSqr <= 22 * 22 && hasLineOfSight(boss, target)) return startPetrify(st);
     if (cd.p2Singularity <= 0 && distSqr <= 28 * 28) return startP2Singularity(st, target);
     if (cd.p2Beams <= 0 && distSqr <= 24 * 24) return startP2Beams(st, target);
     if (cd.p2Rift <= 0 && distSqr <= 30 * 30 && hasLineOfSight(boss, target)) return startP2Rift(st, target);
@@ -1279,7 +1389,6 @@ function tryStartSkill(st, target, distSqr) {
   if (cd.gaze <= 0 && distSqr <= 28 * 28 && hasLineOfSight(boss, target) && gazeClearance(boss, target) >= 1.5 + 9.544 * Math.sin((12 * Math.PI) / 180)) {
     return startGaze(st, target);
   }
-  if (cd.petrify <= 0 && distSqr <= 22 * 22 && hasLineOfSight(boss, target)) return startPetrify(st);
   if (cd.tide <= 0 && distSqr <= 16 * 16) return startTide(st);
   if (cd.volley <= 0 && distSqr <= 24 * 24 && hasLineOfSight(boss, target)) return startVolley(st);
   if (cd.call <= 0 && addsAlive(st) < 3) return startCall(st);
@@ -1330,11 +1439,14 @@ function enterPhaseTwo(st) {
   st.pendingHealTicks = 0;
   clearAllBeams(st);
   restoreLift(st);
+  setAnchor(st);
   boss.clearVelocity();
   st.active = 0;
   st.elapsed = 0;
   st.lift = 0;
-  st.castGap = 40;
+  st.castGap = 0;
+  st.introLeft = PHASE_TWO_INTRO_TICKS;
+  boss.setDynamicProperty(phaseIntroKey, st.introLeft);
   st.orbs = [];
   st.decoy.ticks = 0;
   st.finale.strikes = [];
@@ -1348,8 +1460,9 @@ function enterPhaseTwo(st) {
   st.cooldown.p2Singularity = 140;
   st.cooldown.p2Beams = 80;
   st.cooldown.p2Swarm = 240;
+  st.cooldown.petrify = 120;
   const dimension = boss.dimension;
-  play(dimension, sound.roar, boss.location, 3.0, 0.55);
+  play(dimension, sound.phaseTransition, boss.location, 3.0, 1.0);
   burst(dimension, soul, boss.location.x, boss.location.y + 1.2, boss.location.z, 120, 3.2, 2.0, 3.2);
   burst(dimension, sonic, boss.location.x, boss.location.y + 1.0, boss.location.z, 3, 1.5, 0.8, 1.5);
   burst(dimension, explosionManual, boss.location.x, boss.location.y + 1.0, boss.location.z, 6, 1.6, 1.0, 1.6);
@@ -1359,6 +1472,20 @@ function restorePhaseTwo(st) {
   const boss = st.boss;
   st.phaseTwo = true;
   st.lastStandUsed = true;
+  const savedIntro = boss.getDynamicProperty(phaseIntroKey);
+  st.introLeft = typeof savedIntro === "number"
+    ? Math.max(0, Math.min(PHASE_TWO_INTRO_TICKS, savedIntro))
+    : 0;
+  if (st.introLeft > 0) {
+    const elapsed = PHASE_TWO_INTRO_TICKS - st.introLeft;
+    st.cooldown.p2Gaze = Math.max(0, 60 - elapsed);
+    st.cooldown.p2Rift = Math.max(0, 100 - elapsed);
+    st.cooldown.p2Singularity = Math.max(0, 140 - elapsed);
+    st.cooldown.p2Beams = Math.max(0, 80 - elapsed);
+    st.cooldown.p2Swarm = Math.max(0, 240 - elapsed);
+    st.cooldown.petrify = Math.max(0, 120 - elapsed);
+    setAnchor(st);
+  }
   boss.triggerEvent("stonecraft:enter_phase2");
 }
 
@@ -1383,11 +1510,31 @@ function tickBoss(st) {
       console.warn("stonecraft:abyss_eye phase2 health cap did not reach 720");
     }
   }
+  st.ambientTicks = (st.ambientTicks + 1) % 10;
+  if (st.ambientTicks === 0) {
+    particle(
+      boss.dimension,
+      soul,
+      boss.location.x + (Math.random() - 0.5) * 2.6,
+      boss.location.y + 1.2 + Math.random() * 1.6,
+      boss.location.z + (Math.random() - 0.5) * 2.6
+    );
+  }
   tickCooldowns(st);
+  if (st.introLeft > 0) {
+    st.introLeft--;
+    if (st.introLeft > 0) boss.setDynamicProperty(phaseIntroKey, st.introLeft);
+    else boss.setDynamicProperty(phaseIntroKey, undefined);
+    applyRoot(st);
+    return;
+  }
   tickOrbs(st);
   tickStrikes(st);
   tickDecoy(st);
-  if (!st.phaseTwo && health.currentValue <= health.effectiveMax * 0.33) enterPhaseTwo(st);
+  if (!st.phaseTwo && health.currentValue <= health.effectiveMax * 0.33) {
+    enterPhaseTwo(st);
+    return;
+  }
   const target = findTarget(st);
   if (st.active !== 0) {
     st.elapsed++;
@@ -1482,6 +1629,47 @@ world.afterEvents.entityDie.subscribe((event) => {
     clearAllBeams(states.get(event.deadEntity.id));
     states.delete(event.deadEntity.id);
   }
+});
+
+const sleepBlockingTypes = new Set([bossType, ...addTypes]);
+
+// 与 JE 的 isPreventingPlayerRest 一致：附近有存活的深渊生物时不能睡觉。
+world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
+  const player = event.player;
+  if (!player?.isValid) return;
+  const block = event.block;
+  if (!block) return;
+  const id = String(block.typeId);
+  if (id !== "minecraft:bed" && !id.endsWith("_bed")) return;
+
+  let blocked = false;
+  try {
+    for (const entity of player.dimension.getEntities({ location: player.location, maxDistance: 14 })) {
+      if (!sleepBlockingTypes.has(entity.typeId) || !isAlive(entity)) continue;
+      const dx = entity.location.x - player.location.x;
+      const dy = entity.location.y - player.location.y;
+      const dz = entity.location.z - player.location.z;
+      // 对应玩家包围盒 inflate(8, 5, 8)
+      if (Math.abs(dx) <= 8.3 && Math.abs(dz) <= 8.3 && dy >= -5 && dy <= 6.8) {
+        blocked = true;
+        break;
+      }
+    }
+  } catch {
+  }
+  if (!blocked) return;
+  try {
+    event.cancel = true;
+  } catch {
+  }
+  system.run(() => {
+    try {
+      if (player.isValid) {
+        displayMessage(player, { translate: "sc.tide.sleep_blocked" }, { channel: messageChannels.actionbar });
+      }
+    } catch {
+    }
+  });
 });
 
 world.afterEvents.entityHurt.subscribe((event) => {

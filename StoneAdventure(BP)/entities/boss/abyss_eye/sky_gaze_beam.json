@@ -26,6 +26,11 @@
         }
       }
     },
+    "component_groups": {
+      "stonecraft:sky_gaze_expired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
     "components": {
       "minecraft:type_family": {
         "family": [
@@ -61,6 +66,23 @@
       },
       "minecraft:scale": {
         "value": 1.0
+      },
+      "minecraft:timer": {
+        "time": 10.0,
+        "looping": false,
+        "time_down_event": {
+          "event": "stonecraft:sky_gaze_expire",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "stonecraft:sky_gaze_expire": {
+        "add": {
+          "component_groups": [
+            "stonecraft:sky_gaze_expired"
+          ]
+        }
       }
     }
   }

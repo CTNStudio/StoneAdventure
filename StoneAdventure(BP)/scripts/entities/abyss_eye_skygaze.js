@@ -1,15 +1,26 @@
-import { system } from "@minecraft/server";
+import { system, MolangVariableMap } from "@minecraft/server";
 
 const eyeParticle = "stonecraft:sky_gaze_eye";
 const laserShell = "stonecraft:sky_gaze_laser_shell";
 const laserCore = "stonecraft:sky_gaze_laser_core";
-const beamSoul = "minecraft:sculk_soul";
+const beamSoul = "stonecraft:sculk_soul";
 const beamAbyss = "stonecraft:abyss_soul";
 const beamImpact = "minecraft:sonic_explosion";
 
+let soulMolang;
+
+function soulVariables() {
+  if (!soulMolang) {
+    soulMolang = new MolangVariableMap();
+    soulMolang.setVector3("variable.direction", { x: 0, y: 1, z: 0 });
+  }
+  return soulMolang;
+}
+
 function safeParticle(dimension, id, location, molang) {
   try {
-    if (molang) dimension.spawnParticle(id, location, molang);
+    const variables = molang ?? (id === beamSoul ? soulVariables() : undefined);
+    if (variables) dimension.spawnParticle(id, location, variables);
     else dimension.spawnParticle(id, location);
   } catch (error) {
     if (error?.name !== "LocationInUnloadedChunkError" && !String(error?.message ?? error).includes("LocationInUnloadedChunkError")) throw error;
