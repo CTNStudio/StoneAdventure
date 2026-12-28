@@ -68,6 +68,7 @@ stonecraft.item.stone_essence_crystal.parry=镶髓石珠·§j盾反§r
 stonecraft.item.stone_essence_crystal.unpetrified=镶髓石珠·§7不石§r
 stonecraft.item.stone_essence_crystal.petrification=镶髓石珠·§8石化§r
 stonecraft.item.stone_essence_crystal.stonebane=镶髓石珠·§9碎岩§r
+stonecraft.item.stone_essence_crystal.gaze=镶髓石珠·§5凝视§r
 
 tile.stonecraft:lv1stone.name=一级压缩圆石
 tile.stonecraft:lv2stone.name=二级压缩圆石
@@ -422,7 +423,7 @@ stonecraft.item.stone_heart=石心
 stonecraft.item.septem_seal_stone=七兆印石
 stonecraft.item.sculk_veined_cross=幽纹血十字
 stonecraft.item.abyss_eye=深渊之眼
-stonecraft.item.sky_gaze_test=千目悬空测试之眼
+stonecraft.item.abyss_stone_star=深渊石之星
 stonecraft.item.trail_compass=寻迹罗盘
 
 item.spawn_egg.entity.stonecraft:stone_guard.name=石头守卫刷怪蛋
@@ -709,6 +710,7 @@ stonecraft.attribute.parry=§j盾反§r
 stonecraft.attribute.unpetrified=§7不石§r
 stonecraft.attribute.petrification=§8石化§r
 stonecraft.attribute.stonebane=§9碎岩§r
+stonecraft.attribute.gaze=§5凝视§r
 
 stonecraft.attributes.none=无护甲属性
 stonecraft.stone_heart.info=: %s/%s
@@ -1064,6 +1066,7 @@ stonecraft.parry_lore=§r§f格挡瞬间眩晕攻击者，并强化下一次攻�
 stonecraft.petrification_lore=§r§f命中附加§8石化§r
 stonecraft.unpetrified_lore=§r§f装备后减少石化影响§r
 stonecraft.stonebane_lore=§r§f对§9石头生物§f造成更高伤害§r
+stonecraft.gaze_lore=§r§f右键召唤§5千目悬空§r
 
 stonecraft.sonic.ready=尖啸已蓄能
 stonecraft.sonic.not_ready=尖啸蓄能不足

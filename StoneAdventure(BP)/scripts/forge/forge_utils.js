@@ -241,6 +241,15 @@ export const ATTRIBUTE_DEFS = [
         loreKey: "stonecraft.attribute.stonebane",
         beadTagPrefix: "inlaid_essence_bead",
         materialTagPrefix: "forge"
+    },
+    {
+        //凝视：仅剑，右键召唤千目悬空
+        id: "gaze",
+        key: "stonecraft:gaze_level",
+        playerKey: "stonecraft:gaze",
+        loreKey: "stonecraft.attribute.gaze",
+        beadTagPrefix: "inlaid_essence_bead",
+        materialTagPrefix: "forge"
     }];
 
 export function extractTagSuffix(tag, prefix) {

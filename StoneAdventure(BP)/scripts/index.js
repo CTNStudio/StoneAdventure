@@ -23,6 +23,7 @@ import "./custom_command.js";
 import "./items/items_lore.js";
 import "./items/sculk_veined_cross.js";
 import "./items/stone_curse_blunderbuss.js";
+import "./items/abyss_eye_throw.js";
 import "./items/hammer.js";
 import "./doll.js";
 import "./stone_point.js";
@@ -51,6 +52,7 @@ import { initDurabilityEffects } from "./forge/special_effects/durability_effect
 import { initDamageEffects } from "./forge/special_effects/damage_effects.js";
 import { initChargeAbilities } from "./forge/special_effects/charge_abilities.js";
 import { initParryEffects } from "./forge/special_effects/parry_effects.js";
+import { initGazeBead } from "./forge/special_effects/gaze.js";
 import "./furnace/index.js";
 import "./essence_crystal/index.js";
 import "./seven_curses/index.js";
@@ -73,6 +75,7 @@ initDurabilityEffects();
 initDamageEffects();
 initChargeAbilities();
 initParryEffects();
+initGazeBead();
 initItemLock();
 initPetrification();
 world.afterEvents.playerSpawn.subscribe((eventData) => {

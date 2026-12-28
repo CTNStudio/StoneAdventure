@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "stonecraft:inlaid_essence_bead_gaze"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "stonecraft:abyss_stone_star"
+      },
+      {
+        "item": "stonecraft:inlaid_essence_bead"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "stonecraft:abyss_stone_star"
+      },
+      {
+        "item": "stonecraft:inlaid_essence_bead"
+      }
+    ],
+    "result": {
+      "item": "stonecraft:inlaid_essence_bead_gaze",
+      "count": 1
+    }
+  }
+}

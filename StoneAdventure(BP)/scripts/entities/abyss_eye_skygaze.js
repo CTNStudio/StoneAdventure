@@ -28,14 +28,15 @@ function safeParticle(dimension, id, location, molang) {
 }
 
 /** 一圈巨眼的眼球前脸中心：JE SaFxSkyGaze 以命中点为原点、朝眼方向排布；前脸到命中点固定 7.96 格（IMPACT_Z=-6 → 前脸 z≈1.96）。 */
-export function gazeRingCenters(center, elevationRad, angleOffsetRad) {
+export function gazeRingCenters(center, elevationRad, angleOffsetRad, eyeCount = 8) {
   const cosE = Math.cos(elevationRad);
   const sinE = Math.sin(elevationRad);
   const ringRadius = 7.96 * cosE; // 12°~30° 时约 6.9~7.8 格
   const height = 7.96 * sinE; // 眼高随净空仰角抬升，约 1.65~3.98 格
   const centers = [];
-  for (let k = 0; k < 8; k++) {
-    const theta = (k + 0.5) * Math.PI * 0.25 + angleOffsetRad;
+  for (let k = 0; k < eyeCount; k++) {
+    // 与 JE SaFxSkyGaze.spawnRing 相同：单眼/三眼/五眼围着命中点均分一圈
+    const theta = ((k + 0.5) * Math.PI * 2) / eyeCount + angleOffsetRad;
     centers.push({
       x: center.x + Math.cos(theta) * ringRadius,
       y: center.y + height,

@@ -151,6 +151,10 @@ const ITEM_LORE_CONFIG = {
     'stonecraft:inlaid_essence_bead_stonebane': [
         { translate: 'stonecraft.weapon_only' },
         { translate: 'stonecraft.stonebane_lore' }
+    ],
+    'stonecraft:inlaid_essence_bead_gaze': [
+        { translate: 'stonecraft.sword_only' },
+        { translate: 'stonecraft.gaze_lore' }
     ]
 };
 

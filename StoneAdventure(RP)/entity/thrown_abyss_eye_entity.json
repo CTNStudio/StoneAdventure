@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "stonecraft:thrown_abyss_eye",
+      "materials": {
+        "default": "snowball"
+      },
+      "textures": {
+        "default": "textures/items/treasures/abyss_eye"
+      },
+      "geometry": {
+        "default": "geometry.item_sprite"
+      },
+      "render_controllers": [
+        "controller.render.item_sprite"
+      ],
+      "animations": {
+        "flying": "animation.actor.billboard"
+      },
+      "scripts": {
+        "animate": [
+          "flying"
+        ]
+      }
+    }
+  }
+}

@@ -58,7 +58,7 @@ function aimRotation(center, point) {
   };
 }
 
-export function startSkyGaze(dimension, center, elevation, offset, phaseTwo, owner) {
+export function startSkyGaze(dimension, center, elevation, offset, phaseTwo, owner, eyeCount = 8) {
   const isTest = owner.startsWith("item:");
   if (!isTest) {
     const baseOwner = owner.split("#")[0];
@@ -71,7 +71,7 @@ export function startSkyGaze(dimension, center, elevation, offset, phaseTwo, own
   const eyes = [];
   const beams = [];
   const parkY = center.y + 160;
-  for (const point of gazeRingCenters(center, elevation, offset)) {
+  for (const point of gazeRingCenters(center, elevation, offset, eyeCount)) {
     const rotation = aimRotation(center, point);
     const entity = dimension.spawnEntity(eyeType, point);
     entity.setProperty("stonecraft:gaze_pitch", rotation.x);
@@ -144,13 +144,12 @@ function gazeElevation(clearance) {
   return Math.asin(Math.max(Math.sin((12 * Math.PI) / 180), Math.min(Math.sin((30 * Math.PI) / 180), rise)));
 }
 
-function castTestGaze(player) {
-  const dimension = player.dimension;
-  const center = { x: player.location.x, y: player.location.y + 1.0, z: player.location.z };
+export function castGazeAt(source, center, eyes, chargeVolume, chargePitch) {
+  const dimension = source.dimension;
   const elevation = gazeElevation(clearanceAbove(dimension, center));
-  const owner = `item:${player.id}:${++testSerial}`;
-  dimension.playSound("entity.abyss_eye.gaze_charge", center, { volume: 2.2, pitch: 1.0 });
-  startSkyGaze(dimension, center, elevation, 0, false, owner);
+  const owner = `item:${source.id}:${++testSerial}`;
+  dimension.playSound("entity.abyss_eye.gaze_charge", center, { volume: chargeVolume, pitch: chargePitch });
+  startSkyGaze(dimension, center, elevation, 0, false, owner, eyes);
   let local = 0;
   const timerId = system.runInterval(() => {
     if (local === 47) dimension.playSound("entity.abyss_eye.gaze_fire", center, { volume: 2.4, pitch: 1.0 });
@@ -165,10 +164,5 @@ function castTestGaze(player) {
   }, 1);
   testTimers.set(owner, timerId);
 }
-
-world.afterEvents.itemUse.subscribe((event) => {
-  if (event.itemStack?.typeId !== "stonecraft:sky_gaze_test") return;
-  castTestGaze(event.source);
-});
 
 world.afterEvents.worldLoad.subscribe(() => clearAll());
