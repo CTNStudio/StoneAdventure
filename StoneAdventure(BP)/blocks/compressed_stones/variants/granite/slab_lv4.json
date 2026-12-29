@@ -1,0 +1,1558 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:block": {
+    "description": {
+      "identifier": "stonecraft:compressed_granite_slab_lv4",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_position": {
+          "enabled_states": [
+            "minecraft:vertical_half"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:sound": {
+        "sound": "stone"
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 75.6
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 10.8
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "compressed_granite_lv4",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:tags": [
+        "stone",
+        "stone_pick_diggable",
+        "iron_pick_diggable",
+        "diamond_pick_diggable",
+        "not_feature_replaceable",
+        "stonecraft:compressed_stones",
+        "minecraft:stone_tier_destructible",
+        "minecraft:is_pickaxe_item_destructible",
+        "stonecraft:compressed_slab"
+      ],
+      "minecraft:map_color": "#9a6b5c",
+      "minecraft:loot": "loot_tables/blocks/compressed_stones/variants/granite/slab_lv4.json",
+      "minecraft:geometry": {
+        "identifier": "geometry.stonecraft_compressed_slab",
+        "bone_visibility": {
+          "bottom": "q.block_state('minecraft:vertical_half') == 'bottom'",
+          "top": "q.block_state('minecraft:vertical_half') == 'top'"
+        }
+      },
+      "minecraft:collision_box": [
+        {
+          "origin": [
+            -8,
+            0,
+            -8
+          ],
+          "size": [
+            16,
+            8,
+            16
+          ]
+        }
+      ],
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          8,
+          16
+        ]
+      },
+      "minecraft:item_visual": {
+        "geometry": "geometry.stonecraft_inv_slab",
+        "material_instances": {
+          "*": {
+            "texture": "compressed_granite_lv4",
+            "render_method": "opaque"
+          }
+        }
+      },
+      "minecraft:movable": {
+        "movement_type": "push_pull",
+        "sticky": "none"
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "obstruct_rain_accumulate_snow"
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none",
+        "enabled_directions": [
+          "north",
+          "south",
+          "east",
+          "west"
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up",
+              "down",
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "block_filter": [
+              {
+                "tags": "!q.any_tag('stonecraft:compressed_slab')"
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "north",
+              "south",
+              "east",
+              "west"
+            ],
+            "block_filter": [
+              {
+                "tags": "q.any_tag('stonecraft:compressed_slab')"
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "bottom"
+                }
+              }
+            ]
+          },
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_andesite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_blackstone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobbled_deepslate_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_dark_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_diorite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_granite_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_mossy_cobblestone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_prismarine_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_stone_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv1",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv2",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv3",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv4",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              },
+              {
+                "name": "stonecraft:compressed_tuff_slab_lv5",
+                "states": {
+                  "minecraft:vertical_half": "top"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:vertical_half') == 'bottom'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                8,
+                16
+              ]
+            }
+          ],
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              8,
+              16
+            ]
+          },
+          "minecraft:liquid_detection": {
+            "detection_rules": [
+              {
+                "liquid_type": "water",
+                "can_contain_liquid": true,
+                "on_liquid_touches": "no_reaction"
+              }
+            ]
+          },
+          "minecraft:light_dampening": 0
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:vertical_half') == 'top'",
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "origin": [
+                -8,
+                8,
+                -8
+              ],
+              "size": [
+                16,
+                8,
+                16
+              ]
+            }
+          ],
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              8,
+              -8
+            ],
+            "size": [
+              16,
+              8,
+              16
+            ]
+          },
+          "minecraft:liquid_detection": {
+            "detection_rules": [
+              {
+                "liquid_type": "water",
+                "can_contain_liquid": true,
+                "on_liquid_touches": "no_reaction"
+              }
+            ]
+          },
+          "minecraft:light_dampening": 0
+        }
+      }
+    ]
+  }
+}

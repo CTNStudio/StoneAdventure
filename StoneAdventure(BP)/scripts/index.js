@@ -15,6 +15,7 @@ import { initItemLock } from "./items/item_lock.js";
 import "./entities/entities_effect.js";
 import "./blocks/ore_blocks.js";
 import "./blocks/compressed_walls.js";
+import "./blocks/compressed_slabs.js";
 import "./items/stone_nugget.js";
 import "./items/tools_use.js";
 import "./items/stone_bow.js";
