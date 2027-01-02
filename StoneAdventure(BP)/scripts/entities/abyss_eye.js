@@ -2,6 +2,7 @@ import { world, system, MolangVariableMap } from "@minecraft/server";
 import { percentOf, protectionOf, setPercent } from "../petrification/petrify.js";
 import { drawSonicLine, spawnGazeFinish } from "./abyss_eye_skygaze.js";
 import { clearSkyGaze, startSkyGaze } from "./sky_gaze_controller.js";
+import { gazeDamageTiers } from "./sky_gaze_damage.js";
 import { displayMessage, messageChannels } from "../messageManager.js";
 
 const bossType = "stonecraft:abyss_eye";
@@ -534,6 +535,7 @@ function tickGazeVolley(st, local, volley, phaseTwo) {
   const boss = st.boss;
   const dimension = boss.dimension;
   const { x, y, z } = volley;
+  const tier = phaseTwo ? gazeDamageTiers.phaseTwo : gazeDamageTiers.normal;
   if (local === 47) play(dimension, phaseTwo ? sound.tripleFire : sound.gazeFire, boss.location, 2.4, 1.0);
   if (local >= 54 && local < 109 && (local - 54) % 12 === 0) {
     const impact = local === 54;
@@ -544,12 +546,12 @@ function tickGazeVolley(st, local, volley, phaseTwo) {
       impact ? 1.65 : 0.78,
       1.0
     );
-    damageInCylinder(st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5, 4, "darkness", 100, 0, SKILL_DEBUFF_CHANCE);
+    damageInCylinder(st, x, y, z, tier.radius, tier.halfHeight, tier.pulseDamage, "darkness", 100, 0, SKILL_DEBUFF_CHANCE);
   }
   if (local === 109) {
     damageInCylinder(
-      st, x, y, z, phaseTwo ? 4.5 : 4.0, phaseTwo ? 5.0 : 4.5,
-      phaseTwo ? 6 : 5, "slowness", phaseTwo ? 100 : 80, 2, SKILL_DEBUFF_CHANCE
+      st, x, y, z, tier.radius, tier.halfHeight,
+      tier.finalDamage, "slowness", phaseTwo ? 100 : 80, 2, SKILL_DEBUFF_CHANCE
     );
     burst(dimension, soul, x, y, z, phaseTwo ? 48 : 40, phaseTwo ? 2.4 : 2.2, phaseTwo ? 1.4 : 1.2, phaseTwo ? 2.4 : 2.2);
     if (phaseTwo) particle(dimension, sonic, x, y, z);

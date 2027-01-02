@@ -1,6 +1,7 @@
 import { system, world } from "@minecraft/server";
 import { getOrZero } from "../forge_utils.js";
 import { castGazeAt } from "../../entities/sky_gaze_controller.js";
+import { gazeDamageTiers } from "../../entities/sky_gaze_damage.js";
 
 const cooldownUntil = new Map();
 
@@ -49,7 +50,14 @@ export function initGazeBead() {
     if (now < (cooldownUntil.get(player.id) ?? 0)) return;
     cooldownUntil.set(player.id, now + 160); //凝视冷却 8 秒
 
-    castGazeAt(player, gazeCenter(player), [1, 3, 5][level - 1], 1.6, 1.25);
+    const tier = level === 1 ? gazeDamageTiers.normal : gazeDamageTiers.phaseTwo;
+    const multiplier = [1, 1.1, 1.5][level - 1]; //一阶段原始倍率、二阶段+10%、二阶段+50%
+    castGazeAt(player, gazeCenter(player), [1, 3, 5][level - 1], 1.6, 1.25, {
+      radius: tier.radius,
+      halfHeight: tier.halfHeight,
+      pulseDamage: tier.pulseDamage * multiplier,
+      finalDamage: tier.finalDamage * multiplier,
+    });
   });
 
   world.afterEvents.playerLeave.subscribe(({ playerId }) => cooldownUntil.delete(playerId));

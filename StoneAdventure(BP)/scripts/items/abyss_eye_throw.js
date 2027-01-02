@@ -1,5 +1,6 @@
 import { system, world } from "@minecraft/server";
 import { castGazeAt } from "../entities/sky_gaze_controller.js";
+import { gazeDamageTiers } from "../entities/sky_gaze_damage.js";
 
 const projectileType = "stonecraft:thrown_abyss_eye";
 const handled = new Set();
@@ -12,7 +13,7 @@ function onProjectileHit(event) {
 
   const dimension = event.dimension ?? projectile.dimension;
   const center = event.location ?? projectile.location;
-  castGazeAt(event.source ?? projectile, center, 8, 2.2, 1.0);
+  castGazeAt(event.source ?? projectile, center, 8, 2.2, 1.0, gazeDamageTiers.phaseTwo);
   if (projectile.isValid) projectile.remove();
 
   dimension.playSound("random.glass", center, { volume: 1.0, pitch: 0.7 });

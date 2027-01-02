@@ -1,5 +1,6 @@
 import { system, world } from "@minecraft/server";
 import { gazeRingCenters, spawnGazeFinish, spawnGazeVolley } from "./abyss_eye_skygaze.js";
+import { damageInGazeCylinder } from "./sky_gaze_damage.js";
 
 const controllerType = "stonecraft:sky_gaze_controller";
 const eyeType = "stonecraft:sky_gaze_eye_plane";
@@ -144,7 +145,7 @@ function gazeElevation(clearance) {
   return Math.asin(Math.max(Math.sin((12 * Math.PI) / 180), Math.min(Math.sin((30 * Math.PI) / 180), rise)));
 }
 
-export function castGazeAt(source, center, eyes, chargeVolume, chargePitch) {
+export function castGazeAt(source, center, eyes, chargeVolume, chargePitch, damage) {
   const dimension = source.dimension;
   const elevation = gazeElevation(clearanceAbove(dimension, center));
   const owner = `item:${source.id}:${++testSerial}`;
@@ -153,6 +154,14 @@ export function castGazeAt(source, center, eyes, chargeVolume, chargePitch) {
   let local = 0;
   const timerId = system.runInterval(() => {
     if (local === 47) dimension.playSound("entity.abyss_eye.gaze_fire", center, { volume: 2.4, pitch: 1.0 });
+    if (damage) {
+      if (local >= 54 && local < 109 && (local - 54) % 12 === 0) {
+        damageInGazeCylinder(dimension, source, center, damage.radius, damage.halfHeight, damage.pulseDamage);
+      }
+      if (local === 109) {
+        damageInGazeCylinder(dimension, source, center, damage.radius, damage.halfHeight, damage.finalDamage);
+      }
+    }
     if (local === 109) dimension.playSound("entity.abyss_eye.gaze_burst", center, { volume: 2.0, pitch: 1.0 });
     if (local >= 109 && local < 128) spawnGazeFinish(dimension, center, local - 109);
     local++;
