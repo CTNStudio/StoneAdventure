@@ -23,8 +23,8 @@
                 "crossbow_ready": "geometry.stone_curse_blunderbuss_ready"
             },
             "animations": {
-                "wield": "animation.crossbow.wield",
-                "wield_first_person_pull": "animation.crossbow.wield_first_person_pull"
+                "wield": "animation.bow.wield",
+                "wield_first_person_pull": "animation.bow.wield_first_person_pull"
             },
             "scripts": {
                 "pre_animation": [

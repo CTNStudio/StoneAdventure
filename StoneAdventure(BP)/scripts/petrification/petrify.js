@@ -14,6 +14,7 @@ const DOOM_KEY = "sa:petrify_doom";
 const WARD_KEY = "sa:ward_left";
 const COOLDOWN_KEY = "sa:struggle_cd";
 const WEAKENED_KEY = "sa:struggle_weakened";
+const STONE_CURSE_TAG = "stonecraft:seven_curse_7";
 
 // 石化阶段阈值，和 Java 版一致
 const HAND_PERCENT = 20;
@@ -76,6 +77,19 @@ const naturalTicks = new Map();
 export function maxProgress(entity) {
   const maxHealth = entity.getComponent("minecraft:health")?.effectiveMax ?? 20;
   return Math.max(300, Math.min(3000, Math.round(maxHealth * 15)));
+}
+
+function hasStoneCurse(entity) {
+  try {
+    return entity?.typeId === "minecraft:player" && entity.hasTag(STONE_CURSE_TAG);
+  } catch {
+    return false;
+  }
+}
+
+/** 七兆「石化易感」：玩家受到的石化累积 ×1.5；其他实体不受影响。 */
+export function petrificationGainMultiplier(entity) {
+  return hasStoneCurse(entity) ? 1.5 : 1;
 }
 
 export function progressOf(entity) {
@@ -459,7 +473,8 @@ function applyBeadPetrification(target, level) {
   if (!valid) return;
   if (protectionOf(target) !== Protection.NONE) return;
 
-  const floor = level >= 3 ? LEG_PERCENT : level === 2 ? HAND_PERCENT : 1;
+  const baseFloor = level >= 3 ? LEG_PERCENT : level === 2 ? HAND_PERCENT : 1;
+  const floor = Math.ceil(baseFloor * petrificationGainMultiplier(target));
   if (percentOf(target) < floor) setPercent(target, floor);
 
   if (target.typeId !== "minecraft:player") {
@@ -550,7 +565,7 @@ export function initPetrify() {
         continue;
       }
       naturalTicks.delete(player.id);
-      addProgress(player, 1);
+      addProgress(player, petrificationGainMultiplier(player));
     }
   }, 4);
 

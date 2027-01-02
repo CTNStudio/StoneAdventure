@@ -27,15 +27,14 @@ function showBlockedHint(player, key) {
   });
 }
 
-//诅咒 7：石化
+//诅咒 7：石化易感
+//只保留饥饿/虚弱作为常驻诅咒症状；石化累积与 slowness/mining_fatigue 统一由 petrification/petrify.js 管理。
 
 const STONE_EFFECT_TICKS = 60;
 
-function applyPetrification(player) {
+function applyStoneCurseSymptoms(player) {
   try {
-    player.addEffect("slowness", STONE_EFFECT_TICKS, { amplifier: 0, showParticles: false });
     player.addEffect("hunger", STONE_EFFECT_TICKS, { amplifier: 0, showParticles: false });
-    player.addEffect("mining_fatigue", STONE_EFFECT_TICKS, { amplifier: 0, showParticles: false });
     player.addEffect("weakness", STONE_EFFECT_TICKS, { amplifier: 1, showParticles: false });
   } catch {
   }
@@ -287,14 +286,14 @@ system.runInterval(() => {
   }
 }, 20);
 
-export function tickPetrification(player) {
-  if (hasCurse(player, CURSE.stone)) applyPetrification(player);
+export function tickStoneCurse(player) {
+  if (hasCurse(player, CURSE.stone)) applyStoneCurseSymptoms(player);
 }
 
 //接入 index.js 的 20 tick 主循环
 registerEffectModule({
   tick(player) {
-    tickPetrification(player);
+    tickStoneCurse(player);
   },
   //removeCurse 之后由 index.js 派发：清掉这条诅咒留下的即时效果
   onRemoved(player, kind, id) {

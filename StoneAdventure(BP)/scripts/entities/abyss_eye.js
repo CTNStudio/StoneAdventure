@@ -1,5 +1,5 @@
 import { world, system, MolangVariableMap } from "@minecraft/server";
-import { percentOf, protectionOf, setPercent } from "../petrification/petrify.js";
+import { percentOf, protectionOf, setPercent, petrificationGainMultiplier } from "../petrification/petrify.js";
 import { drawSonicLine, spawnGazeFinish } from "./abyss_eye_skygaze.js";
 import { clearSkyGaze, startSkyGaze } from "./sky_gaze_controller.js";
 import { gazeDamageTiers } from "./sky_gaze_damage.js";
@@ -649,7 +649,8 @@ function tickPetrify(st, elapsed, target) {
       addEffect(victim, "slowness", 40, 0);
       if (protectionOf(victim) === 0 && isAlive(victim)) {
         const cur = percentOf(victim);
-        if (cur < 100) setPercent(victim, Math.min(100, cur + 3));
+        const gain = Math.ceil(3 * petrificationGainMultiplier(victim));
+        if (cur < 100) setPercent(victim, Math.min(100, cur + gain));
       }
       burst(dimension, petrifyDust, victim.location.x, victim.location.y + 1.0, victim.location.z, 6, 0.3, 0.4, 0.3);
     }
